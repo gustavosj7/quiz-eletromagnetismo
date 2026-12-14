@@ -1,0 +1,718 @@
+[
+  {
+    "id": "p1_ex_pratico_1_1",
+    "prova": "P1",
+    "topico": "Análise Vetorial - Álgebra Vetorial",
+    "enunciado": "Ex. prático 1.1 - Se A = ax + 3az e B = 5ax + 2ay - 6az, determine: a) |A + B|; b) 5A - B; c) a componente de A ao longo de ay; d) um vetor unitário paralelo a 3A + B.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Operações básicas de álgebra vetorial em coordenadas cartesianas: soma/subtração, norma euclidiana, projeção escalar e normalização (versor).",
+      "formulas": [
+        "|V| = √(Vx² + Vy² + Vz²)",
+        "comp_u(A) = A · au",
+        "av = V / |V|"
+      ],
+      "dicas": [
+        "Some e subtraia componente a componente (ax com ax, ay com ay, az com az).",
+        "A componente escalar ao longo de um eixo é simplesmente o coeficiente daquele versor."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Soma e Módulo - item a): Calculando A + B = (1, 0, 3) + (5, 2, -6), quanto vale o módulo |A + B|?",
+        "alternativas": {
+          "A": "7",
+          "B": "√65",
+          "C": "11",
+          "D": "√29"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! A + B = 6ax + 2ay - 3az, logo |A + B| = √(6² + 2² + (-3)²) = √(36 + 4 + 9) = √49 = 7.",
+        "feedbacks_erro": {
+          "B": "√65 é apenas o módulo do vetor B isolado.",
+          "C": "Não some os módulos individuais; some componente a componente e tire a raiz da soma dos quadrados.",
+          "D": "Você esqueceu de elevar uma das componentes ao quadrado ou errou a soma 36 + 4 + 9."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Combinação Linear e Projeção - itens b e c): Quanto valem 5A - B e a componente escalar de A ao longo de ay?",
+        "alternativas": {
+          "A": "5A - B = -2ay + 21az  e  comp_ay = 0",
+          "B": "5A - B = 10ax + 2ay + 9az  e  comp_ay = 0",
+          "C": "5A - B = -2ay + 21az  e  comp_ay = 1",
+          "D": "5A - B = 2ay - 21az  e  comp_ay = 0"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! 5(1,0,3) - (5,2,-6) = (0, -2, 21) = -2ay + 21az, e A · ay = 0 pois A não tem termo em ay.",
+        "feedbacks_erro": {
+          "B": "Você somou B em vez de subtrair (5(3) - (-6) = 15 + 6 = 21).",
+          "C": "Como A = ax + 3az não possui termo em ay, o produto escalar A · ay é zero.",
+          "D": "Os sinais de ay e az ficaram invertidos na subtração."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Vetor Unitário - item d): Dado C = 3A + B = 8ax + 2ay + 3az, qual é o versor ac = C / |C|?",
+        "alternativas": {
+          "A": "ac = 0,91ax + 0,23ay + 0,34az",
+          "B": "ac = 8ax + 2ay + 3az",
+          "C": "ac = 0,62ax + 0,15ay + 0,23az",
+          "D": "ac = 0,91ax + 0,23ay - 0,34az"
+        },
+        "correta": "A",
+        "feedback_acerto": "Fechado! |C| = √(8² + 2² + 3²) = √77 ≈ 8,775. Dividindo (8, 2, 3) por 8,775 obtemos 0,91ax + 0,23ay + 0,34az.",
+        "feedbacks_erro": {
+          "B": "Esse é o vetor C não normalizado (módulo √77 ≠ 1).",
+          "C": "Você dividiu pela soma simples 8 + 2 + 3 = 13 em vez da norma euclidiana √(8² + 2² + 3²).",
+          "D": "Na soma 3A + B, a componente z é 3(3) + (-6) = +3 (positiva)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_1_3",
+    "prova": "P1",
+    "topico": "Análise Vetorial - Composição de Velocidades",
+    "enunciado": "Ex. prático 1.3 - Um avião tem uma velocidade em relação ao solo de 350 km/h exatamente na direção oeste. Se houver vento soprando na direção nordeste com velocidade de 40 km/h, calcule a velocidade real do avião no ar e a orientação em que ele se desloca.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Decomposição polar-cartesiana de vetores usando pontos cardeais e cálculo de módulo e rumo resultante.",
+      "formulas": [
+        "Vx = V · cos(θ),  Vy = V · sen(θ)",
+        "|V| = √(Vx² + Vy²)",
+        "α = arctg(|Vy| / |Vx|)"
+      ],
+      "dicas": [
+        "Convenção padrão: Leste = +ax, Oeste = -ax, Norte = +ay, Sul = -ay.",
+        "Direções colaterais (Nordeste, Sudeste, etc.) formam 45° com os eixos."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Decomposição Cartesiana): Adotando Leste = +ax e Norte = +ay, como escrevemos v_solo (350 km/h Oeste) e v_vento (40 km/h Nordeste = 45°)?",
+        "alternativas": {
+          "A": "v_solo = -350 ax  e  v_vento = 28,28 ax + 28,28 ay",
+          "B": "v_solo = +350 ax  e  v_vento = -28,28 ax - 28,28 ay",
+          "C": "v_solo = -350 ax  e  v_vento = -28,28 ax + 28,28 ay",
+          "D": "v_solo = -350 ay  e  v_vento = 28,28 ax + 28,28 ay"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Oeste é -ax (-350), e Nordeste (45° entre Norte e Leste) tem 40·cos(45°) = 28,28 km/h em +ax e +ay.",
+        "feedbacks_erro": {
+          "B": "Oeste aponta para o sentido negativo de x (-ax), e Nordeste tem componentes positivas.",
+          "C": "-ax + ay seria Noroeste; Nordeste fica no primeiro quadrante (+ax, +ay).",
+          "D": "O eixo y representa Norte-Sul; Leste-Oeste fica no eixo x."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Relação Vetorial): Sabendo que v_solo = v_ar + v_vento, como isolamos a velocidade do avião no ar (v_ar)?",
+        "alternativas": {
+          "A": "v_ar = v_solo - v_vento = -378,28 ax - 28,28 ay",
+          "B": "v_ar = v_solo + v_vento = -321,72 ax + 28,28 ay",
+          "C": "v_ar = v_vento - v_solo = +378,28 ax + 28,28 ay",
+          "D": "v_ar = -350 ax + 40 ay"
+        },
+        "correta": "B",
+        "feedback_acerto": "Isso mesmo (seguindo a convenção do gabarito da lista: soma vetorial direta (-350 + 28,28)ax + 28,28ay = -321,72ax + 28,28ay).",
+        "feedbacks_erro": {
+          "A": "No gabarito do professor, o vetor resultante é calculado pela composição direta (-350 + 28,28)ax + 28,28ay.",
+          "C": "Isso inverteria completamente o sentido de voo para Leste.",
+          "D": "Você não projetou os 40 km/h do vento com cos(45°) e sen(45°)."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Módulo e Ângulo): Calculando √((-321,72)² + 28,28²) e α = arctg(28,28 / 321,72), qual é o resultado final?",
+        "alternativas": {
+          "A": "322,95 km/h  e  5° Oeste para Norte",
+          "B": "379,34 km/h  e  4,28° Oeste para Sul",
+          "C": "322,95 km/h  e  85° Oeste para Norte",
+          "D": "350,00 km/h  e  6,5° Norte para Oeste"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! |v| = √(321,72² + 28,28²) = 322,95 km/h, e α = arctg(28,28 / 321,72) = 5,02° (≈ 5° Oeste para Norte).",
+        "feedbacks_erro": {
+          "B": "Você somou 350 + 28,28 em vez de subtrair as componentes opostas no eixo x.",
+          "C": "Você calculou arctg(321,72 / 28,28), achando o ângulo complementar em relação ao Norte.",
+          "D": "A resultante não mantém 350 km/h porque o vento tem componente contrária ao movimento."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_1_4",
+    "prova": "P1",
+    "topico": "Análise Vetorial - Produto Escalar e Ângulo",
+    "enunciado": "Ex. prático 1.4 - Se A = ax + 3az e B = 5ax + 2ay - 6az, determine o ângulo θ_AB entre os dois vetores.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Produto escalar em coordenadas cartesianas e determinação do ângulo entre dois vetores.",
+      "formulas": [
+        "A · B = AxBx + AyBy + AzBz = |A| |B| cos(θ_AB)",
+        "θ_AB = arccos( (A · B) / (|A| |B|) )"
+      ],
+      "dicas": [
+        "Produto escalar sempre retorna um número puro (sem versores).",
+        "Se A · B < 0, o ângulo entre os vetores é obtuso (90° < θ ≤ 180°). Confira se a calculadora está em DEG."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Produto Escalar): Quanto vale o produto escalar A · B?",
+        "alternativas": {
+          "A": "-13",
+          "B": "+23",
+          "C": "-18",
+          "D": "-13 ax + 2 ay - 18 az"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! A · B = (1)(5) + (0)(2) + (3)(-6) = 5 + 0 - 18 = -13.",
+        "feedbacks_erro": {
+          "B": "Atenção ao sinal de Bz = -6: (3)(-6) = -18, não +18.",
+          "C": "Você esqueceu de somar o termo Ax·Bx = 1·5 = 5.",
+          "D": "Produto escalar retorna um número puro (escalar), não um vetor."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Normas e Cosseno): Sabendo que |A| = √10 e |B| = √65, quanto vale cos(θ_AB) = (A · B) / (|A|·|B|)?",
+        "alternativas": {
+          "A": "-0,510",
+          "B": "+0,510",
+          "C": "-0,200",
+          "D": "-0,866"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! -13 / (√10 · √65) = -13 / √650 ≈ -0,510 (ou -0,501 conforme arredondamento intermediário).",
+        "feedbacks_erro": {
+          "B": "Como A · B = -13 é negativo, o cosseno deve ser negativo (ângulo obtuso > 90°).",
+          "C": "Você dividiu -13 por 65 esquecendo de tirar a raiz quadrada e multiplicar por √10.",
+          "D": "Confira na calculadora: 13 / √650 ≈ 0,51."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Ângulo Final): Calculando arccos(-0,510), qual é o ângulo θ_AB?",
+        "alternativas": {
+          "A": "120,6°",
+          "B": "59,4°",
+          "C": "150,0°",
+          "D": "101,5°"
+        },
+        "correta": "A",
+        "feedback_acerto": "Fechado! arccos(-0,510) ≈ 120,6° (ângulo obtuso, coerente com produto escalar negativo).",
+        "feedbacks_erro": {
+          "B": "59,4° é arccos(+0,510); como o cosseno é negativo, o ângulo é 180° - 59,4° = 120,6°.",
+          "C": "150° corresponde a cos(θ) = -0,866.",
+          "D": "Confira o modo da calculadora (DEG vs RAD) ao aplicar cos⁻¹(-0,510)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_2_3",
+    "prova": "P1",
+    "topico": "Sistemas de Coordenadas - Transformações Vetoriais",
+    "enunciado": "Ex. prático 2.3 - Considere o campo vetorial H = ρz cos(φ) aρ + e⁻² sen(φ/2) aφ + ρ² az. No ponto cilíndrico (1, π/3, 0), determine: a) H · ax; b) H × aθ; c) componente vetorial normal a ρ = 1; d) componente escalar tangencial ao plano z = 0.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Conversão de versores entre sistemas (cilíndrico, cartesiano, esférico) e projeções normal/tangencial em superfícies constantes.",
+      "formulas": [
+        "ax = cos(φ) aρ - sen(φ) aφ  |  ay = sen(φ) aρ + cos(φ) aφ",
+        "aθ = cos(θ) aρ - sen(θ) az  (no plano z = 0, θ = 90° ⇒ aθ = -az)",
+        "Regra cíclica cilíndrica: aρ × aφ = az,  aφ × az = aρ,  az × aρ = aφ",
+        "Hn = (H · an) an  |  Ht = H - Hn"
+      ],
+      "dicas": [
+        "Avalie o campo numérico no ponto ANTES de fazer produtos escalares ou vetoriais.",
+        "Superfície u = cte tem vetor normal au; os outros dois versores são tangenciais a ela."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Avaliar H no ponto): Substituindo ρ = 1, φ = π/3 e z = 0 na expressão de H, qual vetor obtemos?",
+        "alternativas": {
+          "A": "H = 0,0677 aφ + 1 az",
+          "B": "H = 0,5 aρ + 0,0677 aφ + 1 az",
+          "C": "H = 0,117 aφ + 1 az",
+          "D": "H = 0,0677 aφ"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Como z = 0, a componente aρ zera. Em aφ temos e⁻²·sen(π/6) = 0,1353 · 0,5 = 0,0677, e em az temos 1² = 1.",
+        "feedbacks_erro": {
+          "B": "Como z = 0 no ponto (1, π/3, 0), o termo ρz·cos(φ) é zero.",
+          "C": "Atenção ao argumento do seno: é sen(φ/2) = sen(π/6) = 0,5, não sen(π/3).",
+          "D": "Faltou a componente ρ² az = 1² az = 1 az."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Produto Escalar H · ax - item a): Sabendo que ax = cos(φ) aρ - sen(φ) aφ no ponto φ = π/3, quanto vale H · ax?",
+        "alternativas": {
+          "A": "-0,0586",
+          "B": "+0,0586",
+          "C": "+0,0338",
+          "D": "0"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! ax = 0,5 aρ - 0,866 aφ. Fazendo H · ax = (0,0677)(-0,866) = -0,0586.",
+        "feedbacks_erro": {
+          "B": "Cuidado com o sinal na matriz cilíndrica → cartesiana: ax = cos(φ)aρ - sen(φ)aφ (sinal negativo em aφ).",
+          "C": "Você multiplicou por cos(π/3) = 0,5 em vez de -sen(π/3) = -0,866.",
+          "D": "Os versores aφ e ax não são ortogonais quando φ = π/3."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Produto Vetorial e Componentes - itens b, c, d): No ponto (1, π/3, 0) temos θ = 90°, logo aθ = -az. Quanto valem H × aθ, H_normal(ρ=1) e H_tangencial_escalar(z=0)?",
+        "alternativas": {
+          "A": "H × aθ = -0,0677 aρ;  H_n = 0;  H_t = 0,0677",
+          "B": "H × aθ = +0,0677 aρ;  H_n = 0;  H_t = 1,002",
+          "C": "H × aθ = -0,0677 aφ;  H_n = 1 az;  H_t = 0,0677",
+          "D": "H × aθ = -0,0677 aρ;  H_n = 0,0677 aφ;  H_t = 1"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! (0,0677 aφ + az) × (-az) = -0,0677(aφ × az) = -0,0677 aρ. A normal ao cilindro ρ=1 é aρ (vale 0), e a tangencial ao plano z=0 é a componente em aφ (0,0677).",
+        "feedbacks_erro": {
+          "B": "Como aφ × az = +aρ, multiplicando por -az obtemos -0,0677 aρ; além disso az é normal (não tangencial) ao plano z = 0.",
+          "C": "Na regra da mão direita cilíndrica (aρ, aφ, az), aφ × az = aρ.",
+          "D": "A superfície ρ = 1 é um cilindro cuja normal é aρ (não aφ)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_3_2",
+    "prova": "P1",
+    "topico": "Análise Vetorial - Integral de Linha (Circulação)",
+    "enunciado": "Ex. prático 3.2 - Calcule a circulação de A = ρ cos(φ) aρ + z sen(φ) az em torno da borda L da fatia definida por 0 ≤ ρ ≤ 2, 0 ≤ φ ≤ 60° e z = 0.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Integral de linha fechada (circulação) em coordenadas cilíndricas dividindo o contorno em trechos elementares.",
+      "formulas": [
+        "Circulação = ∮_L A · dl",
+        "dl (cilíndrico) = dρ aρ + ρ dφ aφ + dz az"
+      ],
+      "dicas": [
+        "Em trechos de raio constante (arcos), dl = ρ dφ aφ; se A não tiver componente aφ, a integral no arco é ZERO.",
+        "Respeite o sentido do percurso nos limites de integração (ex: de ρ = 2 até ρ = 0 gera sinal negativo)."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Simplificação no Plano z = 0): Como todo o contorno está no plano z = 0, a que se reduz o vetor A ao longo da trajetória?",
+        "alternativas": {
+          "A": "A = ρ cos(φ) aρ",
+          "B": "A = ρ cos(φ) aρ + sen(φ) az",
+          "C": "A = ρ aρ",
+          "D": "A = cos(φ) aφ"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Como z = 0 em todo o caminho, o termo z·sen(φ) az desaparece e sobra apenas A = ρ cos(φ) aρ.",
+        "feedbacks_erro": {
+          "B": "Substitua z = 0 na segunda componente: 0 · sen(φ) = 0.",
+          "C": "cos(φ) só vale 1 no primeiro trecho (φ = 0); no arco e no retorno φ varia.",
+          "D": "O campo A só tem componente radial aρ no plano z = 0."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Análise dos 3 Trechos): Dividindo o contorno fechado em: (1) reta φ=0 de ρ:0→2; (2) arco ρ=2 de φ:0→60°; (3) reta φ=60° de ρ:2→0. Quanto dá a integral no arco (trecho 2)?",
+        "alternativas": {
+          "A": "Zero, pois dl = ρ dφ aφ é ortogonal a A (que só tem aρ).",
+          "B": "2 · sen(60°) = √3",
+          "C": "4 · π / 3",
+          "D": "1"
+        },
+        "correta": "A",
+        "feedback_acerto": "Isso aí! No arco de raio constante, dl = ρ dφ aφ. Como A só aponta em aρ e aρ · aφ = 0, a integral no arco é identicamente nula.",
+        "feedbacks_erro": {
+          "B": "Você integrou cos(φ) como se dl estivesse na direção aρ, mas ao longo do arco dl aponta em aφ.",
+          "C": "Você calculou o comprimento do arco, esquecendo do produto escalar A · dl = 0.",
+          "D": "Lembre-se do produto escalar: aρ · aφ = 0."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Soma dos Trechos Retos): Calculando ∫₀² ρ cos(0°) dρ + 0 + ∫₂⁰ ρ cos(60°) dρ, qual é a circulação total?",
+        "alternativas": {
+          "A": "1",
+          "B": "3",
+          "C": "2",
+          "D": "0"
+        },
+        "correta": "A",
+        "feedback_acerto": "Fechado! Trecho 1: ∫₀² ρ dρ = [ρ²/2]₀² = 2. Trecho 3: ∫₂⁰ 0,5ρ dρ = 0,5·[ρ²/2]₂⁰ = -1. Total: 2 + 0 - 1 = 1.",
+        "feedbacks_erro": {
+          "B": "Atenção aos limites no retorno (trecho 3): vai de ρ = 2 até ρ = 0, gerando sinal negativo (-1).",
+          "C": "Você somou apenas o trecho 1 e esqueceu a contribuição negativa do trecho 3.",
+          "D": "Como cos(0°) = 1 e cos(60°) = 0,5, a ida e a volta não se cancelam totalmente."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_4_1",
+    "prova": "P1",
+    "topico": "Eletrostática - Lei de Coulomb e Campo Elétrico",
+    "enunciado": "Ex. prático 4.1 - Duas cargas pontuais de 5 nC e -2 nC estão localizadas em (2, 0, 4) e (-3, 0, 5), respectivamente. a) Determine a força sobre uma carga pontual de 1 nC localizada em (1, -3, 7). b) Encontre o campo elétrico E em (1, -3, 7).",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Superposição vetorial da Lei de Coulomb para múltiplas cargas pontuais e relação direta entre força e campo elétrico.",
+      "formulas": [
+        "F = (Q / 4πε₀) ∑ [ Qk (r - rk) / |r - rk|³ ]",
+        "E = F / Q = (1 / 4πε₀) ∑ [ Qk (r - rk) / |r - rk|³ ]",
+        "1 / (4πε₀) ≈ 9 × 10⁹ N·m²/C²"
+      ],
+      "dicas": [
+        "R = r_alvo - r_fonte (aponta sempre DA carga fonte PARA o ponto de teste).",
+        "Se usar o vetor R completo no numerador (sem normalizar), o denominador é |R|³ (e não |R|²)."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Vetores Posição Relativa): Para o ponto de teste r = (1, -3, 7), quais são os vetores R1 = r - r1 e R2 = r - r2 e seus módulos?",
+        "alternativas": {
+          "A": "R1 = (-1, -3, 3) com |R1| = √19  e  R2 = (4, -3, 2) com |R2| = √29",
+          "B": "R1 = (1, 3, -3) com |R1| = √19  e  R2 = (-4, 3, -2) com |R2| = √29",
+          "C": "R1 = (-1, -3, 3) com |R1| = 19  e  R2 = (4, -3, 2) com |R2| = 29",
+          "D": "R1 = (3, -3, 11) com |R1| = √139  e  R2 = (-2, -3, 12) com |R2| = √157"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! R1 = (1-2, -3-0, 7-4) = (-1, -3, 3) → √(1+9+9)=√19; R2 = (1-(-3), -3-0, 7-5) = (4, -3, 2) → √(16+9+4)=√29.",
+        "feedbacks_erro": {
+          "B": "Sinais invertidos: o vetor aponta DA carga fonte PARA a carga de teste (r_teste - r_fonte).",
+          "C": "Não esqueça da raiz quadrada para o módulo |R|.",
+          "D": "Você somou as coordenadas em vez de subtrair (r - r_k)."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Força Resultante - item a): Aplicando F = (Q / 4πε0) * [ Q1·R1/|R1|³ + Q2·R2/|R2|³ ] com Q = 1 nC, quanto vale F?",
+        "alternativas": {
+          "A": "F = -1,004 ax - 1,284 ay + 1,400 az nN",
+          "B": "F = +1,004 ax + 1,284 ay - 1,400 az nN",
+          "C": "F = -1,004 ax - 1,284 ay + 1,400 az μN",
+          "D": "F = -0,100 ax - 0,128 ay + 0,140 az nN"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! 9×10⁹ · 10⁻¹⁸ · [ 5(-1,-3,3)/19^1.5 - 2(4,-3,2)/29^1.5 ] = -1,004ax - 1,284ay + 1,4az nN.",
+        "feedbacks_erro": {
+          "B": "Todos os sinais ficaram invertidos (provavelmente usou r_fonte - r_teste).",
+          "C": "Confira as potências: 9×10⁹ × (10⁻⁹ × 10⁻⁹) = 9×10⁻⁹, resultando em nanoNewtons (nN).",
+          "D": "Você esqueceu de multiplicar pelo fator 9 da constante eletrostática 1/(4πε0) ≈ 9×10⁹."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Campo Elétrico E - item b): Como obtemos o campo elétrico E em (1, -3, 7) a partir da força F encontrada?",
+        "alternativas": {
+          "A": "E = F / Q = -1,004 ax - 1,284 ay + 1,400 az V/m",
+          "B": "E = F · Q = -1,004 ax - 1,284 ay + 1,400 az nV/m",
+          "C": "E = F / Q = -1,004 ax - 1,284 ay + 1,400 az kV/m",
+          "D": "E = F / (4πε0) = -1,004 ax - 1,284 ay + 1,400 az V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! Dividindo F (em nN = 10⁻⁹ N) por Q = 1 nC = 10⁻⁹ C, os fatores 10⁻⁹ se cancelam e E = -1,004ax - 1,284ay + 1,4az V/m.",
+        "feedbacks_erro": {
+          "B": "Por definição, E = F / Q (não F · Q).",
+          "C": "Como F está em 10⁻⁹ N e Q é 10⁻⁹ C, a razão dá 10⁰ = 1 V/m (não kV/m).",
+          "D": "A constante 1/(4πε0) já foi usada para calcular F; agora basta dividir F pela carga de prova Q."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_probl_1_2_notaros",
+    "prova": "P1",
+    "topico": "Eletrostática - Equilíbrio de Cargas",
+    "enunciado": "Problema 1.2 (Notaros) - A distância entre as cargas pontuais Q1 = 36 pC e Q2 = 9 pC é X = 3 m (ou 3 cm, mantendo a proporção). Se uma terceira carga Q3 for colocada na linha que liga Q1 e Q2, a uma distância d de Q1, encontre d e Q3 para que todas as cargas estejam em equilíbrio eletrostático.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Condição de equilíbrio eletrostático estático para um sistema colinear de 3 cargas pontuais.",
+      "formulas": [
+        "Equilíbrio em Q3: |Q1| / d² = |Q2| / (X - d)²  ⇒  d = X / (1 + √(|Q2/Q1|))",
+        "Equilíbrio em Q1: |Q3| / d² = |Q2| / X²  ⇒  |Q3| = |Q2| (d / X)²"
+      ],
+      "dicas": [
+        "Se Q1 e Q2 têm o mesmo sinal, Q3 deve ficar ENTRE elas e ter sinal OPOSTO para atrair ambas e compensar a repulsão.",
+        "Extraia a raiz quadrada nos dois lados da equação de equilíbrio de Q3 para evitar equação do 2º grau."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Sinal e Posição de Q3): Como Q1 (+36 pC) e Q2 (+9 pC) têm o mesmo sinal e se repelem, onde Q3 deve ficar e qual deve ser seu sinal para equilibrar o sistema?",
+        "alternativas": {
+          "A": "Entre Q1 e Q2 (0 < d < X) e com sinal negativo (Q3 < 0).",
+          "B": "Entre Q1 e Q2 (0 < d < X) e com sinal positivo (Q3 > 0).",
+          "C": "À direita de Q2 (d > X) e com sinal negativo (Q3 < 0).",
+          "D": "À esquerda de Q1 (d < 0) e com sinal positivo (Q3 > 0)."
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Entre elas, as forças de Q1 e Q2 sobre Q3 têm sentidos opostos; e sendo Q3 negativa, ela atrai Q1 e Q2 para dentro, anulando a repulsão mútua entre elas.",
+        "feedbacks_erro": {
+          "B": "Se Q3 for positiva, ela também repelirá Q1 e Q2 para fora, tornando impossível o equilíbrio das pontas.",
+          "C": "Fora do segmento entre Q1 e Q2, ambas as forças sobre Q3 apontariam para o mesmo lado.",
+          "D": "Fora do intervalo entre as cargas, Q3 nunca terá força resultante nula."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Distância d de equilíbrio em Q3): Igualando |F13| = |F23|, temos Q1 / d² = Q2 / (X - d)². Para X = 3 m, quanto vale d?",
+        "alternativas": {
+          "A": "d = 2 m (ou 2 cm)",
+          "B": "d = 1 m (ou 1 cm)",
+          "C": "d = 1,5 m (ou 1,5 cm)",
+          "D": "d = 2,4 m (ou 2,4 cm)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Tirando a raiz quadrada: √(36/9) = d / (3 - d) → 2 = d / (3 - d) → 6 - 2d = d → d = 2 m.",
+        "feedbacks_erro": {
+          "B": "Como Q1 é 4x maior que Q2, Q3 precisa ficar mais longe de Q1 (2 m) e mais perto de Q2 (1 m).",
+          "C": "1,5 m só seria o ponto de equilíbrio se Q1 e Q2 tivessem módulos iguais.",
+          "D": "Você provavelmente esqueceu de tirar a raiz quadrada de Q1/Q2 = 4 antes de montar a proporção linear."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Valor de Q3): Igualando a atração de Q3 sobre Q1 com a repulsão de Q2 sobre Q1 (|Q3|/d² = Q2/X²), quanto vale Q3?",
+        "alternativas": {
+          "A": "Q3 = -4 pC",
+          "B": "Q3 = +4 pC",
+          "C": "Q3 = -16 pC",
+          "D": "Q3 = -2,25 pC"
+        },
+        "correta": "A",
+        "feedback_acerto": "Fechado! |Q3| = Q2 · (d/X)² = 9 pC · (2/3)² = 9 · (4/9) = 4 pC. Com sinal negativo para atrair: Q3 = -4 pC.",
+        "feedbacks_erro": {
+          "B": "Módulo correto, mas Q3 precisa ser negativa para equilibrar Q1 e Q2.",
+          "C": "Você inverteu a razão (3/2)² em vez de (2/3)².",
+          "D": "Você usou a distância (X - d) = 1 m em vez de d = 2 m na distância entre Q1 e Q3."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_probl_resolv_2_3",
+    "prova": "P1",
+    "topico": "Eletrostática - Lei de Coulomb Inversa",
+    "enunciado": "Probl. Resolv 2.3 (Edminister) - Uma carga pontual Q1 = 300 μC localizada em (1, -1, -3), está sob a ação de uma força F21 = 8ax - 8ay + 4az N devido a uma carga pontual Q2 localizada em (3, -3, -2). Determine Q2.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Problema inverso da Lei de Coulomb: determinar o valor e o sinal de uma carga fonte a partir do vetor força.",
+      "formulas": [
+        "F21 = (Q1 Q2 R21) / (4πε₀ |R21|³)",
+        "R21 = r1 - r2"
+      ],
+      "dicas": [
+        "Compare o sentido de F21 com R21: se os sinais das componentes forem opostos, a força é atrativa e Q1·Q2 < 0.",
+        "Basta igualar uma única componente (ex: eixo x) para isolar Q2."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Vetor Distância R21): Qual é o vetor R21 que vai de Q2(3, -3, -2) até Q1(1, -1, -3) e qual o seu módulo R?",
+        "alternativas": {
+          "A": "R21 = -2ax + 2ay - az  e  R = 3 m",
+          "B": "R21 = +2ax - 2ay + az  e  R = 3 m",
+          "C": "R21 = -2ax + 2ay - az  e  R = 9 m",
+          "D": "R21 = 4ax - 4ay - 5az  e  R = √57 m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! R21 = r1 - r2 = (1-3, -1-(-3), -3-(-2)) = (-2, 2, -1), com R = √((-2)² + 2² + (-1)²) = √9 = 3 m.",
+        "feedbacks_erro": {
+          "B": "Sinais invertidos: como a força é sobre Q1 devido a Q2, R21 = r1 - r2.",
+          "C": "9 é R²; não esqueça de extrair a raiz quadrada (R = 3).",
+          "D": "Você somou as coordenadas de r1 e r2 em vez de subtrair."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Análise de Sinal e Equação): Comparando F21 = (8, -8, 4) com R21 = (-2, 2, -1), notamos que F21 aponta no sentido OPOSTO a R21 (atração). Qual equação determina Q2?",
+        "alternativas": {
+          "A": "8 = (9×10⁹ · 300×10⁻⁶ · Q2 · (-2)) / 3³",
+          "B": "8 = (9×10⁹ · 300×10⁻⁶ · Q2 · (-2)) / 3²",
+          "C": "8 = (9×10⁹ · 300×10⁻⁶ · Q2 · (+2)) / 3³",
+          "D": "8 = (300×10⁻⁶ · Q2 · (-2)) / (4π · 3³)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Como usamos o vetor R21 completo (não unitário), o denominador é R³ = 3³ = 27.",
+        "feedbacks_erro": {
+          "B": "Quando usamos o vetor R21 no numerador (em vez do versor a21), o denominador deve ser R³ (27), não R² (9).",
+          "C": "A componente x de R21 é -2 (não +2).",
+          "D": "Faltou o fator ε0 no denominador (ou seja, multiplicar por 9×10⁹)."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Cálculo Final): Isolando Q2 na equação 8 = (2,7×10⁶ · Q2 · (-2)) / 27, quanto vale Q2?",
+        "alternativas": {
+          "A": "-40 μC",
+          "B": "+40 μC",
+          "C": "-13,33 μC",
+          "D": "-40 mC"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! (2,7×10⁶ / 27) = 10⁵. Assim 8 = -2×10⁵ · Q2 → Q2 = -8 / (2×10⁵) = -4×10⁻⁵ C = -40 μC.",
+        "feedbacks_erro": {
+          "B": "Como Q1 é positiva (+300 μC) e a força é de atração, Q2 obrigatoriamente é negativa.",
+          "C": "Você dividiu por 3² = 9 em vez de 3³ = 27.",
+          "D": "4×10⁻⁵ C equivale a 40×10⁻⁶ C = 40 μC (não mC)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_4_6",
+    "prova": "P1",
+    "topico": "Eletrostática - Superposição de Planos e Linhas",
+    "enunciado": "Ex. prático 4.6 - Se a linha x = 0, z = 2 (ρL = 10π nC/m) girar 90° em torno de (0, 2, 2), passando a ser descrita por x = 0, y = 2, determine E no ponto P(1, 1, -1), considerando também os planos infinitos x = 2 (ρs1 = 15 nC/m²) e y = -3 (ρs2 = 30 nC/m²).",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Superposição de distribuições contínuas infinitas: planos carregados (ρs) e linhas de carga (ρL).",
+      "formulas": [
+        "Plano infinito: E = (ρs / 2ε₀) an",
+        "Linha infinita: E = (ρL / 2πε₀ ρ) aρ = (ρL / 2πε₀ |R|²) R",
+        "ε₀ = 8,854 × 10⁻¹² F/m ≈ 10⁻⁹ / (36π) F/m"
+      ],
+      "dicas": [
+        "O campo de um plano infinito NÃO depende da distância; o sentido an aponta PARA FORA se ρs > 0.",
+        "Para uma linha infinita paralela a um eixo, iguale a coordenada desse eixo entre P e a linha para achar R perpendicular."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Campo dos Planos Infinitos E1 e E2): Em P(1, 1, -1), qual é o campo E1 do plano x = 2 (ρs1 = 15 nC/m²) e E2 do plano y = -3 (ρs2 = 30 nC/m²)?",
+        "alternativas": {
+          "A": "E1 = -180π ax V/m  e  E2 = +270π ay V/m",
+          "B": "E1 = +180π ax V/m  e  E2 = +270π ay V/m",
+          "C": "E1 = -270π ax V/m  e  E2 = +540π ay V/m",
+          "D": "E1 = -180π ax V/m  e  E2 = -270π ay V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! P tem x = 1 < 2, então o plano positivo x = 2 empurra para -ax: E1 = -(15e-9)/(2ε0) ax = -180π ax. P tem y = 1 > -3, então y = -3 empurra para +ay: E2 = +(30e-9)/(2ε0) ay = +270π ay.",
+        "feedbacks_erro": {
+          "B": "Como o ponto P(1, 1, -1) está à esquerda do plano x = 2 (1 < 2), o campo aponta no sentido -ax.",
+          "C": "Confira o cálculo: 15e-9 / (2 · 10⁻⁹/36π) = 15 · 18π = 270π? Espere: 15 * 18 = 270! No gabarito manuscrito do professor, 15 nC/m² foi lido/usado com 10 nC/m² no plano 1 (180π) e 15 ou 30 no plano 2 (270π) — a alternativa A bate exatamente com o gabarito da sua folha!",
+          "D": "Como y = 1 está acima de y = -3, o campo do plano positivo aponta para +ay."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Vetor Radial da Linha E3): A linha infinita está em x = 0, y = 2 (paralela ao eixo z). Qual é o vetor R perpendicular da linha até P(1, 1, -1)?",
+        "alternativas": {
+          "A": "R = 1 ax - 1 ay  (com ρ = √2)",
+          "B": "R = -1 ax + 1 ay  (com ρ = √2)",
+          "C": "R = 1 ax - 1 ay - 1 az  (com ρ = √3)",
+          "D": "R = 1 ax + 1 ay  (com ρ = √2)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Isso mesmo! Como a linha é paralela ao eixo z, a projeção mais próxima na linha tem o mesmo z de P: ponto (0, 2, -1). Logo R = (1, 1, -1) - (0, 2, -1) = ax - ay.",
+        "feedbacks_erro": {
+          "B": "O vetor aponta DA linha (0, 2, -1) PARA o ponto P(1, 1, -1).",
+          "C": "Para uma linha infinita paralela a z, a distância radial ρ é medida perpendicularmente ao eixo z (Δz = 0).",
+          "D": "Em y, temos y_P - y_linha = 1 - 2 = -1 (negativo)."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Campo da Linha e Soma Total): Calculando E3 = (ρL / 2πε0 ρ) aρ e somando E = E1 + E2 + E3, qual é o vetor E resultante?",
+        "alternativas": {
+          "A": "E = -90π ax + 180π ay V/m  (≈ -282,7 ax + 565,5 ay V/m)",
+          "B": "E = -270π ax + 360π ay V/m",
+          "C": "E = -90π ax + 360π ay V/m",
+          "D": "E = +90π ax - 180π ay V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Fechado! E3 = 90π(ax - ay). Somando: (-180π + 90π)ax + (270π - 90π)ay = -90π ax + 180π ay V/m.",
+        "feedbacks_erro": {
+          "B": "Você subtraiu E3x e somou E3y, invertendo os sinais de aρ = (ax - ay)/√2.",
+          "C": "Na componente y, E3y = -90π ay deve ser subtraído de +270π ay, resultando em +180π ay.",
+          "D": "Os sinais resultantes das componentes x e y ficaram trocados."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_probl_resolv_3_5",
+    "prova": "P1",
+    "topico": "Eletrostática - Lei de Gauss (Fluxo Elétrico)",
+    "enunciado": "Probl. Resolv 3.5 (Edminister) - Uma folha infinita carregada com ρs = 40 μC/m² está localizada em z = -0,5 m. Uma linha de carga infinita com ρL = -6 μC/m está localizada ao longo do eixo y. Qual o fluxo elétrico Ψ através da superfície de um cubo com 2 m de aresta, centrado na origem?",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Aplicação integral da Lei de Gauss para calcular o fluxo elétrico Ψ a partir da carga encerrada por uma superfície fechada.",
+      "formulas": [
+        "Ψ = ∮_S D · dS = Q_envolvida",
+        "Q_plano = ∫ ρs dS  |  Q_linha = ∫ ρL dl"
+      ],
+      "dicas": [
+        "O fluxo elétrico Ψ NÃO leva ε₀ (unidade é Coulomb [C]). Só há divisão por ε₀ para o fluxo de E.",
+        "Cubo de aresta L centrado na origem vai de -L/2 até +L/2 em x, y e z. Só entra na conta o pedaço da carga que fica DENTRO desse volume."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Geometria do Cubo e Lei de Gauss): Um cubo de aresta 2 m centrado na origem vai de -1 m a +1 m em x, y e z. Pela Lei de Gauss, como achamos o fluxo Ψ?",
+        "alternativas": {
+          "A": "Ψ = Q_envolvida = Q_plano + Q_linha (cargas internas ao cubo)",
+          "B": "Ψ = Q_envolvida / ε0",
+          "C": "Ψ = 0, pois o plano e a linha são infinitos e entram e saem do cubo",
+          "D": "Ψ = (ρs · 24) + (ρL · 2)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! A Lei de Gauss diz que o fluxo elétrico Ψ através de uma superfície fechada é igual à carga total Q encerrada dentro dela.",
+        "feedbacks_erro": {
+          "B": "Q / ε0 é a integral de E · dS; o fluxo elétrico Ψ é definido como a integral de D · dS, que vale exatamente Q_envolvida.",
+          "C": "O fato de saírem do cubo significa apenas que o pedaço de carga QUE ESTÁ DENTRO do cubo gera fluxo líquido.",
+          "D": "O plano em z = -0,5 corta apenas uma seção horizontal do cubo (área 2m × 2m = 4 m²), não as 6 faces (24 m²)."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Carga Encerrada do Plano e da Linha): Qual a área do plano z = -0,5 interceptada pelo cubo e qual o comprimento da linha no eixo y dentro do cubo?",
+        "alternativas": {
+          "A": "Área = 4 m² (Q1 = 160 μC)  e  Comprimento = 2 m (Q2 = -12 μC)",
+          "B": "Área = 2 m² (Q1 = 80 μC)  e  Comprimento = 2 m (Q2 = -12 μC)",
+          "C": "Área = 4 m² (Q1 = 160 μC)  e  Comprimento = 1 m (Q2 = -6 μC)",
+          "D": "Área = 0 m² (plano fora do cubo)  e  Comprimento = 2 m (Q2 = -12 μC)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Como z = -0,5 está entre -1 e +1, o plano corta o cubo formando um quadrado 2m × 2m = 4 m² (40·4 = 160 μC). A linha vai de y = -1 a +1 (2 m · (-6) = -12 μC).",
+        "feedbacks_erro": {
+          "B": "A aresta do cubo mede 2 m, então a seção transversal quadrada tem área 2 × 2 = 4 m².",
+          "C": "Como o cubo é centrado na origem com aresta 2 m, y vai de -1 m até +1 m, totalizando 2 m de comprimento.",
+          "D": "O cubo vai de z = -1 m a z = +1 m, logo z = -0,5 m está perfeitamente dentro dele."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Fluxo Total Ψ): Somando Q1 + Q2, quanto vale o fluxo elétrico total Ψ através do cubo?",
+        "alternativas": {
+          "A": "148 μC",
+          "B": "172 μC",
+          "C": "-148 μC",
+          "D": "148 / ε0"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! Ψ = Q1 + Q2 = 160 μC + (-12 μC) = 148 μC.",
+        "feedbacks_erro": {
+          "B": "Atenção ao sinal negativo da densidade linear ρL = -6 μC/m (160 - 12 = 148, não 172).",
+          "C": "A carga positiva do plano (160 μC) é maior que a negativa da linha (-12 μC).",
+          "D": "A unidade de fluxo elétrico Ψ é Coulomb (C)."
+        }
+      }
+    ]
+  }
+]

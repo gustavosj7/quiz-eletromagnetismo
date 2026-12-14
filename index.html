@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eletromag I - Tutor Socrático</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      background-color: #0F172A;
+      color: #F8FAFC;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .card-dark {
+      background-color: #1E293B;
+      border: 1px solid #334155;
+    }
+    .alt-btn {
+      background-color: #1E293B;
+      border: 1px solid #334155;
+      transition: all 0.15s ease;
+    }
+    .alt-btn:hover:not(:disabled) {
+      border-color: #38BDF8;
+      background-color: #263349;
+    }
+    .alt-btn:disabled {
+      cursor: default;
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-6">
+
+  <!-- MODAL DE MINI-LOGIN (NOME) -->
+  <div id="modal-login" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4 hidden">
+    <div class="card-dark rounded-xl max-w-md w-full p-6 shadow-2xl space-y-5">
+      <div class="flex items-center gap-3">
+        <span class="text-sky-400 text-2xl">⚡</span>
+        <div>
+          <h2 class="text-lg font-bold text-slate-100">Eletromag I — Treino Guiado</h2>
+          <p class="text-xs text-slate-400">Digite seu nome ou apelido para entrar no ranking</p>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <label for="input-nome" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Seu Nome</label>
+        <input
+          id="input-nome"
+          type="text"
+          maxlength="24"
+          placeholder="Ex: Gustavo"
+          class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-400"
+        />
+      </div>
+      <button
+        id="btn-entrar"
+        class="w-full rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 transition"
+      >
+        Começar a Estudar →
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DO RANKING -->
+  <div id="modal-ranking" class="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 hidden">
+    <div class="card-dark rounded-xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-amber-400 text-xl">🏆</span>
+          <h2 class="text-base font-bold text-slate-100">Ranking da Turma — Eletromag I</h2>
+        </div>
+        <button id="btn-fechar-ranking" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <div id="lista-ranking" class="space-y-2 max-h-80 overflow-y-auto">
+        <p class="text-sm text-slate-400 text-center py-4">Carregando placar...</p>
+      </div>
+      <div class="flex justify-between items-center pt-2 border-t border-slate-700 text-xs text-slate-400">
+        <span>Logado como: <strong id="lbl-usuario-modal" class="text-sky-400"></strong></span>
+        <button id="btn-trocar-nome" class="underline hover:text-slate-200">Trocar nome</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTAINER PRINCIPAL -->
+  <div class="max-w-4xl mx-auto space-y-4">
+
+    <!-- HEADER / HUD -->
+    <header class="card-dark rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="text-sky-400 text-xl">⚡</span>
+        <span class="font-bold text-sm md:text-base tracking-wide text-slate-100">ELETROMAG I — TREINO GUIADO</span>
+        <span id="txt-rank" class="px-2.5 py-1 rounded-md bg-slate-900 font-bold text-xs text-gray-400">RANK E</span>
+      </div>
+
+      <div class="flex items-center gap-4 flex-wrap text-xs md:text-sm">
+        <span id="txt-xp" class="font-bold text-sky-400">XP: 0</span>
+        <span id="txt-streak" class="font-bold text-amber-400">Combo: 0x</span>
+        <span id="txt-contador" class="text-slate-400">Dominadas: 0/0</span>
+        <button
+          id="btn-abrir-ranking"
+          class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-400 font-semibold text-xs flex items-center gap-1.5 transition"
+        >
+          <span>🏆</span>
+          <span id="lbl-nome-header">Ranking</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- BARRA DE FILTROS -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div>
+          <select id="dd-prova" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-sky-400">
+            <option value="TODAS">Prova: TODAS</option>
+          </select>
+        </div>
+
+        <div>
+          <select id="dd-topico" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-slate-100 max-w-xs focus:outline-none focus:border-sky-400">
+            <option value="TODOS">Tópico: TODOS</option>
+          </select>
+        </div>
+
+        <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer select-none">
+          <input id="chk-nao-resolvidas" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded" />
+          <span>Priorizar pendentes</span>
+        </label>
+      </div>
+
+      <button
+        id="btn-pular"
+        class="px-3.5 py-2 rounded-lg border border-slate-600 hover:border-sky-400 text-slate-200 text-sm font-medium flex items-center gap-2 transition"
+      >
+        <span>🔀</span>
+        <span>Sortear Outra Questão</span>
+      </button>
+    </div>
+
+    <!-- CARD DO ENUNCIADO -->
+    <section class="card-dark rounded-xl p-4 md:p-5 space-y-2.5">
+      <div id="txt-meta" class="text-xs font-semibold text-sky-400">Carregando banco de questões...</div>
+      <p id="txt-enunciado" class="text-base text-slate-50 leading-relaxed whitespace-pre-line"></p>
+      <img id="img-questao" src="" alt="Figura da questão" class="hidden max-h-48 object-contain rounded-lg mt-2" />
+    </section>
+
+    <!-- CARD DA ETAPA GUIADA -->
+    <section id="card-etapa" class="rounded-xl bg-slate-900 border border-slate-700 p-4 md:p-5 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <span id="txt-etapa-titulo" class="text-xs font-bold text-slate-400 tracking-wider">ETAPA 1 DE 1</span>
+      </div>
+
+      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+        <div id="pb-etapas" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <p id="txt-pergunta" class="text-base font-semibold text-slate-200 leading-relaxed"></p>
+
+      <div id="col-alternativas" class="space-y-2.5"></div>
+
+      <div id="box-feedback" class="hidden p-3.5 rounded-lg text-sm leading-relaxed"></div>
+
+      <div class="flex justify-end">
+        <button
+          id="btn-proxima-etapa"
+          class="hidden px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition"
+        >
+          Próxima Etapa →
+        </button>
+      </div>
+    </section>
+
+    <!-- CARD DE RESUMO PÓS-QUESTÃO / COLA A4 -->
+    <section id="card-resumo-a4" class="hidden rounded-xl bg-slate-800 border-2 border-amber-500 p-4 md:p-5 space-y-3">
+      <div class="flex items-center gap-2">
+        <span class="text-amber-400 text-xl">📋</span>
+        <h3 class="font-bold text-sm md:text-base text-amber-400">RESUMO PÓS-QUESTÃO • O QUE LEVAR NA FOLHA A4</h3>
+      </div>
+
+      <hr class="border-slate-700" />
+
+      <div class="space-y-1">
+        <div class="text-xs font-bold text-sky-400">📌 O que esta questão cobrou:</div>
+        <p id="txt-resumo-cobrado" class="text-sm text-slate-200"></p>
+      </div>
+
+      <div class="space-y-1">
+        <div class="text-xs font-bold text-emerald-400">📐 Fórmulas-chave:</div>
+        <ul id="col-resumo-formulas" class="space-y-1 text-sm text-emerald-200 font-mono"></ul>
+      </div>
+
+      <div class="space-y-1">
+        <div class="text-xs font-bold text-pink-400">💡 Dicas de ouro / Armadilhas:</div>
+        <ul id="col-resumo-dicas" class="space-y-1 text-sm text-pink-200"></ul>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button
+          id="btn-avancar-pos-resumo"
+          class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition"
+        >
+          Próxima Questão →
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURAÇÃO DO SUPABASE
+    // =========================================================================
+    const SUPABASE_URL = "https://fsmyuhfrxhnekcxyuueh.supabase.co/rest/v1/";
+    const SUPABASE_ANON_KEY = "sb_publishable_skCC18XIZoaH4I_IG1tISw_uQDV-rEa";
+
+    // Lista dos arquivos JSON dentro da pasta data/ no GitHub
+    const ARQUIVOS_JSON = [
+      "data/data_p1.json",
+      "data/data_p2_1.json",
+      "data/data_p2_2_2.json",
+      "data/data_p2_3_2.json",
+      "data/data_p3_1_2.json",
+      "data/data_p3_2_2.json",
+      "data/data_p3_3_2.json"
+    ];
+
+    let sb = null;
+    if (SUPABASE_URL.startsWith("http") && window.supabase) {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    // =========================================================================
+    // 2. ESTADO & PERSISTÊNCIA LOCAL
+    // =========================================================================
+    let todasQuestoes = [];
+    let usuarioAtual = localStorage.getItem("eletromag_usuario") || "";
+
+    function chaveProgresso() {
+      return `eletromag_prog_${usuarioAtual.toLowerCase().trim() || "anon"}`;
+    }
+
+    function carregarProgresso() {
+      const salvo = localStorage.getItem(chaveProgresso());
+      if (salvo) {
+        try { return JSON.parse(salvo); } catch (e) {}
+      }
+      return { xp: 0, streak: 0, resolvidas: [], etapas_acertadas: [], erros_por_questao: {} };
+    }
+
+    let progresso = carregarProgresso();
+
+    function salvarProgresso() {
+      localStorage.setItem(chaveProgresso(), JSON.stringify(progresso));
+      sincronizarSupabase();
+    }
+
+    function calcularRank(xp) {
+      if (xp >= 1500) return { nome: "RANK S", cor: "#FF4B4B" };
+      if (xp >= 1000) return { nome: "RANK A", cor: "#FFA500" };
+      if (xp >= 600)  return { nome: "RANK B", cor: "#A855F7" };
+      if (xp >= 300)  return { nome: "RANK C", cor: "#3B82F6" };
+      if (xp >= 100)  return { nome: "RANK D", cor: "#10B981" };
+      return { nome: "RANK E", cor: "#9CA3AF" };
+    }
+
+    // =========================================================================
+    // 3. INTEGRAÇÃO COM O SUPABASE (RANKING COMPARTILHADO)
+    // =========================================================================
+    async function sincronizarSupabase() {
+      if (!sb || !usuarioAtual) return;
+      const rank = calcularRank(progresso.xp);
+      try {
+        await sb.from("ranking").upsert({
+          nome: usuarioAtual,
+          xp: progresso.xp,
+          acertos: progresso.resolvidas.length,
+          rank: rank.nome,
+          updated_at: new Date().toISOString()
+        }, { onConflict: "nome" });
+      } catch (err) {
+        console.warn("Erro ao sincronizar ranking:", err);
+      }
+    }
+
+    async function carregarRanking() {
+      const container = document.getElementById("lista-ranking");
+      if (!sb) {
+        container.innerHTML = `<p class="text-xs text-amber-300 bg-amber-950/50 border border-amber-700 p-3 rounded-lg">
+          Configure <code>SUPABASE_URL</code> e <code>SUPABASE_ANON_KEY</code> no topo do script para ativar o ranking online entre os colegas.
+        </p>`;
+        return;
+      }
+
+      container.innerHTML = `<p class="text-sm text-slate-400 text-center py-4">Buscando placar...</p>`;
+      const { data, error } = await sb
+        .from("ranking")
+        .select("*")
+        .order("xp", { ascending: false });
+
+      if (error || !data) {
+        container.innerHTML = `<p class="text-sm text-red-400 text-center py-4">Erro ao carregar ranking. Verifique a tabela no Supabase.</p>`;
+        return;
+      }
+
+      if (data.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-400 text-center py-4">Nenhum jogador pontuou ainda!</p>`;
+        return;
+      }
+
+      const medalhas = ["🥇", "🥈", "🥉"];
+      container.innerHTML = data.map((row, idx) => {
+        const destaque = row.nome.toLowerCase() === usuarioAtual.toLowerCase()
+          ? "border-sky-500 bg-sky-950/30"
+          : "border-slate-700 bg-slate-900/80";
+        const pos = medalhas[idx] || `#${idx + 1}`;
+        return `
+          <div class="flex items-center justify-between p-3 rounded-lg border ${destaque}">
+            <div class="flex items-center gap-3">
+              <span class="text-lg font-bold w-7 text-center">${pos}</span>
+              <div>
+                <div class="font-bold text-sm text-slate-100">${row.nome}</div>
+                <div class="text-xs text-slate-400">${row.acertos || 0} questões dominadas • ${row.rank || "RANK E"}</div>
+              </div>
+            </div>
+            <div class="font-bold text-sky-400 text-sm">${row.xp || 0} XP</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. LÓGICA DO QUIZ SOCRÁTICO (ESPELHO DO main.py)
+    // =========================================================================
+    const estado = {
+      questao_atual: null,
+      etapa_idx: 0,
+      errou_na_etapa: false,
+      filtro_prova: "TODAS",
+      filtro_topico: "TODOS",
+      apenas_nao_resolvidas: true
+    };
+
+    function atualizarHUD() {
+      const rank = calcularRank(progresso.xp);
+      const elRank = document.getElementById("txt-rank");
+      elRank.textContent = rank.nome;
+      elRank.style.color = rank.cor;
+
+      document.getElementById("txt-xp").textContent = `XP: ${progresso.xp}`;
+      document.getElementById("txt-streak").textContent = `Combo: ${progresso.streak}x`;
+      document.getElementById("txt-contador").textContent = `Dominadas: ${progresso.resolvidas.length}/${todasQuestoes.length}`;
+      document.getElementById("lbl-nome-header").textContent = usuarioAtual ? `${usuarioAtual} • Ranking` : "Ranking";
+    }
+
+    function popularFiltros() {
+      const ddProva = document.getElementById("dd-prova");
+      const ddTopico = document.getElementById("dd-topico");
+
+      const provas = ["TODAS", ...Array.from(new Set(todasQuestoes.map(q => q.prova))).sort()];
+      ddProva.innerHTML = provas.map(p => `<option value="${p}">${p === "TODAS" ? "Prova: TODAS" : p}</option>`).join("");
+
+      const topicos = ["TODOS", ...Array.from(new Set(todasQuestoes.map(q => q.topico))).sort()];
+      ddTopico.innerHTML = topicos.map(t => `<option value="${t}">${t === "TODOS" ? "Tópico: TODOS" : t}</option>`).join("");
+    }
+
+    function filtrarQuestoes() {
+      let filtradas = todasQuestoes;
+      if (estado.filtro_prova !== "TODAS") {
+        filtradas = filtradas.filter(q => q.prova === estado.filtro_prova);
+      }
+      if (estado.filtro_topico !== "TODOS") {
+        filtradas = filtradas.filter(q => q.topico === estado.filtro_topico);
+      }
+      if (estado.apenas_nao_resolvidas) {
+        const pendentes = filtradas.filter(q => !progresso.resolvidas.includes(q.id));
+        if (pendentes.length > 0) return pendentes;
+      }
+      return filtradas;
+    }
+
+    function sortearQuestao() {
+      const pool = filtrarQuestoes();
+      if (pool.length === 0) {
+        document.getElementById("txt-meta").textContent = "Aviso";
+        document.getElementById("txt-enunciado").textContent = "Nenhuma questão encontrada para este filtro.";
+        document.getElementById("col-alternativas").innerHTML = "";
+        return;
+      }
+
+      let candidatas = pool.filter(q => !estado.questao_atual || q.id !== estado.questao_atual.id);
+      if (candidatas.length === 0) candidatas = pool;
+
+      estado.questao_atual = candidatas[Math.floor(Math.random() * candidatas.length)];
+      estado.etapa_idx = 0;
+      estado.errou_na_etapa = false;
+      renderizarEtapa();
+    }
+
+    function aoClicarAlternativa(letraEscolhida) {
+      const q = estado.questao_atual;
+      const etapa = q.etapas[estado.etapa_idx];
+      const correta = etapa.correta;
+      const boxFeedback = document.getElementById("box-feedback");
+      const btnProxima = document.getElementById("btn-proxima-etapa");
+      const botoes = document.querySelectorAll("#col-alternativas button");
+
+      if (letraEscolhida === correta) {
+        const chaveEtapa = `${q.id}_e${estado.etapa_idx}`;
+        const jaPontuouEtapa = (progresso.etapas_acertadas || []).includes(chaveEtapa);
+        let ganho = 0;
+
+        if (!jaPontuouEtapa) {
+          ganho = !estado.errou_na_etapa ? 25 : 10;
+          progresso.xp += ganho;
+          if (!progresso.etapas_acertadas) progresso.etapas_acertadas = [];
+          progresso.etapas_acertadas.push(chaveEtapa);
+        }
+
+        if (!estado.errou_na_etapa) {
+          progresso.streak += 1;
+        }
+
+        botoes.forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.letra === correta) {
+            btn.style.backgroundColor = "#065F46";
+            btn.style.border = "2px solid #10B981";
+          }
+        });
+
+        const msgSucesso = etapa.feedback_acerto || "Exato! Passo concluído com sucesso.";
+        boxFeedback.classList.remove("hidden");
+        boxFeedback.style.backgroundColor = "#064E3B";
+        boxFeedback.style.border = "1px solid #10B981";
+        boxFeedback.style.color = "#A7F3D0";
+        boxFeedback.textContent = ganho > 0 ? `✅ (+${ganho} XP) ${msgSucesso}` : `✅ ${msgSucesso}`;
+
+        const ehUltima = estado.etapa_idx === q.etapas.length - 1;
+        if (ehUltima) {
+          if (!progresso.resolvidas.includes(q.id)) {
+            progresso.resolvidas.push(q.id);
+            progresso.xp += 50;
+          }
+          btnProxima.textContent = "Ver Resumo e Cola A4 📋";
+        } else {
+          btnProxima.textContent = "Próxima Etapa →";
+        }
+
+        salvarProgresso();
+        atualizarHUD();
+        btnProxima.classList.remove("hidden");
+      } else {
+        estado.errou_na_etapa = true;
+        progresso.streak = 0;
+        progresso.erros_por_questao[q.id] = (progresso.erros_por_questao[q.id] || 0) + 1;
+        salvarProgresso();
+        atualizarHUD();
+
+        botoes.forEach(btn => {
+          if (btn.dataset.letra === letraEscolhida) {
+            btn.disabled = true;
+            btn.style.backgroundColor = "#7F1D1D";
+            btn.style.border = "1px solid #EF4444";
+          }
+        });
+
+        const dica = (etapa.feedbacks_erro && etapa.feedbacks_erro[letraEscolhida]) ||
+          "Revise o conceito e os sinais dessa etapa e tente outra alternativa.";
+        boxFeedback.classList.remove("hidden");
+        boxFeedback.style.backgroundColor = "#450A0A";
+        boxFeedback.style.border = "1px solid #EF4444";
+        boxFeedback.style.color = "#FECACA";
+        boxFeedback.textContent = `❌ Não é bem por aí: ${dica}`;
+      }
+    }
+
+    function exibirResumoA4() {
+      const q = estado.questao_atual;
+      const resumo = q.resumo_a4 || {};
+      const ulFormulas = document.getElementById("col-resumo-formulas");
+      const ulDicas = document.getElementById("col-resumo-dicas");
+      ulFormulas.innerHTML = "";
+      ulDicas.innerHTML = "";
+
+      if (typeof resumo === "string") {
+        document.getElementById("txt-resumo-cobrado").textContent = `Aplicação prática de ${q.topico}.`;
+        ulFormulas.innerHTML = `<li>• ${resumo}</li>`;
+        if (q.resposta_final) {
+          ulDicas.innerHTML = `<li>• Gabarito final: ${q.resposta_final}</li>`;
+        }
+      } else {
+        document.getElementById("txt-resumo-cobrado").textContent = resumo.cobrado || `Aplicação prática de ${q.topico}.`;
+        const formulas = resumo.formulas || ["(Nenhuma fórmula cadastrada para esta questão)"];
+        formulas.forEach(f => {
+          const li = document.createElement("li");
+          li.textContent = `• ${f}`;
+          ulFormulas.appendChild(li);
+        });
+        const dicas = resumo.dicas || ["Revise sinais, unidades e sistemas de coordenadas."];
+        dicas.forEach(d => {
+          const li = document.createElement("li");
+          li.textContent = `• ${d}`;
+          ulDicas.appendChild(li);
+        });
+      }
+
+      document.getElementById("card-etapa").classList.add("hidden");
+      document.getElementById("card-resumo-a4").classList.remove("hidden");
+    }
+
+    function renderizarEtapa() {
+      const q = estado.questao_atual;
+      const idx = estado.etapa_idx;
+      const totalEtapas = q.etapas.length;
+      const etapa = q.etapas[idx];
+
+      document.getElementById("card-etapa").classList.remove("hidden");
+      document.getElementById("card-resumo-a4").classList.add("hidden");
+
+      const statusQ = progresso.resolvidas.includes(q.id) ? " [JÁ DOMINADA]" : "";
+      document.getElementById("txt-meta").textContent = `${q.prova}  •  ${q.topico}  •  ID: ${q.id}${statusQ}`;
+      document.getElementById("txt-enunciado").textContent = q.enunciado;
+
+      const img = document.getElementById("img-questao");
+      if (q.imagem) {
+        img.src = q.imagem;
+        img.classList.remove("hidden");
+      } else {
+        img.classList.add("hidden");
+      }
+
+      document.getElementById("pb-etapas").style.width = `${((idx + 1) / totalEtapas) * 100}%`;
+      document.getElementById("txt-etapa-titulo").textContent = `ETAPA ${idx + 1} DE ${totalEtapas}`;
+
+      const boxFeedback = document.getElementById("box-feedback");
+      boxFeedback.classList.add("hidden");
+
+      const colAlt = document.getElementById("col-alternativas");
+      colAlt.innerHTML = "";
+      const btnProxima = document.getElementById("btn-proxima-etapa");
+
+      if (typeof etapa === "string") {
+        document.getElementById("txt-pergunta").textContent = etapa;
+        const ehUltima = idx === totalEtapas - 1;
+        if (ehUltima) {
+          if (!progresso.resolvidas.includes(q.id)) {
+            progresso.resolvidas.push(q.id);
+            progresso.xp += 50;
+            salvarProgresso();
+          }
+          btnProxima.textContent = "Ver Resumo e Cola A4 📋";
+        } else {
+          btnProxima.textContent = "Próxima Etapa →";
+        }
+        btnProxima.classList.remove("hidden");
+      } else {
+        document.getElementById("txt-pergunta").textContent = etapa.pergunta;
+        btnProxima.classList.add("hidden");
+
+        ["A", "B", "C", "D"].forEach(letra => {
+          const textoAlt = etapa.alternativas[letra];
+          const btn = document.createElement("button");
+          btn.dataset.letra = letra;
+          btn.className = "alt-btn w-full text-left p-3.5 rounded-lg flex items-center gap-3.5";
+          btn.onclick = () => aoClicarAlternativa(letra);
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center font-bold text-sm text-slate-100 shrink-0">${letra}</span>
+            <span class="text-sm text-slate-100 leading-snug">${textoAlt}</span>
+          `;
+          colAlt.appendChild(btn);
+        });
+      }
+
+      atualizarHUD();
+    }
+
+    // =========================================================================
+    // 5. CARREGAMENTO DOS JSONS & EVENTOS
+    // =========================================================================
+    async function iniciarApp() {
+      const resultados = await Promise.allSettled(
+        ARQUIVOS_JSON.map(url => fetch(url).then(r => {
+          if (!r.ok) throw new Error(url);
+          return r.json();
+        }))
+      );
+
+      todasQuestoes = [];
+      resultados.forEach(res => {
+        if (res.status === "fulfilled") {
+          const dados = res.value;
+          const lista = Array.isArray(dados) ? dados : (dados.questoes || []);
+          todasQuestoes.push(...lista);
+        }
+      });
+
+      popularFiltros();
+      atualizarHUD();
+      sincronizarSupabase();
+      sortearQuestao();
+    }
+
+    // Eventos de UI
+    document.getElementById("dd-prova").addEventListener("change", e => {
+      estado.filtro_prova = e.target.value;
+      sortearQuestao();
+    });
+
+    document.getElementById("dd-topico").addEventListener("change", e => {
+      estado.filtro_topico = e.target.value;
+      sortearQuestao();
+    });
+
+    document.getElementById("chk-nao-resolvidas").addEventListener("change", e => {
+      estado.apenas_nao_resolvidas = e.target.checked;
+      sortearQuestao();
+    });
+
+    document.getElementById("btn-proxima-etapa").addEventListener("click", () => {
+      const q = estado.questao_atual;
+      if (estado.etapa_idx < q.etapas.length - 1) {
+        estado.etapa_idx += 1;
+        estado.errou_na_etapa = false;
+        renderizarEtapa();
+      } else {
+        exibirResumoA4();
+      }
+    });
+
+    document.getElementById("btn-avancar-pos-resumo").addEventListener("click", sortearQuestao);
+    document.getElementById("btn-pular").addEventListener("click", sortearQuestao);
+
+    // Eventos do Mini-Login e Ranking
+    const modalLogin = document.getElementById("modal-login");
+    const modalRanking = document.getElementById("modal-ranking");
+
+    function confirmarLogin() {
+      const nome = document.getElementById("input-nome").value.trim();
+      if (!nome) return;
+      usuarioAtual = nome;
+      localStorage.setItem("eletromag_usuario", usuarioAtual);
+      progresso = carregarProgresso();
+      modalLogin.classList.add("hidden");
+      atualizarHUD();
+      sincronizarSupabase();
+      if (todasQuestoes.length > 0) renderizarEtapa();
+    }
+
+    document.getElementById("btn-entrar").addEventListener("click", confirmarLogin);
+    document.getElementById("input-nome").addEventListener("keydown", e => {
+      if (e.key === "Enter") confirmarLogin();
+    });
+
+    document.getElementById("btn-abrir-ranking").addEventListener("click", () => {
+      document.getElementById("lbl-usuario-modal").textContent = usuarioAtual;
+      modalRanking.classList.remove("hidden");
+      carregarRanking();
+    });
+
+    document.getElementById("btn-fechar-ranking").addEventListener("click", () => {
+      modalRanking.classList.add("hidden");
+    });
+
+    document.getElementById("btn-trocar-nome").addEventListener("click", () => {
+      modalRanking.classList.add("hidden");
+      document.getElementById("input-nome").value = usuarioAtual;
+      modalLogin.classList.remove("hidden");
+    });
+
+    // Inicialização
+    if (!usuarioAtual) {
+      modalLogin.classList.remove("hidden");
+    }
+    iniciarApp();
+  </script>
+</body>
+</html>

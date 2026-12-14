@@ -1,0 +1,514 @@
+[
+  {
+    "id": "p3_q01",
+    "prova": "P3",
+    "topico": "Lei de Faraday - FEM Induzida por Movimento (Barra Deslizante)",
+    "enunciado": "Exerc. prático 9.1: Considere uma barra deslizante sobre trilhos paralelos conectados a um resistor R = 20 Ω. Se B = 0,5 a_z T, comprimento da barra l = 10 cm e velocidade constante u = 8 a_x m/s, determine: a) a fem induzida na barra; b) a corrente através do resistor; c) a força magnética sobre a barra; d) a potência dissipada pelo resistor.",
+    "etapas": [
+      {
+        "pergunta": "No item a), aplicando V_fem = ∫ (u × B) · dl ao longo da barra (y de 0 a 0,1 m) com u = 8 a_x m/s e B = 0,5 a_z T, qual é a FEM induzida na barra?",
+        "alternativas": {
+          "A": "V_fem = -0,4 V (módulo 0,4 V, sentido -a_y)",
+          "B": "V_fem = +4,0 V (módulo 4,0 V, sentido +a_y)",
+          "C": "V_fem = -40 V (módulo 40 V)",
+          "D": "V_fem = 0 V (pois B é constante no tempo)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! u × B = (8 a_x) × (0,5 a_z) = -4 a_y V/m. Integrando ao longo de dl = dy a_y de 0 a 0,1 m, obtemos V_fem = -0,4 V (módulo 0,4 V).",
+        "feedbacks_erro": {
+          "B": "Faltou converter l = 10 cm para 0,10 m (e verifique o sinal de a_x × a_z = -a_y).",
+          "C": "Você multiplicou por 10 cm sem converter para metros (0,1 m).",
+          "D": "Mesmo com B constante no tempo, o movimento da barra altera o fluxo magnético na espira (FEM de movimento)."
+        }
+      },
+      {
+        "pergunta": "Nos itens b) e d), com |V_fem| = 0,4 V e R = 20 Ω, quais são a corrente I no circuito e a potência P dissipada no resistor?",
+        "alternativas": {
+          "A": "I = 20 mA e P = 8 mW",
+          "B": "I = 20 mA e P = 80 mW",
+          "C": "I = 50 A e P = 50 kW",
+          "D": "I = 2 mA e P = 0,8 mW"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! I = 0,4 / 20 = 0,02 A = 20 mA, e P = R · I² = 20 · (0,02)² = 0,008 W = 8 mW.",
+        "feedbacks_erro": {
+          "B": "Você fez P = V · I esquecendo de multiplicar por 0,1 (0,4 · 0,02 = 0,008 W = 8 mW, não 80 mW).",
+          "C": "Você dividiu R por V_fem (20 / 0,4 = 50) em vez de V_fem por R!",
+          "D": "0,4 / 20 = 0,02 A = 20 mA (não 2 mA)."
+        }
+      },
+      {
+        "pergunta": "No item c), sabendo que a corrente na barra tem módulo I = 0,02 A (sentido -a_y pela força de Lorentz), qual é o vetor força magnética F_m = I l × B atuando sobre a barra?",
+        "alternativas": {
+          "A": "F_m = -1 a_x mN (opondo-se ao movimento +a_x)",
+          "B": "F_m = +1 a_x mN (acelerando a barra em +a_x)",
+          "C": "F_m = -10 a_x mN",
+          "D": "F_m = -1 a_y mN"
+        },
+        "correta": "A",
+        "feedback_acerto": "Mandou bem! Pela Lei de Lenz, a força magnética sempre se opõe ao movimento que a gerou: F_m = (0,02 · 0,1 (-a_y)) × (0,5 a_z) = -1 × 10⁻³ a_x N = -1 a_x mN!",
+        "feedbacks_erro": {
+          "B": "Atenção à Lei de Lenz: se a força apontasse em +a_x, a barra aceleraria sozinha violando a conservação de energia!",
+          "C": "Verifique a conversão l = 10 cm = 0,1 m: 0,02 · 0,1 · 0,5 = 10⁻³ N = 1 mN.",
+          "D": "O produto vetorial (-a_y) × (a_z) aponta na direção -a_x."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "FEM de movimento em barra deslizante, corrente induzida, força de frenagem magnética e potência dissipada.",
+      "formulas": [
+        "V_fem = ∫ (u × B) · dl = u B l  (para u ⊥ B ⊥ l)",
+        "I = |V_fem| / R  |  F_m = I l × B  |  P = R I² = F_m · u"
+      ],
+      "dicas": [
+        "Check de conservação de energia: a potência mecânica necessária para mover a barra (F_m · u = 1 mN × 8 m/s = 8 mW) deve ser sempre igual à potência elétrica dissipada no resistor!"
+      ]
+    }
+  },
+  {
+    "id": "p3_q02",
+    "prova": "P3",
+    "topico": "Lei de Faraday - Condutor Curvo em Movimento",
+    "enunciado": "P61: Um condutor em forma de meia espira (semicírculo) com raio R = 20 cm move-se horizontalmente para a direita com velocidade u = 5 m/s no interior de um campo magnético uniforme de intensidade B = 1,5 T (perpendicular ao plano da meia espira). Determine o valor de tensão induzida em seus terminais.",
+    "etapas": [
+      {
+        "pergunta": "Qual é o comprimento efetivo l que deve ser utilizado na fórmula V_fem = u · B · l para um condutor semicircular de raio R = 20 cm deslocando-se perpendicularmente à linha que une seus terminais?",
+        "alternativas": {
+          "A": "l = π R = 0,628 m (comprimento do arco)",
+          "B": "l = 2 R = 0,40 m (diâmetro entre os terminais)",
+          "C": "l = R = 0,20 m (raio)",
+          "D": "l = π R² / 2 = 0,0628 m"
+        },
+        "correta": "B",
+        "feedback_acerto": "Exato! Em um campo magnético uniforme, a integral ∫_A^B (u × B) · dl depende apenas do vetor deslocamento reto entre os terminais A e B, que vale o diâmetro l = 2R = 0,40 m!",
+        "feedbacks_erro": {
+          "A": "As componentes horizontais de dl ao longo do arco se cancelam na integração de um terminal ao outro; apenas a projeção perpendicular a u (o diâmetro 2R) contribui!",
+          "C": "20 cm é o raio; a distância entre as duas pontas da meia espira é o diâmetro 2R = 40 cm.",
+          "D": "π R² / 2 é a área da meia espira, não o comprimento efetivo."
+        }
+      },
+      {
+        "pergunta": "Calculando V_fem = u · B · l com u = 5 m/s, B = 1,5 T e l = 0,40 m, qual é a tensão induzida nos terminais?",
+        "alternativas": {
+          "A": "V_fem = 3,0 V",
+          "B": "V_fem = 1,5 V",
+          "C": "V_fem = 4,71 V",
+          "D": "V_fem = 300 V"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! V_fem = 5 · 1,5 · 0,40 = 3,0 V.",
+        "feedbacks_erro": {
+          "B": "1,5 V ocorreria se você usasse l = R = 0,20 m em vez do diâmetro 2R = 0,40 m.",
+          "C": "4,71 V usa o comprimento do arco πR; use o comprimento reto entre os terminais (2R).",
+          "D": "Faltou converter 40 cm para 0,40 m."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Equivalência geométrica para condutor curvo em movimento translacional dentro de campo magnético uniforme.",
+      "formulas": [
+        "V_fem = (u × B) · L_AB  (onde L_AB é o vetor reto do terminal A ao terminal B)",
+        "Semicírculo: |L_AB| = 2 R"
+      ],
+      "dicas": [
+        "Para qualquer fio curvo rígido transladando em B uniforme, substitua a curva por um segmento reto ligando suas duas extremidades."
+      ]
+    }
+  },
+  {
+    "id": "p3_q03",
+    "prova": "P3",
+    "topico": "Lei de Faraday - Trilhos Condutores e Amperímetro",
+    "enunciado": "P62: O condutor AB de 20 cm de comprimento se move sobre dois trilhos com velocidade constante u = 10 m/s através de um campo magnético uniforme B = 2 T. O condutor de resistência desprezível está ligado a uma resistência de 5 Ω em série com um amperímetro ideal. Qual a indicação do amperímetro? E qual deveria ser a velocidade u' para que o amperímetro indique 2 A?",
+    "etapas": [
+      {
+        "pergunta": "Para u = 10 m/s, B = 2 T, l = 20 cm e R = 5 Ω, qual é a FEM induzida e qual é a corrente indicada pelo amperímetro?",
+        "alternativas": {
+          "A": "V_fem = 4 V e I = 0,8 A",
+          "B": "V_fem = 400 V e I = 80 A",
+          "C": "V_fem = 4 V e I = 20 A",
+          "D": "V_fem = 1 V e I = 0,2 A"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! V_fem = u · B · l = 10 · 2 · 0,20 = 4 V, e I = V_fem / R = 4 / 5 = 0,8 A.",
+        "feedbacks_erro": {
+          "B": "Faltou converter l = 20 cm para 0,20 m.",
+          "C": "Você multiplicou V_fem por R (4 × 5) em vez de dividir (4 / 5).",
+          "D": "Verifique o produto 10 · 2 · 0,20 = 4 V."
+        }
+      },
+      {
+        "pergunta": "Para que o amperímetro indique uma corrente I' = 2 A, qual deve ser a nova velocidade u' do condutor?",
+        "alternativas": {
+          "A": "u' = 4 m/s",
+          "B": "u' = 25 m/s",
+          "C": "u' = 50 m/s",
+          "D": "u' = 12,5 m/s"
+        },
+        "correta": "B",
+        "feedback_acerto": "Perfeito! Como I é diretamente proporcional a u, se 10 m/s gera 0,8 A, para gerar 2 A (2,5 vezes mais corrente) precisamos de u' = 2,5 · 10 = 25 m/s (ou u' = I' R / (B l) = 10 / 0,4 = 25 m/s).",
+        "feedbacks_erro": {
+          "A": "Para aumentar a corrente de 0,8 A para 2 A, a barra precisa se mover MAIS rápido, não mais devagar!",
+          "C": "Verifique a divisão: V_fem' = 5 · 2 = 10 V ⇒ u' = 10 / (2 · 0,20) = 10 / 0,4 = 25 m/s.",
+          "D": "Você dividiu 25 por 2 sem necessidade."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Relação linear entre velocidade da barra, tensão induzida e corrente em trilhos condutores.",
+      "formulas": [
+        "I = (u B l) / R  ⇒  u = (I R) / (B l)"
+      ],
+      "dicas": [
+        "Como B, l e R são constantes, você pode usar regra de três direta: u₂ / u₁ = I₂ / I₁."
+      ]
+    }
+  },
+  {
+    "id": "p3_q04",
+    "prova": "P3",
+    "topico": "FEM de Movimento e de Transformador (Espira Girante)",
+    "enunciado": "Exerc. prático 9.2: A espira retangular (largura ρ = 4 cm ao longo de x quando φ = 0, altura l = 3 cm ao longo de z, R = 0,1 Ω) gira em torno do eixo z a f = 50 Hz, estando sobre o plano yz em t = 0 (φ = π/2). Encontre a) V_fem em t = 1 ms e b) i em t = 3 ms para: Caso 1) B = 50 a_y mT (constante); Caso 2) B = 0,02t a_x T (variável no tempo).",
+    "etapas": [
+      {
+        "pergunta": "No Caso 1 (B = 0,05 a_y T, campo estático), apenas o lado móvel em ρ = 0,04 m (z de 0 a 0,03 m) corta linhas de fluxo com velocidade u = ρω a_φ = 4π a_φ m/s. Sabendo que φ(t) = 100πt + π/2, qual é a expressão de V_fem1(t) = ∫₀^{0,03} (u × B) · dz a_z?",
+        "alternativas": {
+          "A": "V_fem1(t) = -0,006π sen(100πt + π/2) V",
+          "B": "V_fem1(t) = -0,006π cos(100πt + π/2) V",
+          "C": "V_fem1(t) = -0,2π sen(100πt + π/2) V",
+          "D": "V_fem1(t) = 0 V"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Em cilíndricas, a_y = sen φ a_ρ + cos φ a_φ. Ao fazer u × B = (4π a_φ) × 0,05(sen φ a_ρ + cos φ a_φ) = -0,2π sen φ a_z. Integrando em z de 0 a 0,03 m: V_fem1(t) = -0,006π sen(100πt + π/2) V!",
+        "feedbacks_erro": {
+          "B": "O produto vetorial a_φ × a_ρ = -a_z seleciona a componente sen φ de a_y, não cos φ.",
+          "C": "Faltou integrar ao longo do comprimento l = 0,03 m do lado móvel.",
+          "D": "Como a espira gira dentro do campo B, o fluxo através dela varia no tempo, induzindo FEM."
+        }
+      },
+      {
+        "pergunta": "Avaliando V_fem1(t) = -0,006π sen(100πt + π/2) V no Caso 1 para a) t = 1 ms e b) i = V_fem1 / 0,1 Ω em t = 3 ms (calculadora em RADIANOS!), quais são os valores?",
+        "alternativas": {
+          "A": "a) V_fem = -17,93 mV; b) i = -0,1108 A (-110,8 mA)",
+          "B": "a) V_fem = -5,83 mV; b) i = -0,1525 A",
+          "C": "a) V_fem = -18,85 mV; b) i = -0,1885 A",
+          "D": "a) V_fem = +17,93 mV; b) i = +0,1108 A"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Em t = 0,001 s: sen(0,1π + 0,5π) = sen(0,6π) = 0,9511 ⇒ V_fem = -0,006π · 0,9511 = -17,93 mV. Em t = 0,003 s: sen(0,8π) = 0,5878 ⇒ V_fem = -11,08 mV ⇒ i = -11,08 mV / 0,1 Ω = -0,1108 A!",
+        "feedbacks_erro": {
+          "B": "Você esqueceu o deslocamento inicial +π/2 na fase φ(t) = 100πt + π/2 (pois em t = 0 a espira está no plano yz).",
+          "C": "18,85 mV é o valor de pico (em t = 0); em t = 1 ms e 3 ms o seno já decaiu.",
+          "D": "Verifique o sinal negativo na expressão de V_fem1(t)."
+        }
+      },
+      {
+        "pergunta": "No Caso 2 (B = 0,02t a_x T, campo variável no tempo + espira girando), temos Ψ(t) = -24 × 10⁻⁶ t sen(100πt + π/2) Wb. Aplicando a regra do produto em V_fem2(t) = -dΨ/dt, quais são os valores em a) t = 1 ms e b) i em t = 3 ms?",
+        "alternativas": {
+          "A": "a) V_fem = 22,8 μV; b) i = 141,1 μA",
+          "B": "a) V_fem = 20,5 μV; b) i = 41,93 μA",
+          "C": "a) V_fem = 24,0 μV; b) i = 240,0 μA",
+          "D": "a) V_fem = -20,5 μV; b) i = -41,93 μA"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! Derivando o produto t · sen(ωt + π/2): V_fem2(t) = 24 × 10⁻⁶ [sen(100πt + π/2) + 100π t cos(100πt + π/2)]. Em t = 1 ms: 24×10⁻⁶ [0,9511 + 0,1π(-0,3090)] = 20,5 μV. Em t = 3 ms: 24×10⁻⁶ [0,5878 + 0,3π(-0,8090)] / 0,1 = -41,93 μA (módulo 41,93 μA)!",
+        "feedbacks_erro": {
+          "A": "Você derivou apenas o fator t e esqueceu o segundo termo da regra do produto: t · ω cos(ωt + π/2)!",
+          "C": "Esse seria o valor se a espira estivesse parada perpendicular ao campo (sem o termo senoidal).",
+          "D": "Em t = 1 ms, o primeiro termo (0,9511) é maior que o segundo (-0,0971), mantendo V_fem positivo (+20,5 μV)."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Aplicação completa da Lei de Faraday combinando movimento rotacional e campo B(t) variante no tempo.",
+      "formulas": [
+        "V_fem = -dΨ/dt = -∫(∂B/∂t)·dS + ∮(u × B)·dl",
+        "Regra do produto: d/dt [t · sen(ωt + φ₀)] = sen(ωt + φ₀) + ω t cos(ωt + φ₀)"
+      ],
+      "dicas": [
+        "Quando tanto a posição da espira quanto o campo B variam no tempo, montar Ψ(t) = ∫ B(t)·dS(t) e derivar -dΨ/dt garante que nenhum termo seja esquecido!"
+      ]
+    }
+  },
+  {
+    "id": "p3_q05",
+    "prova": "P3",
+    "topico": "Gerador Elementar - Espira Girante com N Voltas",
+    "enunciado": "Probl. 9.3 (3 ed): Uma espira retangular de 30 cm por 40 cm gira a ω = 130 rad/s em um campo magnético uniforme B = 0,06 T, normal ao eixo de rotação. Se a espira tiver N = 50 voltas, determine a tensão induzida na espira (considere Ψ(t) = -B · S · sen(ωt)).",
+    "etapas": [
+      {
+        "pergunta": "Qual é a expressão da tensão induzida V_emf(t) = -N (dΨ / dt) em função de N, B, S e ω para Ψ(t) = -B S sen(ωt)?",
+        "alternativas": {
+          "A": "V_emf(t) = N B S ω cos(ωt)",
+          "B": "V_emf(t) = N B S cos(ωt)",
+          "C": "V_emf(t) = -N B S ω sen(ωt)",
+          "D": "V_emf(t) = (N B S / ω) cos(ωt)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Pela regra da cadeia, d/dt [-B S sen(ωt)] = -B S ω cos(ωt). Multiplicando por -N, temos V_emf(t) = N B S ω cos(ωt)!",
+        "feedbacks_erro": {
+          "B": "Faltou multiplicar pela velocidade angular ω ao derivar sen(ωt) no tempo.",
+          "C": "A derivada de sen(ωt) é +ω cos(ωt), e o sinal menos da Lei de Faraday cancela o sinal menos de Ψ(t).",
+          "D": "Derivada multiplica por ω; integral é que divide por ω."
+        }
+      },
+      {
+        "pergunta": "Substituindo N = 50, B = 0,06 T, S = 0,30 m × 0,40 m = 0,12 m² e ω = 130 rad/s, qual é a tensão induzida V_emf(t)?",
+        "alternativas": {
+          "A": "V_emf(t) = 4,68 cos(130t) V",
+          "B": "V_emf(t) = 46,8 cos(130t) V",
+          "C": "V_emf(t) = 0,0936 cos(130t) V",
+          "D": "V_emf(t) = 468 cos(130t) V"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! S = 0,30 · 0,40 = 0,12 m², logo V_emf = 50 · 0,06 · 0,12 · 130 cos(130t) = 4,68 cos(130t) V (nota: no gabarito manuscrito houve um deslize de casa decimal em S = 1,2 m² que deu 46,8 V, mas o valor fisicamente exato é 4,68 V).",
+        "feedbacks_erro": {
+          "B": "Atenção: 0,30 m × 0,40 m = 0,12 m² (e não 1,2 m² como apareceu por engano no rascunho!).",
+          "C": "Faltou multiplicar pelo número de espiras N = 50.",
+          "D": "Verifique a conversão de centímetros para metros: 30 cm = 0,30 m e 40 cm = 0,40 m."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Princípio do gerador CA elementar (bobina de N espiras girando em campo B uniforme).",
+      "formulas": [
+        "V_pico = N B S ω  ⇒  v(t) = N B S ω cos(ωt)"
+      ],
+      "dicas": [
+        "Lembre-se da fórmula clássica de máquinas elétricas: E_max = N B A ω."
+      ]
+    }
+  },
+  {
+    "id": "p3_q06",
+    "prova": "P3",
+    "topico": "FEM de Transformador - Espira Estacionária em Campo Variável",
+    "enunciado": "Probl. 9.3 (5 ed): Uma espira condutora estacionária com área S = 10 cm² está colocada no plano yz (normal +a_x) e contém dois resistores em série: R₁ = 10 Ω e R₂ = 5 Ω. Para um campo magnético variante no tempo B = -0,6t a_x T, determine as tensões v₁ e v₂ desenvolvidas nos resistores.",
+    "etapas": [
+      {
+        "pergunta": "Qual é a FEM induzida V_fem = -dΨ / dt na espira de área S = 10 cm² para B = -0,6t a_x T?",
+        "alternativas": {
+          "A": "V_fem = +0,6 mV (tensão contínua constante)",
+          "B": "V_fem = -0,6t mV (crescente com o tempo)",
+          "C": "V_fem = +6,0 V",
+          "D": "V_fem = +60 μV"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Ψ = (-0,6t) · (10 × 10⁻⁴) = -0,0006t Wb. Derivando: V_fem = -d(-0,0006t)/dt = +0,0006 V = +0,6 mV (uma rampa linear de B(t) induz uma tensão DC constante!).",
+        "feedbacks_erro": {
+          "B": "Ao derivar -0,0006t em relação ao tempo t, o t desaparece e resta uma tensão constante!",
+          "C": "Faltou converter S = 10 cm² para 10 × 10⁻⁴ m² = 10⁻³ m².",
+          "D": "10 cm² = 10⁻³ m² (e não 10⁻⁴ m²)."
+        }
+      },
+      {
+        "pergunta": "Com V_fem = 0,6 mV alimentando os resistores R₁ = 10 Ω e R₂ = 5 Ω em série, quais são a corrente I e as tensões v₁ e v₂?",
+        "alternativas": {
+          "A": "I = 40 μA, v₁ = 0,4 mV e v₂ = 0,2 mV",
+          "B": "I = 40 μA, v₁ = 0,2 mV e v₂ = 0,4 mV",
+          "C": "I = 60 μA, v₁ = 0,6 mV e v₂ = 0,3 mV",
+          "D": "I = 40 mA, v₁ = 0,4 V e v₂ = 0,2 V"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! I = 0,6 mV / (10 + 5) Ω = 0,04 mA = 40 μA. Pelo divisor de tensão: v₁ = 10 · 40 μA = 0,4 mV e v₂ = 5 · 40 μA = 0,2 mV.",
+        "feedbacks_erro": {
+          "B": "Como os resistores estão em série (mesma corrente I), o resistor maior (10 Ω) fica com a maior tensão (0,4 mV).",
+          "C": "Você dividiu 0,6 mV apenas por R₁ = 10 Ω em vez de dividir pela resistência total R₁ + R₂ = 15 Ω.",
+          "D": "Cuidado com os prefixos: 0,6 mV / 15 Ω = 0,04 mA = 40 μA."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "FEM de transformador em espira parada submetida a campo B(t) linear no tempo.",
+      "formulas": [
+        "V_fem = -S · (dB_n / dt)",
+        "I = V_fem / (R₁ + R₂)  |  v_k = R_k · I"
+      ],
+      "dicas": [
+        "Quando B(t) é uma rampa linear (B = k·t), a derivada dB/dt é constante, gerando uma corrente contínua constante na espira!"
+      ]
+    }
+  },
+  {
+    "id": "p3_q07",
+    "prova": "P3",
+    "topico": "FEM de Movimento em Campo Não Uniforme (Fio Infinito)",
+    "enunciado": "Probl. 9.7 (3 ed): Uma barra condutora de 40 cm (sobre o eixo x, com extremidade A em ρ₁ = 20 cm e extremidade B em ρ₂ = 60 cm) se move com velocidade constante u = 3 a_z m/s paralelamente a um fio retilíneo infinito (sobre o eixo z) percorrido por I = 15 A (+a_z). Calcule o módulo da fem induzida na barra e determine qual extremidade está em potencial mais elevado.",
+    "etapas": [
+      {
+        "pergunta": "Como o campo magnético B(ρ) = (μ₀ I / (2πρ)) a_y varia ao longo do comprimento da barra, qual é a integral correta para calcular V_emf = ∫_A^B (u × B) · dl?",
+        "alternativas": {
+          "A": "V_emf = -(3 μ₀ I / (2π)) ∫_{0,2}^{0,6} (1 / ρ) dρ",
+          "B": "V_emf = -(3 μ₀ I / (2π)) ∫_{0,2}^{0,6} ρ dρ",
+          "C": "V_emf = -3 · [μ₀ I / (2π · 0,4)] · 0,4",
+          "D": "V_emf = -(3 μ₀ I / (2π)) ∫_{0}^{0,4} (1 / ρ) dρ"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Como u = 3 a_z e B = (μ₀ I / 2πρ) a_y, temos u × B = -(3 μ₀ I / 2πρ) a_x. Integrando de ρ₁ = 0,2 m até ρ₂ = 0,6 m ao longo de dl = dρ a_x, obtemos -(3 μ₀ I / 2π) ∫_{0,2}^{0,6} (1/ρ) dρ!",
+        "feedbacks_erro": {
+          "B": "No campo de um fio infinito, ρ fica no denominador (1/ρ), gerando um logaritmo natural ln(ρ₂/ρ₁).",
+          "C": "Como B não é uniforme (cai com 1/ρ), não podemos simplesmente multiplicar B no ponto médio pelo comprimento.",
+          "D": "Os limites de integração são as distâncias radiais reais até o fio: de ρ₁ = 0,2 m a ρ₂ = 0,6 m (e não de 0 a 0,4 m)."
+        }
+      },
+      {
+        "pergunta": "Calculando o valor numérico de |V_emf| = (3 μ₀ I / (2π)) ln(0,6 / 0,2) e analisando o sentido da força magnética F_m = q(u × B) sobre cargas livres na barra, qual é o resultado?",
+        "alternativas": {
+          "A": "|V_emf| = 9,89 μV, com a extremidade A (mais próxima do fio) em potencial mais elevado",
+          "B": "|V_emf| = 9,89 μV, com a extremidade B (mais distante do fio) em potencial mais elevado",
+          "C": "|V_emf| = 4,28 μV, com a extremidade A em potencial mais elevado",
+          "D": "|V_emf| = 62,1 μV, com a extremidade B em potencial mais elevado"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! |V_emf| = (3 · 4π × 10⁻⁷ · 15 / (2π)) · ln(3) = 9 × 10⁻⁶ · 1,0986 = 9,888 μV. Como u × B aponta em -a_x (de B para A), as cargas positivas são empurradas para A, deixando A em potencial mais alto!",
+        "feedbacks_erro": {
+          "B": "Verifique o produto vetorial: u × B = (3 a_z) × (+a_y) = -3 a_x, que aponta para a origem (extremidade A).",
+          "C": "Você usou log₁₀(3) = 0,477 em vez do logaritmo natural ln(3) = 1,0986!",
+          "D": "Você esqueceu de dividir por 2π no fator μ₀ / (2π)."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "FEM de movimento por integração em campo magnético não uniforme (fio infinito).",
+      "formulas": [
+        "V_emf = ∫_{ρ₁}^{ρ₂} (u × B(ρ)) · dρ a_ρ = (u μ₀ I / (2π)) ln(ρ₂ / ρ₁)"
+      ],
+      "dicas": [
+        "Para saber qual ponta fica positiva (+) em barra aberta, ache o sentido do vetor (u × B): cargas positivas acumulam-se para onde (u × B) aponta!"
+      ]
+    }
+  },
+  {
+    "id": "p3_q08",
+    "prova": "P3",
+    "topico": "FEM Induzida no Para-choque de Automóvel e Lei de Lenz",
+    "enunciado": "Probl. 9.9 (3 ed) & Probl. 9.11 (3 ed): (9.9) Um automóvel viaja a 120 km/h. Se o campo magnético terrestre é B = 4,3 × 10⁻⁵ T, determine a tensão induzida no para-choque horizontal de 1,6 m (ângulo de 65° entre B e a vertical). (9.11) O polo norte de uma barra magnética se move em direção a uma bobina de N = 10 espiras (R = 15 Ω). Se o fluxo varia de 0,45 Wb a 0,64 Wb em Δt = 0,02 s, ache a corrente induzida e sua orientação.",
+    "etapas": [
+      {
+        "pergunta": "No Problema 9.9 (u = 120 km/h, B = 4,3 × 10⁻⁵ T, l = 1,6 m, ângulo 65° com a vertical), qual é o módulo da tensão induzida |V_emf| no para-choque?",
+        "alternativas": {
+          "A": "|V_emf| = 0,97 mV",
+          "B": "|V_emf| = 3,49 mV",
+          "C": "|V_emf| = 2,08 mV",
+          "D": "|V_emf| = 2,29 mV"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Apenas a componente vertical do campo terrestre B_v = B cos 65° é cortada pelo movimento horizontal do para-choque. Com u = 120 / 3,6 = 33,33 m/s: |V_emf| = 33,33 · (4,3 × 10⁻⁵) · 1,6 · cos 65° = 0,97 mV!",
+        "feedbacks_erro": {
+          "B": "Faltou converter a velocidade de 120 km/h para m/s dividindo por 3,6!",
+          "C": "Você usou sen 65° em vez de cos 65° (como o ângulo de 65° é com a vertical, a componente vertical é B cos 65°).",
+          "D": "Faltou multiplicar pelo fator cos 65°."
+        }
+      },
+      {
+        "pergunta": "No Problema 9.11 (N = 10 espiras, R = 15 Ω, ΔΨ = 0,64 - 0,45 = 0,19 Wb em Δt = 0,02 s, com polo norte aproximando-se), quais são a corrente induzida I e sua orientação (vista do ímã)?",
+        "alternativas": {
+          "A": "I = 6,33 A, no sentido anti-horário (gerando polo norte para repelir o ímã)",
+          "B": "I = 6,33 A, no sentido horário (gerando polo sul para atrair o ímã)",
+          "C": "I = 0,633 A, no sentido anti-horário",
+          "D": "I = 95,0 A, no sentido anti-horário"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! |V_emf| = N (ΔΨ / Δt) = 10 · (0,19 / 0,02) = 95 V, logo I = 95 / 15 = 6,33 A. Pela Lei de Lenz, como o fluxo norte aumenta, a bobina cria um polo norte voltado para o ímã para repeli-lo — o que exige corrente no sentido anti-horário!",
+        "feedbacks_erro": {
+          "B": "Pela Lei de Lenz, a corrente induzida sempre se opõe à aproximação do ímã (criando um polo igual para repeli-lo).",
+          "C": "Faltou multiplicar pelo número de espiras N = 10.",
+          "D": "95 V é a FEM induzida; falta dividir pela resistência R = 15 Ω."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Projeção de campo terrestre em condutor móvel e Lei de Faraday-Lenz em bobina.",
+      "formulas": [
+        "u [m/s] = u [km/h] / 3,6",
+        "V_emf = -N (ΔΨ / Δt)  |  I = |V_emf| / R"
+      ],
+      "dicas": [
+        "Mnemônico Lei de Lenz: aproximar Norte → bobina faz Norte (anti-horário); afastar Norte → bobina faz Sul (horário)."
+      ]
+    }
+  },
+  {
+    "id": "p3_q09",
+    "prova": "P3",
+    "topico": "Fluxo Magnético Terrestre e Transformador Ideal",
+    "enunciado": "P3 & Exerc. prático 9.3: (P3) No hemisfério norte, |B| = 42 μT apontando para baixo a 57° com a vertical; ache o fluxo Ψ através de uma superfície horizontal de área S = 2,5 m². (9.3) Um transformador com núcleo magnético ideal está conectado a V₁ = 120 V (60 Hz) com N₁ = 500 e N₂ = 300 espiras: ache a) V₂ e b) I₁ e I₂ para uma carga de P = 10 W.",
+    "etapas": [
+      {
+        "pergunta": "Na questão P3 (|B| = 42 μT a 57° com a vertical, superfície horizontal de área S = 2,5 m²), qual é o módulo do fluxo magnético Ψ que atravessa a superfície?",
+        "alternativas": {
+          "A": "Ψ = 57,19 μWb",
+          "B": "Ψ = 88,06 μWb",
+          "C": "Ψ = 105,0 μWb",
+          "D": "Ψ = 22,88 μWb"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Como a superfície é horizontal, seu vetor normal é VERTICAL, fazendo exatamente 57° com B: Ψ = B · S · cos 57° = (42 × 10⁻⁶) · 2,5 · 0,5446 = 57,19 μWb!",
+        "feedbacks_erro": {
+          "B": "Você usou sen 57° em vez de cos 57°; o vetor normal ao plano horizontal é vertical!",
+          "C": "105 μWb é B · S sem projetar pelo cosseno do ângulo com a normal.",
+          "D": "Verifique a multiplicação por S = 2,5 m²."
+        }
+      },
+      {
+        "pergunta": "No Exercício 9.3 (transformador ideal: V₁ = 120 V, N₁ = 500, N₂ = 300, P = 10 W), quais são a tensão secundária V₂ e as correntes I₁ e I₂?",
+        "alternativas": {
+          "A": "V₂ = 72 V; I₁ = 83,3 mA e I₂ = 138,9 mA",
+          "B": "V₂ = 200 V; I₁ = 83,3 mA e I₂ = 50,0 mA",
+          "C": "V₂ = 72 V; I₁ = 138,9 mA e I₂ = 83,3 mA",
+          "D": "V₂ = 72 V; I₁ = 83,3 mA e I₂ = 83,3 mA"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! V₂ = V₁ (N₂ / N₁) = 120 · (300/500) = 72 V. Como P₁ = P₂ = 10 W no transformador ideal, I₁ = 10 / 120 = 83,3 mA e I₂ = 10 / 72 = 138,9 mA!",
+        "feedbacks_erro": {
+          "B": "Você inverteu a relação de espiras: como N₂ < N₁, é um transformador abaixador (V₂ < V₁).",
+          "C": "O lado de menor tensão (V₂ = 72 V) sempre conduz a MAIOR corrente (I₂ = 138,9 mA) para manter P = V·I constante.",
+          "D": "Em um transformador, as correntes são inversamente proporcionais às tensões (I₁ ≠ I₂)."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Fluxo magnético com vetor normal e equações fundamentais do transformador ideal.",
+      "formulas": [
+        "Ψ = B · S · cos θ  (θ = ângulo entre B e a NORMAL à superfície)",
+        "Transformador ideal: V₁ / V₂ = N₁ / N₂ = I₂ / I₁  e  P₁ = P₂"
+      ],
+      "dicas": [
+        "A normal de um plano horizontal é vertical; a normal de um plano vertical é horizontal."
+      ]
+    }
+  },
+  {
+    "id": "p3_q10",
+    "prova": "P3",
+    "topico": "Transformador Toroidal Ideal",
+    "enunciado": "Exemplo 10.8 (2ed Ida): Um transformador toroidal de áudio é projetado para fornecer V₂ = 48 V com corrente I₂ = 2 A para o estágio de saída do amplificador. O primário opera a V₁ = 240 V (60 Hz) com N₁ = 800 espiras (considere μ_r → ∞). Calcule o número de espiras no secundário (N₂) e a corrente no primário (I₁).",
+    "etapas": [
+      {
+        "pergunta": "Aplicando as relações do transformador ideal (μ_r → ∞, sem fluxo de dispersão), quais são o número de espiras N₂ e a corrente no primário I₁?",
+        "alternativas": {
+          "A": "N₂ = 160 espiras e I₁ = 0,4 A",
+          "B": "N₂ = 4000 espiras e I₁ = 10,0 A",
+          "C": "N₂ = 160 espiras e I₁ = 10,0 A",
+          "D": "N₂ = 320 espiras e I₁ = 0,8 A"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! N₂ = N₁ (V₂ / V₁) = 800 · (48 / 240) = 800 / 5 = 160 espiras. E pela conservação de potência (240 · I₁ = 48 · 2 = 96 W), I₁ = 96 / 240 = 0,4 A!",
+        "feedbacks_erro": {
+          "B": "Você inverteu a razão de transformação (usou 240/48 = 5 em vez de 48/240 = 1/5).",
+          "C": "N₂ = 160 está certo, mas I₁ é 5 vezes MENOR que I₂ (0,4 A), não 5 vezes maior.",
+          "D": "Verifique a razão 48 / 240 = 1/5 = 0,2."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Dimensionamento de espiras e corrente primária em transformador toroidal ideal (μ_r → ∞).",
+      "formulas": [
+        "N₂ = N₁ · (V₂ / V₁)  |  I₁ = I₂ · (N₂ / N₁) = (V₂ I₂) / V₁"
+      ],
+      "dicas": [
+        "Assumir μ_r → ∞ significa relutância nula (corrente de magnetização desprezível), validando diretamente V₁ I₁ = V₂ I₂."
+      ]
+    }
+  }
+]

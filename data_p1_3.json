@@ -1,0 +1,684 @@
+[
+  {
+    "id": "p1_ex_pratico_4_7",
+    "prova": "P1",
+    "topico": "Eletrostática - Superposição de D",
+    "enunciado": "Ex. prático 4.7 - Uma carga pontual de 30 nC está localizada na origem (0, 0, 0), enquanto um plano em y = 3 está carregado com ρs = 10 nC/m². Determine D em P(0, 4, 3).",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Superposição vetorial da indução elétrica D combinando uma carga pontual e uma folha infinita uniforme de carga.",
+      "formulas": [
+        "D_pontual = (Q / 4π |R|³) R",
+        "D_plano = (ρs / 2) an"
+      ],
+      "dicas": [
+        "O vetor deslocamento D independe do meio (não leva ε₀ no denominador).",
+        "Para o plano infinito, D tem módulo constante ρs/2 e aponta para fora da folha quando ρs > 0."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Contribuição da Carga Pontual DQ): Para Q = 30 nC na origem e ponto P(0, 4, 3), qual é o vetor distância R = r_P - r_Q e o campo DQ = Q·R / (4π|R|³)?",
+        "alternativas": {
+          "A": "R = 4ay + 3az (|R| = 5)  e  DQ = 76,4 ay + 57,3 az pC/m²",
+          "B": "R = 4ay + 3az (|R| = 5)  e  DQ = 0,382 ay + 0,286 az nC/m²",
+          "C": "R = -4ay - 3az (|R| = 5)  e  DQ = -76,4 ay - 57,3 az pC/m²",
+          "D": "R = 4ay + 3az (|R| = 25)  e  DQ = 6,11 ay + 4,58 az pC/m²"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! |R| = √(4² + 3²) = 5 m. DQ = (30×10⁻⁹ / (4π · 125)) · (4ay + 3az) = 19,1×10⁻¹² · (4ay + 3az) = 76,4 ay + 57,3 az pC/m² (ou 0,0764 ay + 0,0573 az nC/m²).",
+        "feedbacks_erro": {
+          "B": "Você dividiu por R² = 25 em vez de R³ = 125 ao usar o vetor não-unitário R = 4ay + 3az.",
+          "C": "O vetor R aponta da origem (0,0,0) para P(0,4,3), logo tem componentes positivas.",
+          "D": "25 é R²; o módulo |R| vale 5, então |R|³ = 125."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Contribuição do Plano D_plano): O plano infinito em y = 3 possui ρs = 10 nC/m². Como o ponto P(0, 4, 3) está em y = 4 > 3, quanto vale D_plano?",
+        "alternativas": {
+          "A": "D_plano = (ρs / 2) ay = +5,00 nC/m² ay",
+          "B": "D_plano = (ρs / 2ε0) ay = +565,5 V/m ay",
+          "C": "D_plano = -(ρs / 2) ay = -5,00 nC/m² ay",
+          "D": "D_plano = ρs ay = +10,00 nC/m² ay"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Para a indução elétrica D de um plano infinito, D = (ρs / 2) an = (10 nC/m² / 2) ay = +5 nC/m² ay.",
+        "feedbacks_erro": {
+          "B": "Com ε0 no denominador você calcula o campo E, não a indução D.",
+          "C": "Como y = 4 > 3, o ponto P está do lado positivo da normal (+ay) do plano y = 3.",
+          "D": "O fluxo de um plano infinito se divide igualmente para os dois lados, gerando fator 1/2."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Soma Vetorial D = DQ + D_plano): Somando DQ = 0,0764 ay + 0,0573 az nC/m² com D_plano = 5 ay nC/m², qual o resultado final?",
+        "alternativas": {
+          "A": "D = 5,076 ay + 0,0573 az nC/m²",
+          "B": "D = 5,000 ay + 0,1337 az nC/m²",
+          "C": "D = 4,924 ay + 0,0573 az nC/m²",
+          "D": "D = 81,4 ay + 57,3 az nC/m²"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! Somando componente a componente em nC/m²: (5 + 0,0764)ay + 0,0573az = 5,076 ay + 0,0573 az nC/m².",
+        "feedbacks_erro": {
+          "B": "D_plano atua apenas na direção ay (normal ao plano y = 3), não em az.",
+          "C": "As duas contribuições em ay apontam para +ay, então devem ser somadas.",
+          "D": "Atenção às unidades: 76,4 está em pC/m² (0,0764 nC/m²), enquanto 5 está em nC/m²."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_exemplo_4_10",
+    "prova": "P1",
+    "topico": "Potencial Elétrico - Cargas Pontuais",
+    "enunciado": "Exemplo 4.10 - Duas cargas pontuais Q1 = -4 μC e Q2 = 5 μC estão localizadas em (2, -1, 3) e em (0, 4, -2), respectivamente. Determine o potencial V em P(1, 0, 1), considerando potencial zero no infinito.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Potencial elétrico escalar resultante de múltiplas cargas pontuais com referência no infinito (V(∞) = 0).",
+      "formulas": [
+        "V(r) = (1 / 4πε₀) ∑ [ Qk / |r - rk| ]",
+        "1 / (4πε₀) ≈ 9 × 10⁹ V·m/C"
+      ],
+      "dicas": [
+        "O potencial é ESCALAR (não tem versores) e cai com 1/R (não 1/R²).",
+        "Mantenha o sinal algébrico de cada carga Qk diretamente na soma."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Distâncias Escalares): Quais são as distâncias |r - r1| de Q1(2, -1, 3) até P(1, 0, 1) e |r - r2| de Q2(0, 4, -2) até P(1, 0, 1)?",
+        "alternativas": {
+          "A": "|r - r1| = √6 m  e  |r - r2| = √26 m",
+          "B": "|r - r1| = √2 m  e  |r - r2| = √26 m",
+          "C": "|r - r1| = 6 m  e  |r - r2| = 26 m",
+          "D": "|r - r1| = √14 m  e  |r - r2| = √18 m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! r - r1 = (-1, 1, -2) → √(1 + 1 + 4) = √6 m; e r - r2 = (1, -4, 3) → √(1 + 16 + 9) = √26 m.",
+        "feedbacks_erro": {
+          "B": "Confira a coordenada y de r1: 0 - (-1) = +1 (se fosse +1 no enunciado, daria √2, mas no gabarito da folha é (2, -1, 3) → √6).",
+          "C": "Não esqueça de extrair a raiz quadrada para obter a distância euclidiana.",
+          "D": "Você somou as coordenadas em vez de subtrair (r_P - r_k)."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Expressão do Potencial Escalar): Como calculamos o potencial resultante V(1, 0, 1) com referência no infinito (V(∞) = 0)?",
+        "alternativas": {
+          "A": "V = (1 / 4πε0) * [ Q1 / √6 + Q2 / √26 ]",
+          "B": "V = (1 / 4πε0) * [ Q1 / 6 + Q2 / 26 ]",
+          "C": "V = (1 / 4πε0) * [ |Q1| / √6 + |Q2| / √26 ]",
+          "D": "V = (1 / 4π) * [ Q1 / √6 + Q2 / √26 ]"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! O potencial elétrico cai com 1/R (não 1/R²) e preserva o sinal algébrico de cada carga.",
+        "feedbacks_erro": {
+          "B": "O potencial é inversamente proporcional à distância R (não a R² como o campo E).",
+          "C": "O potencial é uma grandeza escalar com sinal: Q1 = -4 μC contribui negativamente.",
+          "D": "Faltou o fator ε0 no denominador (constante k = 1/(4πε0) ≈ 9×10⁹)."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Cálculo Numérico): Substituindo 1/(4πε0) = 9×10⁹, Q1 = -4 μC e Q2 = +5 μC, quanto vale V(1, 0, 1)?",
+        "alternativas": {
+          "A": "-5,87 kV",
+          "B": "+5,87 kV",
+          "C": "+23,52 kV",
+          "D": "-14,70 kV"
+        },
+        "correta": "A",
+        "feedback_acerto": "Fechado! 9×10³ · (-4/√6 + 5/√26) = 9×10³ · (-1,6330 + 0,9806) = 9×10³ · (-0,6524) = -5,872 kV.",
+        "feedbacks_erro": {
+          "B": "Como |-4/√6| = 1,633 > |5/√26| = 0,981, o potencial resultante é negativo.",
+          "C": "Você somou os módulos (1,633 + 0,981) em vez de manter o sinal negativo de Q1.",
+          "D": "Você provavelmente calculou apenas o termo de Q1 (-14,7 kV) e esqueceu de somar Q2."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_exemplo_4_4_hayt",
+    "prova": "P1",
+    "topico": "Potencial Elétrico - Gradiente e Operadores",
+    "enunciado": "Exemplo 4.4 (Hayt) - Considere o campo potencial V = 2x²y - 5z em um ponto P(-4, 3, 6) no espaço livre. No ponto P, determine: o potencial V, a intensidade do campo elétrico E, a indução elétrica D e a densidade volumétrica de cargas ρv.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Cadeia completa de derivação eletrostática a partir do potencial V(x,y,z): obter E pelo gradiente negativo, D pela relação constitutiva e ρv pelo divergente (Equação de Poisson).",
+      "formulas": [
+        "E = -∇V = -(∂V/∂x ax + ∂V/∂y ay + ∂V/∂z az)",
+        "D = ε₀ εr E",
+        "ρv = ∇ · D = -ε₀ ∇²V"
+      ],
+      "dicas": [
+        "Nunca esqueça o sinal de menos em E = -∇V.",
+        "Derive simbolicamente antes de substituir as coordenadas de P(-4, 3, 6) — se substituir antes, a derivada zera!"
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Potencial V e Campo E = -∇V): Calculando V(-4, 3, 6) e aplicando E = -(∂V/∂x ax + ∂V/∂y ay + ∂V/∂z az), quais expressões obtemos?",
+        "alternativas": {
+          "A": "Vp = 66 V  e  E = -4xy ax - 2x² ay + 5 az V/m",
+          "B": "Vp = 66 V  e  E = +4xy ax + 2x² ay - 5 az V/m",
+          "C": "Vp = -126 V  e  E = -4xy ax - 2x² ay + 5 az V/m",
+          "D": "Vp = 66 V  e  E = -4x ax - 2x² ay + 5 az V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Vp = 2(-4)²(3) - 5(6) = 96 - 30 = 66 V. E = -∇V = -(4xy ax + 2x² ay - 5 az) = -4xy ax - 2x² ay + 5 az V/m.",
+        "feedbacks_erro": {
+          "B": "Você esqueceu o sinal negativo da definição E = -∇V.",
+          "C": "Como (-4)² = +16, o primeiro termo de V é +96 (96 - 30 = +66 V).",
+          "D": "Ao derivar 2x²y em relação a x, o y permanece multiplicando: 4xy."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Avaliar E e D no ponto P(-4, 3, 6)): Substituindo P(-4, 3, 6) em E e usando D = ε0 E (ε0 = 8,854 pF/m), quanto valem Ep e Dp?",
+        "alternativas": {
+          "A": "Ep = 48ax - 32ay + 5az V/m  e  Dp = 425ax - 283,3ay + 44,3az pC/m²",
+          "B": "Ep = -48ax - 32ay + 5az V/m  e  Dp = -425ax - 283,3ay + 44,3az pC/m²",
+          "C": "Ep = 48ax + 32ay + 5az V/m  e  Dp = 425ax + 283,3ay + 44,3az pC/m²",
+          "D": "Ep = 48ax - 32ay + 5az V/m  e  Dp = 5,42ax - 3,61ay + 0,56az nC/m²"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Ex = -4(-4)(3) = +48, Ey = -2(-4)² = -32, Ez = +5. Multiplicando por ε0 = 8,854×10⁻¹² obtemos Dp em pC/m².",
+        "feedbacks_erro": {
+          "B": "Como x = -4, -4(-4)(3) = +48 ax (positivo).",
+          "C": "Como (-4)² = +16, Ey = -2(16) = -32 ay (negativo).",
+          "D": "Você dividiu E por ε0 em vez de multiplicar D = ε0 E."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Densidade de Carga ρv = ∇ · D): Calculando o divergente de D = ε0(-4xy ax - 2x² ay + 5 az) e avaliando em P(-4, 3, 6), quanto vale ρv?",
+        "alternativas": {
+          "A": "ρv = -106,2 pC/m³",
+          "B": "ρv = +106,2 pC/m³",
+          "C": "ρv = -35,4 pC/m³",
+          "D": "ρv = 0 pC/m³"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! ∇ · D = ε0 [ ∂(-4xy)/∂x + ∂(-2x²)/∂y + ∂(5)/∂z ] = -4y ε0. Em y = 3: -4(3)(8,854 pF/m) = -106,2 pC/m³.",
+        "feedbacks_erro": {
+          "B": "O sinal negativo vem de ∂(-4xy)/∂x = -4y.",
+          "C": "-35,4 pC/m³ é -4ε0; faltou multiplicar pela coordenada y = 3 do ponto P.",
+          "D": "A derivada de -4xy em relação a x não é zero (vale -4y)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_exercicio_4_6_ida",
+    "prova": "P1",
+    "topico": "Potencial Elétrico - Superposição e Gradiente",
+    "enunciado": "Exercício 4.6 (Ida 2ed) - Três cargas iguais Q = 0,1 μC estão sobre o eixo x em x = 0, x = 1 m e x = 2 m. Calcule a intensidade do campo elétrico E no ponto P(0, 1) obtendo primeiro a expressão geral do potencial V(x, y).",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Montagem da função potencial geral V(x,y) para cargas discretas e obtenção do campo E via derivação parcial (gradiente).",
+      "formulas": [
+        "V(x,y) = (1 / 4πε₀) ∑ [ Qk / √((x - xk)² + (y - yk)²) ]",
+        "∂/∂x [ ((x - xk)² + y²)^(-1/2) ] = -(x - xk) / [ (x - xk)² + y² ]^(3/2)",
+        "E = -(∂V/∂x) ax - (∂V/∂y) ay"
+      ],
+      "dicas": [
+        "No denominador da derivada de 1/R surge R³ (expoente 3/2 na soma dos quadrados).",
+        "Verifique fisicamente o sentido do vetor final: cargas positivas repelem o ponto de teste."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Potencial Geral V(x, y)): Qual é a expressão do potencial escalar V(x, y) gerado pelas três cargas em (0,0), (1,0) e (2,0)?",
+        "alternativas": {
+          "A": "V(x,y) = (Q / 4πε0) * [ 1/√(x²+y²) + 1/√((x-1)²+y²) + 1/√((x-2)²+y²) ]",
+          "B": "V(x,y) = (Q / 4πε0) * [ 1/(x²+y²) + 1/((x-1)²+y²) + 1/((x-2)²+y²) ]",
+          "C": "V(x,y) = (Q / 4πε0) * [ 1/√(x²+y²) + 1/√((x+1)²+y²) + 1/√((x+2)²+y²) ]",
+          "D": "V(x,y) = (3Q / 4πε0) * [ 1/√(x²+y²) ]"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! A distância de P(x,y) até cada carga (xk, 0) é √((x - xk)² + y²).",
+        "feedbacks_erro": {
+          "B": "Faltou a raiz quadrada no denominador: o potencial cai com 1/R, não 1/R².",
+          "C": "Como as cargas estão em x = +1 e x = +2, a distância usa (x - 1) e (x - 2).",
+          "D": "As três cargas estão em posições diferentes, então suas distâncias até P(x,y) são distintas."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Derivadas Parciais em P(0, 1)): Aplicando E = -(∂V/∂x)ax - (∂V/∂y)ay e substituindo x = 0, y = 1, quais somas entre colchetes obtemos?",
+        "alternativas": {
+          "A": "E = -(Q / 4πε0) * [ (0 + 0,3535 + 0,1789) ax + (-1 - 0,3535 - 0,0894) ay ]",
+          "B": "E = +(Q / 4πε0) * [ (0 + 0,3535 + 0,1789) ax + (-1 - 0,3535 - 0,0894) ay ]",
+          "C": "E = -(Q / 4πε0) * [ (0 - 0,3535 - 0,1789) ax + (+1 + 0,3535 + 0,0894) ay ]",
+          "D": "E = -(Q / 4πε0) * [ (0 + 0,5 + 0,2) ax + (-1 - 0,5 - 0,2) ay ]"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! ∂/∂x [(x-xk)²+y²]^(-0,5) = -(x-xk)/R³. Para x=0, -(0-1)/2^1.5 = +0,3535 e -(0-2)/5^1.5 = +0,1789. Depois vem o sinal de menos de E = -∇V!",
+        "feedbacks_erro": {
+          "B": "Não esqueça o sinal negativo externo de E = -∇V (o campo de cargas positivas deve apontar para -ax e +ay em P(0,1)).",
+          "C": "Ao derivar ((x-xk)²+y²)^(-1/2), o expoente -1/2 já traz um sinal negativo que cancela o -xk.",
+          "D": "O denominador da derivada parcial de 1/R é R³ (2^1.5 = 2,828 e 5^1.5 = 11,18), não R²."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Cálculo Numérico Final): Multiplicando por Q / (4πε0) = 0,1×10⁻⁶ · 9×10⁹ = 900 V·m, quanto vale E(0, 1)?",
+        "alternativas": {
+          "A": "E = -479,2 ax + 1298,6 ay V/m",
+          "B": "E = +479,2 ax - 1298,6 ay V/m",
+          "C": "E = -47,9 ax + 129,9 ay V/m",
+          "D": "E = -532,4 ax + 1442,9 ay V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Fechado! -900 · (0,5324) = -479,2 ax V/m, e -900 · (-1,4429) = +1298,6 ay V/m (fisicamente coerente: empurra para esquerda e para cima).",
+        "feedbacks_erro": {
+          "B": "Como todas as cargas estão à direita e abaixo de P(0,1) e são positivas, elas repelem P para -ax e +ay.",
+          "C": "Confira o fator Q/(4πε0): 0,1×10⁻⁶ × 9×10⁹ = 900 (não 90).",
+          "D": "Você esqueceu de multiplicar a soma entre colchetes pelo fator Q/(4πε0) = 900."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_4_12",
+    "prova": "P1",
+    "topico": "Potencial Elétrico - Trabalho e Integral de Linha",
+    "enunciado": "Ex. prático 4.12 - Dado E = (3x² + y)ax + x ay kV/m. Determine o trabalho realizado ao movimentar uma carga de Q = -2 μC do ponto (0, 5, 0) até (2, -1, 0) usando: a) (0,5,0) → (2,5,0) → (2,-1,0); b) a reta y = 5 - 3x.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Trabalho realizado para deslocar uma carga em um campo eletrostático ao longo de diferentes caminhos e propriedade conservativa (independência da trajetória).",
+      "formulas": [
+        "W = -Q ∫_A^B E · dl = Q (VB - VA)",
+        "dl (cartesiano) = dx ax + dy ay + dz az",
+        "Campo conservativo: ∇ × E = 0"
+      ],
+      "dicas": [
+        "Atenção ao sinal negativo da fórmula W = -Q ∫ E · dl (se Q < 0, -Q fica positivo!).",
+        "Em trechos ortogonais (escada), uma coordenada fica fixa em cada segmento (ex: y = 5 ⇒ dy = 0)."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Fórmula do Trabalho): Qual é a expressão integral para o trabalho W realizado por um agente externo ao mover a carga Q no campo E?",
+        "alternativas": {
+          "A": "W = -Q ∫ E · dl",
+          "B": "W = +Q ∫ E · dl",
+          "C": "W = -(1/Q) ∫ E · dl",
+          "D": "W = -Q ∫ E × dl"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! W = -Q ∫_inicial^final E · dl. Como Q = -2 μC e E está em kV/m (10³), o fator -Q · 10³ vale +2 mJ por unidade de integral.",
+        "feedbacks_erro": {
+          "B": "A fórmula padrão da eletrostática (Sadiku) usa o sinal negativo: W = -Q ∫ E · dl.",
+          "C": "A carga Q multiplica a integral (W = Q·ΔV), não divide.",
+          "D": "Trabalho envolve produto escalar (E · dl), não produto vetorial."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Trajetória em Degraus - item a): No trecho 1 ((0,5,0)→(2,5,0), y=5 fixo, dl=dx ax) e no trecho 2 ((2,5,0)→(2,-1,0), x=2 fixo, dl=dy ay), quanto valem W1 e W2?",
+        "alternativas": {
+          "A": "W1 = +36 mJ  e  W2 = -24 mJ",
+          "B": "W1 = -36 mJ  e  W2 = +24 mJ",
+          "C": "W1 = +16 mJ  e  W2 = -24 mJ",
+          "D": "W1 = +36 mJ  e  W2 = +24 mJ"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! W1 = +2m · ∫₀² (3x² + 5) dx = 2m · [x³ + 5x]₀² = 2m · (8 + 10) = +36 mJ. W2 = +2m · ∫₅⁻¹ 2 dy = 2m · 2(-1 - 5) = -24 mJ.",
+        "feedbacks_erro": {
+          "B": "Lembre-se do sinal duplo: -Q = -(-2 μC) = +2 μC.",
+          "C": "No trecho 1, y vale 5 (não zero), então ∫₀² 5 dx = 10 deve ser somado a x³|₀² = 8.",
+          "D": "No trecho 2, y vai de 5 até -1, então Δy = -1 - 5 = -6 (negativo)."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Trabalho Total e Campo Conservativo - itens a e b): Somando W1 + W2 e comparando com a reta y = 5 - 3x (dy = -3dx), quanto vale o trabalho total W?",
+        "alternativas": {
+          "A": "W = +12 mJ em ambos os caminhos (campo eletrostático conservativo)",
+          "B": "W = +60 mJ no caminho (a) e +12 mJ no caminho (b)",
+          "C": "W = -12 mJ em ambos os caminhos",
+          "D": "W = +12 μJ em ambos os caminhos"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! W = 36 mJ - 24 mJ = +12 mJ. Como ∇ × E = (∂x/∂x - ∂(3x²+y)/∂y)az = (1 - 1)az = 0, o campo é conservativo e o trabalho pela reta y = 5 - 3x também dá +12 mJ.",
+        "feedbacks_erro": {
+          "B": "Você somou os módulos 36 + 24 em vez de 36 + (-24) = 12 mJ.",
+          "C": "36 mJ - 24 mJ = +12 mJ (positivo).",
+          "D": "Como Q está em μC (10⁻⁶) e E em kV/m (10³), o produto dá 10⁻³ J = mJ (miliJoules)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_4_13",
+    "prova": "P1",
+    "topico": "Dipolo Elétrico",
+    "enunciado": "Ex. prático 4.13 - Um dipolo elétrico de p = 100 az pC·m está localizado na origem. Determine V e E nos pontos: a) (0, 0, 10); b) esférico (1, π/3, π/2).",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Cálculo de potencial V e campo elétrico E de um dipolo pontual orientado ao longo do eixo z em coordenadas esféricas.",
+      "formulas": [
+        "V = (p · ar) / (4πε₀ r²) = (p cos θ) / (4πε₀ r²)",
+        "E = (p / 4πε₀ r³) (2 cos θ ar + sen θ aθ)",
+        "p = Q d  (aponta da carga negativa para a positiva)"
+      ],
+      "dicas": [
+        "Decaimento do dipolo: V cai com 1/r² e E cai com 1/r³ (uma potência a mais que a carga pontual).",
+        "Sobre o eixo +z, θ = 0° (cos 0° = 1, sen 0° = 0); no plano xy (equador), θ = 90° (V = 0)."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Fórmulas do Dipolo na Origem): Para um dipolo p = p az na origem, quais são as expressões de V e E em coordenadas esféricas (r, θ, φ)?",
+        "alternativas": {
+          "A": "V = (p cos θ) / (4πε0 r²)  e  E = (p / 4πε0 r³) [ 2cos θ ar + sen θ aθ ]",
+          "B": "V = (p sen θ) / (4πε0 r²)  e  E = (p / 4πε0 r³) [ cos θ ar + 2sen θ aθ ]",
+          "C": "V = (p cos θ) / (4πε0 r)   e  E = (p / 4πε0 r²) [ 2cos θ ar + sen θ aθ ]",
+          "D": "V = (p cos θ) / (4πε0 r³)  e  E = (p / 4πε0 r²) [ 2cos θ ar + sen θ aθ ]"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! O potencial do dipolo cai com 1/r² (proporcional a p · ar = p cos θ) e o campo cai com 1/r³.",
+        "feedbacks_erro": {
+          "B": "O potencial usa cos θ (produto escalar az · ar) e o fator 2 multiplica a componente radial ar.",
+          "C": "1/r e 1/r² são para monopolo (carga pontual); o dipolo decai uma potência mais rápido (1/r² e 1/r³).",
+          "D": "Você trocou os expoentes de r entre V (que é r²) e E (que é r³)."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Ponto sobre o eixo z - item a): No ponto cartesiano (0, 0, 10), temos r = 10 m e θ = 0°. Com p = 100 pC·m, quanto valem V e E?",
+        "alternativas": {
+          "A": "V = 9 mV  e  E = 1,8 ar mV/m",
+          "B": "V = 90 mV  e  E = 18 ar mV/m",
+          "C": "V = 0 mV  e  E = 0,9 aθ mV/m",
+          "D": "V = 9 V  e  E = 1,8 ar V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! p/(4πε0) = 100×10⁻¹² · 9×10⁹ = 0,9. Em r = 10 e θ = 0: V = 0,9·1 / 100 = 0,009 V = 9 mV; E = (0,9 / 1000)·(2 ar) = 1,8 mV/m ar.",
+        "feedbacks_erro": {
+          "B": "Confira a potência: 100×10⁻¹² × 9×10⁹ = 0,9 (não 9).",
+          "C": "Sobre o eixo +z, o ângulo polar θ é 0° (cos 0° = 1, sen 0° = 0).",
+          "D": "Você esqueceu de dividir por r² = 100 e r³ = 1000."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Ponto Esférico (1, π/3, π/2) - item b): Substituindo r = 1 m e θ = π/3 (60°) nas fórmulas do dipolo, quanto valem V e E?",
+        "alternativas": {
+          "A": "V = 0,45 V  e  E = 0,90 ar + 0,779 aθ V/m",
+          "B": "V = 0,779 V  e  E = 1,559 ar + 0,45 aθ V/m",
+          "C": "V = 0,45 V  e  E = 0,90 ar - 0,779 aθ V/m",
+          "D": "V = 0,90 V  e  E = 1,80 ar + 0,779 aθ V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! V = 0,9 · cos(60°) / 1² = 0,45 V. E = 0,9 · (2cos(60°) ar + sen(60°) aθ) = 0,9(1 ar + 0,866 aθ) = 0,90 ar + 0,779 aθ V/m.",
+        "feedbacks_erro": {
+          "B": "Você trocou cos(60°) = 0,5 com sen(60°) = 0,866.",
+          "C": "Na fórmula de E do dipolo, ambas as componentes (2cos θ ar + sen θ aθ) têm sinal positivo.",
+          "D": "Faltou multiplicar V e Er por cos(60°) = 0,5."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_4_14",
+    "prova": "P1",
+    "topico": "Energia Eletrostática de Sistema de Cargas",
+    "enunciado": "Ex. prático 4.14 - As cargas Q1 = 1 nC, Q2 = -2 nC, Q3 = 3 nC e Q4 = -4 nC são posicionadas, uma por vez nessa ordem, em (0,0,0), (1,0,0), (0,0,-1) e (0,0,1). Calcule a energia total W armazenada no sistema após posicionar todas as 4 cargas.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Energia potencial eletrostática armazenada em uma configuração discreta de N cargas pontuais.",
+      "formulas": [
+        "W = (1 / 4πε₀) ∑_{i < j} (Qi Qj / Rij)",
+        "W = (1 / 2) ∑_{k=1}^N Qk Vk"
+      ],
+      "dicas": [
+        "Para N = 4 cargas existem 6 pares distintos: (1,2), (1,3), (1,4), (2,3), (2,4) e (3,4).",
+        "Não use o fator 1/2 se você somar cada par uma única vez (i < j)."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Princípio da Montagem Sequencial): Qual expressão representa a energia eletrostática total W = W1 + W2 + W3 + W4 ao trazer cada carga do infinito?",
+        "alternativas": {
+          "A": "W = 0 + Q2·V21 + Q3·(V31 + V32) + Q4·(V41 + V42 + V43)",
+          "B": "W = Q1·V1 + Q2·V2 + Q3·V3 + Q4·V4",
+          "C": "W = (1/2) [ Q2·V21 + Q3·(V31 + V32) + Q4·(V41 + V42 + V43) ]",
+          "D": "W = Q1·Q2 + Q3·Q4"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! W1 = 0 (espaço vazio); depois cada nova carga Qk interage apenas com as cargas anteriores já presentes.",
+        "feedbacks_erro": {
+          "B": "A primeira carga Q1 entra sem realizar trabalho (W1 = 0), e você não pode contar cada par duas vezes sem o fator 1/2.",
+          "C": "O fator 1/2 só entra quando somamos sobre TODOS os pares (i,j) duas vezes; na soma sequencial (i < j), cada par já aparece uma única vez.",
+          "D": "Faltam os termos cruzados entre todos os 6 pares de cargas e a constante 1/(4πε0 R)."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Energias Parciais W2 e W3): Sabendo que R21 = 1, R31 = 1, R32 = √2, quanto valem W2 e W3?",
+        "alternativas": {
+          "A": "W2 = -18,00 nJ  e  W3 = -11,18 nJ",
+          "B": "W2 = +18,00 nJ  e  W3 = +11,18 nJ",
+          "C": "W2 = -18,00 nJ  e  W3 = -27,00 nJ",
+          "D": "W2 = -18,00 nJ  e  W3 = +65,18 nJ"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! W2 = 9(-2)(1)/1 = -18 nJ. W3 = 9(3)[ 1/1 + (-2)/√2 ] = 27 · (1 - 1,4142) = -11,18 nJ.",
+        "feedbacks_erro": {
+          "B": "Atenção ao sinal de Q2 = -2 nC: o produto Q1·Q2 é negativo.",
+          "C": "A distância entre (0,0,-1) e (1,0,0) é √(1² + 1²) = √2, não 1.",
+          "D": "Na soma dentro dos colchetes de W3, Q2 = -2 nC tem sinal negativo (-2/√2)."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Energia W4 e Soma Final): Com R41 = 1, R42 = √2 e R43 = 2 (de (0,0,1) a (0,0,-1)), temos W4 = -39,09 nJ. Qual é a energia total W do sistema?",
+        "alternativas": {
+          "A": "-68,27 nJ  (≈ -68,18 nJ no gabarito)",
+          "B": "+68,27 nJ",
+          "C": "-29,18 nJ",
+          "D": "-50,27 nJ"
+        },
+        "correta": "A",
+        "feedback_acerto": "Fechado! W = 0 - 18,00 - 11,18 - 39,09 = -68,27 nJ (arredondado para -68,18 nJ na folha).",
+        "feedbacks_erro": {
+          "B": "Todas as parcelas W2, W3 e W4 são negativas, logo a energia total é negativa.",
+          "C": "Faltou somar a parcela W4 = -39,09 nJ.",
+          "D": "Faltou somar a parcela W2 = -18,00 nJ."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_probl_4_26_ida",
+    "prova": "P1",
+    "topico": "Potencial Elétrico - Campo Conservativo e Trabalho",
+    "enunciado": "Problema 4.26 (Ida 2ed) - Um potencial no espaço livre é dado por V = (x - 2)(y + 2)(z - 1). Encontre na origem (0, 0, 0): a) o campo elétrico E; b) a densidade de cargas ρv; c) o trabalho para mover Q = 5 μC da origem até (1, 1, 1).",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Derivação de campo e densidade de carga a partir de V(x,y,z) fatorado e cálculo direto de trabalho usando diferença de potencial.",
+      "formulas": [
+        "E = -∇V",
+        "ρv = ε₀ (∇ · E) = -ε₀ ∇²V",
+        "W = Q · ΔV = Q [ V_final - V_inicial ]"
+      ],
+      "dicas": [
+        "Se o potencial V(x,y,z) já é dado, calcule W = Q(V_final - V_inicial) direto sem fazer integral de linha!",
+        "Um potencial linear em x, y e z separadamente (sem x², y², z²) tem laplaciano nulo (∇²V = 0 ⇒ ρv = 0)."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Campo Elétrico na Origem - item a): Aplicando E = -∇V pela regra do produto e avaliando em (0, 0, 0), quanto vale E(0, 0, 0)?",
+        "alternativas": {
+          "A": "E = 2 ax - 2 ay + 4 az V/m",
+          "B": "E = -2 ax + 2 ay - 4 az V/m",
+          "C": "E = 4 ax - 4 ay + 2 az V/m",
+          "D": "E = 0 ax + 0 ay + 0 az V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Ex = -(y+2)(z-1) → -(2)(-1) = +2; Ey = -(x-2)(z-1) → -(-2)(-1) = -2; Ez = -(x-2)(y+2) → -(-2)(2) = +4.",
+        "feedbacks_erro": {
+          "B": "Você esqueceu o sinal negativo de E = -∇V.",
+          "C": "Confira as constantes de cada parêntese na origem: (x-2) = -2, (y+2) = +2, (z-1) = -1.",
+          "D": "Embora x=y=z=0, os termos deslocados (-2, +2, -1) geram derivadas não nulas."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Densidade de Carga ρv - item b): Calculando ρv = ε0 (∇ · E) = -ε0 ∇²V, quanto vale ρv na origem?",
+        "alternativas": {
+          "A": "ρv = 0",
+          "B": "ρv = 4ε0",
+          "C": "ρv = -2ε0",
+          "D": "ρv = 8ε0"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Como Ex = -(y+2)(z-1) não depende de x, Ey não depende de y e Ez não depende de z, ∂Ex/∂x + ∂Ey/∂y + ∂Ez/∂z = 0 + 0 + 0 = 0!",
+        "feedbacks_erro": {
+          "B": "Observe que Ex só contém y e z, então ∂Ex/∂x = 0 (e o mesmo vale para Ey e Ez).",
+          "C": "As derivadas segundas puras ∂²V/∂x², ∂²V/∂y² e ∂²V/∂z² são todas identicamente nulas.",
+          "D": "V é linear em cada variável separadamente, logo satisfaz a Equação de Laplace (∇²V = 0 → ρv = 0)."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Trabalho de (0,0,0) até (1,1,1) - item c): Usando W = Q [ V(1,1,1) - V(0,0,0) ] com Q = 5 μC, quanto vale o trabalho W?",
+        "alternativas": {
+          "A": "W = -20 μJ",
+          "B": "W = +20 μJ",
+          "C": "W = 0 μJ",
+          "D": "W = -4 μJ"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! V(1,1,1) = (1-2)(1+2)(1-1) = (-1)(3)(0) = 0 V. V(0,0,0) = (-2)(2)(-1) = +4 V. Logo W = 5 μC · (0 - 4) = -20 μJ!",
+        "feedbacks_erro": {
+          "B": "Atenção à ordem ΔV = V_final - V_inicial = V(1,1,1) - V(0,0,0) = 0 - 4 = -4 V.",
+          "C": "V(1,1,1) é zero porque (z - 1) = 0, mas na origem V(0,0,0) = (-2)(2)(-1) = +4 V.",
+          "D": "-4 V é a diferença de potencial ΔV; faltou multiplicar pela carga Q = 5 μC."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_5_2",
+    "prova": "P1",
+    "topico": "Correntes e Condutores - Corrente de Convecção",
+    "enunciado": "Ex. prático 5.2 - Em um gerador Van de Graaff, a correia tem largura w = 0,1 m, velocidade u = 10 m/s e os caminhos de fuga têm resistência R = 10¹⁴ Ω. Se a correia transporta ρs = 0,5 μC/m², determine a ddp entre a calota esférica e a base.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Corrente de convecção gerada pelo movimento mecânico de uma distribuição superficial de carga (correia eletrostática) e tensão em regime estacionário.",
+      "formulas": [
+        "K = ρs · u  [A/m]  (densidade superficial de corrente)",
+        "I = K · w = ρs · u · w  [A]",
+        "V = R · I"
+      ],
+      "dicas": [
+        "Confira as unidades pela análise dimensional: [C/m²] · [m/s] · [m] = [C/s] = Ampère.",
+        "Em regime permanente, toda a corrente transportada pela correia escoa pela resistência de fuga R."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Corrente Transportada pela Correia): Qual fórmula relaciona a corrente elétrica I à densidade superficial de carga ρs, largura w e velocidade u?",
+        "alternativas": {
+          "A": "I = ρs · u · w",
+          "B": "I = ρs · u / w",
+          "C": "I = ρs / (u · w)",
+          "D": "I = ρs · u · w²"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! A densidade superficial de corrente é K = ρs u [A/m], e multiplicando pela largura w obtemos I = K · w = ρs u w [A].",
+        "feedbacks_erro": {
+          "B": "Verifique as unidades: [C/m²] · [m/s] · [m] = [C/s] = Ampère.",
+          "C": "Dividir por u · w daria unidades inversas.",
+          "D": "A largura w entra na primeira potência (w, não w²)."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Cálculo da Corrente e Tensão): Calculando I = (0,5×10⁻⁶) · 10 · 0,1 e aplicando V = R · I com R = 10¹⁴ Ω, quanto vale V?",
+        "alternativas": {
+          "A": "I = 0,5 μA  e  V = 50 MV",
+          "B": "I = 5,0 μA  e  V = 500 MV",
+          "C": "I = 0,5 μA  e  V = 50 kV",
+          "D": "I = 0,05 μA  e  V = 5 MV"
+        },
+        "correta": "A",
+        "feedback_acerto": "Fechado! I = 0,5×10⁻⁶ · 1 = 0,5 μA. Em regime permanente, V = R · I = 10¹⁴ · 0,5×10⁻⁶ = 0,5×10⁸ V = 50 MV.",
+        "feedbacks_erro": {
+          "B": "Observe que u · w = 10 · 0,1 = 1,0 (não 10).",
+          "C": "Confira os expoentes: 10¹⁴ × 10⁻⁶ = 10⁸ V = 100×10⁶ V (0,5 × 10⁸ = 50 MV).",
+          "D": "10 · 0,1 = 1, mantendo 0,5 μA."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_5_3",
+    "prova": "P1",
+    "topico": "Correntes e Condutores - Lei de Ohm Pontual",
+    "enunciado": "Ex. prático 5.3 - A densidade de cargas livres no cobre é de ρv = 1,81×10¹⁰ C/m³ (condutividade σ = 5,8×10⁷ S/m). Para uma densidade de corrente J = 8×10⁶ A/m², determine a intensidade do campo elétrico E e a velocidade de deriva u.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Lei de Ohm na forma pontual (microscópica) e relação entre densidade volumétrica de corrente de condução e velocidade de deriva dos portadores.",
+      "formulas": [
+        "J = σ E  ⇒  E = J / σ",
+        "J = ρv u  ⇒  u = J / ρv"
+      ],
+      "dicas": [
+        "Nos metais, a velocidade de deriva dos elétrons é muito baixa (fração de milímetro por segundo), mesmo com densidades de corrente altas.",
+        "Para elétrons (portadores negativos), o vetor velocidade u tem sentido oposto ao vetor J."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Campo Elétrico E = J / σ): Dividindo J = 8×10⁶ A/m² pela condutividade do cobre σ = 5,8×10⁷ S/m, quanto vale E?",
+        "alternativas": {
+          "A": "E = 0,138 V/m",
+          "B": "E = 7,25 V/m",
+          "C": "E = 1,38 V/m",
+          "D": "E = 4,64×10¹⁴ V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Pela Lei de Ohm pontual J = σ E → E = (8×10⁶) / (5,8×10⁷) = 8 / 58 = 0,138 V/m.",
+        "feedbacks_erro": {
+          "B": "Você dividiu σ / J em vez de J / σ.",
+          "C": "Atenção às potências de 10: 10⁶ / 10⁷ = 10⁻¹ (0,8 / 5,8 = 0,138).",
+          "D": "Você multiplicou J · σ em vez de dividir J / σ."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Velocidade de Deriva u = J / ρv): Sabendo que J = ρv · u, quanto vale a velocidade de deriva u?",
+        "alternativas": {
+          "A": "u = 4,42×10⁻⁴ m/s  (≈ 0,44 mm/s)",
+          "B": "u = 2,26×10³ m/s",
+          "C": "u = 4,42×10⁴ m/s",
+          "D": "u = 1,45×10¹⁷ m/s"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! u = (8×10⁶) / (1,81×10¹⁰) = 4,42×10⁻⁴ m/s (como os elétrons têm carga negativa, movem-se no sentido oposto a J com esse módulo).",
+        "feedbacks_erro": {
+          "B": "Você dividiu ρv / J em vez de J / ρv.",
+          "C": "Confira a potência: 10⁶ / 10¹⁰ = 10⁻⁴ (não 10⁺⁴).",
+          "D": "Você multiplicou J · ρv em vez de dividir J / ρv."
+        }
+      }
+    ]
+  }
+]
