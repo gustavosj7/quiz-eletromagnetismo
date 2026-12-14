@@ -269,19 +269,19 @@
     // 3. INTEGRAÇÃO COM O SUPABASE (RANKING COMPARTILHADO)
     // =========================================================================
     async function sincronizarSupabase() {
-      if (!sb || !usuarioAtual) return;
-      const rank = calcularRank(progresso.xp);
-      try {
-        await sb.from("ranking").upsert({
-          nome: usuarioAtual,
-          xp: progresso.xp,
-          acertos: progresso.resolvidas.length,
-          rank: rank.nome,
-          updated_at: new Date().toISOString()
-        }, { onConflict: "nome" });
-      } catch (err) {
-        console.warn("Erro ao sincronizar ranking:", err);
-      }
+    if (!sb || !usuarioAtual) return;
+    const rank = calcularRank(progresso.xp);
+    const { error } = await sb.from("ranking").upsert({
+        nome: usuarioAtual,
+        xp: progresso.xp,
+        acertos: progresso.resolvidas.length,
+        rank: rank.nome,
+        updated_at: new Date().toISOString()
+    }, { onConflict: "nome" });
+
+    if (error) {
+        alert("Erro Supabase: " + error.message);
+    }
     }
 
     async function carregarRanking() {
@@ -300,7 +300,7 @@
         .order("xp", { ascending: false });
 
       if (error || !data) {
-        container.innerHTML = `<p class="text-sm text-red-400 text-center py-4">Erro ao carregar ranking. Verifique a tabela no Supabase.</p>`;
+        container.innerHTML = `<p class="text-sm text-red-400 text-center py-4">Erro Supabase: ${error ? error.message : "Sem dados"}`;
         return;
       }
 
