@@ -1,0 +1,586 @@
+[
+  {
+    "id": "p2_q25",
+    "prova": "P2",
+    "topico": "Condições de Fronteira com Corrente Superficial K",
+    "enunciado": "Exerc. prático 8.9: Um vetor unitário normal apontando da região 2 (μ = 2μ₀) para a região 1 (μ = μ₀) é a_n21 = (6 a_x + 2 a_y - 3 a_z)/7. Se H₁ = 10 a_x + a_y + 12 a_z A/m e H₂ = H_2x a_x - 5 a_y + 4 a_z A/m, determine: a) H_2x; b) A densidade de corrente K na interface; c) Os ângulos que B₁ e B₂ fazem com a normal à superfície.",
+    "etapas": [
+      {
+        "pergunta": "No item a), aplicando a continuidade da componente normal de B (μ₁ H₁ · a_n21 = μ₂ H₂ · a_n21), qual é o valor de H_2x?",
+        "alternativas": {
+          "A": "H_2x = 5,833 A/m",
+          "B": "H_2x = 8,000 A/m",
+          "C": "H_2x = 11,667 A/m",
+          "D": "H_2x = -1,500 A/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! H₁ · a_n21 = (60 + 2 - 36)/7 = 26/7. Igualando μ₀(26/7) = 2μ₀(6 H_2x - 10 - 12)/7 ⇒ 26 = 12 H_2x - 44 ⇒ 12 H_2x = 70 ⇒ H_2x = 5,833 A/m.",
+        "feedbacks_erro": {
+          "B": "8,000 A/m ocorreria se μ₁ = μ₂ (H₁ · a_n = H₂ · a_n), mas a região 2 tem μ = 2μ₀!",
+          "C": "Você multiplicou o lado esquerdo por 2 em vez do lado direito: 2μ₀ multiplica H₂.",
+          "D": "Verifique os sinais no produto escalar H₂ · a_n21: (-5)(2) + (4)(-3) = -10 - 12 = -22."
+        }
+      },
+      {
+        "pergunta": "No item b), usando K = (H₁ - H₂) × a_n12 (onde a_n12 = -a_n21 = (-6, -2, 3)/7 e H₁ - H₂ = (4,167, 6, 8)), qual é o vetor densidade superficial de corrente K?",
+        "alternativas": {
+          "A": "K = -4,86 a_x + 8,64 a_y - 3,95 a_z A/m",
+          "B": "K = 4,86 a_x - 8,64 a_y + 3,95 a_z A/m",
+          "C": "K = 2,29 a_x - 8,64 a_y + 3,95 a_z A/m",
+          "D": "K = 34,0 a_x - 60,5 a_y + 27,7 a_z A/m"
+        },
+        "correta": "B",
+        "feedback_acerto": "Perfeito! K = (4,167, 6, 8) × (-6, -2, 3)/7 = (1/7)[(18 + 16)a_x + (-48 - 12,5)a_y + (-8,333 + 36)a_z] = 4,86 a_x - 8,64 a_y + 3,95 a_z A/m.",
+        "feedbacks_erro": {
+          "A": "Você usou a_n21 no lugar de a_n12 = -a_n21 (lembre-se da regra: (H₁ - H₂) × a_n12 = K).",
+          "C": "Cuidado com o sinal no determinante da componente x: (6)(3) - (8)(-2) = 18 - (-16) = +34, e 34/7 = 4,86.",
+          "D": "Faltou dividir o resultado do produto vetorial pelo módulo 7 do versor a_n12."
+        }
+      },
+      {
+        "pergunta": "No item c), usando cos θ = |H · a_n21| / |H|, quais são os ângulos θ₁ (em B₁) e θ₂ (em B₂) com a normal à superfície?",
+        "alternativas": {
+          "A": "θ₁ = 13,73° e θ₂ = 12,38°",
+          "B": "θ₁ = 76,27° e θ₂ = 77,62°",
+          "C": "θ₁ = 76,27° e θ₂ = 83,05°",
+          "D": "θ₁ = 63,43° e θ₂ = 77,62°"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! Em 1: cos θ₁ = (26/7) / √(10² + 1² + 12²) = 3,714 / 15,652 = 0,2373 ⇒ θ₁ = 76,27°. Em 2: cos θ₂ = (13/7) / √(5,833² + (-5)² + 4²) = 1,857 / 8,662 = 0,2144 ⇒ θ₂ = 77,62°.",
+        "feedbacks_erro": {
+          "A": "Você calculou arcsen em vez de arccos! Como o produto escalar usa a normal a_n, |H · a_n| / |H| fornece cos θ.",
+          "C": "Note que a lei das tangentes (tg θ₁ / tg θ₂ = μ₁ / μ₂) só vale quando K = 0! Aqui há corrente K ≠ 0 na interface.",
+          "D": "Verifique o módulo |H₁| = √(100 + 1 + 144) = √245 ≈ 15,652 A/m."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Condições de fronteira vetoriais 3D com densidade superficial de corrente K ≠ 0.",
+      "formulas": [
+        "B₁n = B₂n  ⇒  μ₁ (H₁ · a_n21) = μ₂ (H₂ · a_n21)",
+        "(H₁ - H₂) × a_n12 = K  (onde a_n12 aponta do meio 1 para o meio 2)",
+        "Ângulo com a normal: cos θ = |H · a_n| / |H|"
+      ],
+      "dicas": [
+        "Nunca aplique tg θ₁ / tg θ₂ = μ₁ / μ₂ quando houver corrente K na interface; ache o ângulo direto pelo produto escalar."
+      ]
+    }
+  },
+  {
+    "id": "p2_q26",
+    "prova": "P2",
+    "topico": "Indutância e Energia em Solenoides",
+    "enunciado": "Exerc. prático 8.10 & Prob. 7.14 & Prob. 7.15: (8.10) Solenoide longo, seção 2×2 cm, μ_r = 1000, n = 4000 espiras/m, I = 500 mA: ache L/m e W_m/m. (7.14) Solenoide L = 3 cm, I = 400 mA, B = 5 mT: ache N. (7.15) Solenoide a = 4 mm, L = 2 cm, n = 150 espiras/m, I = 500 mA: ache |H| no centro e nas extremidades.",
+    "etapas": [
+      {
+        "pergunta": "No Exercício 8.10 (seção S = 2×2 cm = 4×10⁻⁴ m², μ_r = 1000, n = 4000 esp/m, I = 0,5 A), quais são a indutância por metro L' e a energia por metro W_m'?",
+        "alternativas": {
+          "A": "L' = 8,042 H/m e W_m' = 1,005 J/m",
+          "B": "L' = 8,042 H/m e W_m' = 2,011 J/m",
+          "C": "L' = 2,011 mH/m e W_m' = 0,251 mJ/m",
+          "D": "L' = 80,42 H/m e W_m' = 10,05 J/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! L' = μ₀ μ_r n² S = (4π × 10⁻⁷) · 1000 · 4000² · (4 × 10⁻⁴) = 8,042 H/m, e W_m' = (1/2) L' I² = 0,5 · 8,042 · 0,5² = 1,005 J/m.",
+        "feedbacks_erro": {
+          "B": "Faltou o fator 1/2 na energia armazenada W_m' = (1/2) L' I².",
+          "C": "Faltou elevar n = 4000 ao quadrado na fórmula L' = μ n² S.",
+          "D": "Verifique a conversão da área: 2 cm × 2 cm = 4 × 10⁻⁴ m², não 4 × 10⁻³ m²."
+        }
+      },
+      {
+        "pergunta": "No Problema 7.14 (L = 3 cm, I = 400 mA, B = 5 mT no vácuo), qual é o número total de espiras N do solenoide?",
+        "alternativas": {
+          "A": "N ≈ 300 espiras",
+          "B": "N ≈ 30 espiras",
+          "C": "N ≈ 15 espiras",
+          "D": "N ≈ 60 espiras"
+        },
+        "correta": "B",
+        "feedback_acerto": "Perfeito! De B = μ₀ N I / L, temos N = (B · L) / (μ₀ · I) = (5 × 10⁻³ · 0,03) / (4π × 10⁻⁷ · 0,4) = 29,84 ≈ 30 espiras.",
+        "feedbacks_erro": {
+          "A": "Cuidado com a potência de 10: 5 × 10⁻³ · 3 × 10⁻² = 1,5 × 10⁻⁴.",
+          "C": "Não há fator 2 no denominador do campo interno de um solenoide longo (B = μ₀ N I / L).",
+          "D": "Você dividiu por 0,2 em vez de I = 0,4 A."
+        }
+      },
+      {
+        "pergunta": "No Problema 7.15 (solenoide finito com a = 4 mm, L = 20 mm, n = 150 esp/m, I = 0,5 A), quais são os valores de |H| no centro e nas extremidades?",
+        "alternativas": {
+          "A": "Centro: 75,00 A/m | Extremidades: 37,50 A/m",
+          "B": "Centro: 69,63 A/m | Extremidades: 36,77 A/m",
+          "C": "Centro: 139,27 A/m | Extremidades: 73,55 A/m",
+          "D": "Centro: 34,82 A/m | Extremidades: 18,39 A/m"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! Como L/a = 5 (solenoide curto), usamos a fórmula exata H = (n I / 2)(cos θ₂ - cos θ₁): no centro, 75 · (10/√116) = 69,63 A/m; na extremidade, (75/2) · (20/√416) = 36,77 A/m.",
+        "feedbacks_erro": {
+          "A": "75 A/m e 37,5 A/m seriam as aproximações de solenoide infinito (L ≫ a), mas aqui L = 20 mm e a = 4 mm exige correção geométrica.",
+          "C": "Faltou o fator 1/2 na fórmula do solenoide finito H = (n I / 2)(cos θ₂ - cos θ₁).",
+          "D": "Você dividiu por 2 uma vez a mais."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Indutância por metro, energia magnética e efeito do comprimento finito em solenoides.",
+      "formulas": [
+        "Solenoide longo: B = μ n I  |  L / l = μ n² S  |  W_m / l = (1/2)(L / l) I²",
+        "Solenoide finito: H = (n I / 2) (cos θ₂ - cos θ₁)"
+      ],
+      "dicas": [
+        "Quando o problema fornece o raio a junto com o comprimento L (e L não é muito maior que a), use a fórmula trigonométrica do solenoide finito."
+      ]
+    }
+  },
+  {
+    "id": "p2_q27",
+    "prova": "P2",
+    "topico": "Circuito Magnético Toroidal",
+    "enunciado": "Exerc. prático 8.15: O toroide da figura tem uma bobina com N = 1000 espiras enroladas em torno de seu núcleo. Se o raio médio é ρ₀ = 10 cm e o raio da seção circular é a = 1 cm, qual a corrente I necessária para estabelecer um fluxo magnético Ψ = 0,5 mWb: a) Se o núcleo é não magnético (μ_r = 1); b) Se o núcleo tem μ_r = 500.",
+    "etapas": [
+      {
+        "pergunta": "Qual é a expressão da relutância magnética R de um toroide de raio médio ρ₀ e seção reta circular de raio a?",
+        "alternativas": {
+          "A": "R = 2 ρ₀ / (μ₀ μ_r a²)",
+          "B": "R = 2π ρ₀ / (μ₀ μ_r a²)",
+          "C": "R = ρ₀ / (2 μ₀ μ_r a²)",
+          "D": "R = 2 ρ₀ / (μ₀ μ_r π a²)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! R = l / (μ S) = (2π ρ₀) / (μ₀ μ_r π a²). O fator π do comprimento médio cancela com o π da área circular, restando R = 2 ρ₀ / (μ₀ μ_r a²)!",
+        "feedbacks_erro": {
+          "B": "Faltou o fator π na área da seção circular S = π a², que cancela o π de l = 2π ρ₀.",
+          "C": "O fator 2 fica no numerador (2π / π = 2), não no denominador.",
+          "D": "Você cancelou o π do numerador mas deixou o π no denominador."
+        }
+      },
+      {
+        "pergunta": "Aplicando a Lei de Hopkinson (I = Ψ R / N), quais são as correntes necessárias para a) núcleo não magnético (μ_r = 1) e b) núcleo com μ_r = 500?",
+        "alternativas": {
+          "A": "a) I = 795,8 A; b) I = 1,592 A",
+          "B": "a) I = 250,0 A; b) I = 0,500 A",
+          "C": "a) I = 79,58 A; b) I = 0,159 A",
+          "D": "a) I = 1,592 A; b) I = 795,8 A"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Em a): I = (2 · 0,10 · 0,5 × 10⁻³) / (4π × 10⁻⁷ · 1 · 1000 · 0,01²) = 10⁻⁴ / (1,2566 × 10⁻⁷) = 795,8 A. Em b): dividindo por μ_r = 500, I = 1,592 A!",
+        "feedbacks_erro": {
+          "B": "250 A ocorreria se faltasse o fator π de μ₀ = 4π × 10⁻⁷ no denominador.",
+          "C": "Verifique a potência de 10: a² = (0,01)² = 10⁻⁴ m².",
+          "D": "Você inverteu os itens: o núcleo ferromagnético (μ_r = 500) exige 500 vezes MENOS corrente!"
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Dimensionamento de corrente via Lei de Hopkinson em núcleo toroidal circular.",
+      "formulas": [
+        "N I = Ψ R  (Lei de Hopkinson)",
+        "Toroide de seção circular: R = 2 ρ₀ / (μ₀ μ_r a²)"
+      ],
+      "dicas": [
+        "Note como um núcleo com μ_r = 500 reduz a corrente necessária de quase 800 A para apenas 1,6 A."
+      ]
+    }
+  },
+  {
+    "id": "p2_q28",
+    "prova": "P2",
+    "topico": "Indutância Não Linear (Curva B-H) e Toroide",
+    "enunciado": "P2 (Toroide com curva B-H) & Problema 8.39* (5 ed): (P2) Toroide ferromagnético (curva B-H na fig.), N = 100 espiras, I = 0,945 A, S = 1 cm², raio interno a = 1 cm e raio externo b = 2 cm: determine L (sabendo que na curva B-H, H = 1000 A/m corresponde a B = 0,50 T). (8.39*) Toroide com S = 40 cm², μ_r = 2000, ρ₀ = 10 cm: ache N para L = 2 H.",
+    "etapas": [
+      {
+        "pergunta": "Na questão P2, qual é o raio médio ρ_medio do toroide (a = 1 cm, b = 2 cm) e qual é a intensidade de campo magnético H no núcleo para N = 100 e I = 0,945 A?",
+        "alternativas": {
+          "A": "ρ_medio = 1,5 cm e H ≈ 1003 A/m (≈ 1000 A/m)",
+          "B": "ρ_medio = 3,0 cm e H ≈ 501 A/m",
+          "C": "ρ_medio = 1,0 cm e H ≈ 1504 A/m",
+          "D": "ρ_medio = 1,5 cm e H ≈ 10,03 A/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! ρ_medio = (a + b)/2 = (1 + 2)/2 = 1,5 cm = 0,015 m. Pela Lei de Ampère, H = (N I) / (2π ρ_medio) = (100 · 0,945) / (2π · 0,015) = 1002,7 A/m (≈ 1000 A/m).",
+        "feedbacks_erro": {
+          "B": "O raio médio é a média aritmética (a + b)/2 = 1,5 cm, não a soma a + b.",
+          "C": "1,0 cm é apenas o raio interno a.",
+          "D": "Faltou converter 1,5 cm para 0,015 m no denominador."
+        }
+      },
+      {
+        "pergunta": "Lendo B = 0,50 T na curva B-H para H = 1000 A/m, qual é a indutância L = (N Ψ) / I = (N B S) / I do toroide (S = 1 cm² = 10⁻⁴ m²)?",
+        "alternativas": {
+          "A": "L = 52,9 mH",
+          "B": "L = 5,29 mH (≈ 5,3 mH)",
+          "C": "L = 0,529 mH",
+          "D": "L = 4,72 mH"
+        },
+        "correta": "B",
+        "feedback_acerto": "Perfeito! Ψ = B · S = 0,50 · 10⁻⁴ = 50 μWb. Assim, L = (100 · 50 × 10⁻⁶) / 0,945 = 5,291 × 10⁻³ H ≈ 5,3 mH.",
+        "feedbacks_erro": {
+          "A": "Verifique a conversão de S = 1 cm² = 10⁻⁴ m².",
+          "C": "Faltou multiplicar pelo número de espiras N = 100.",
+          "D": "Você multiplicou por I = 0,945 em vez de dividir: L = N Ψ / I."
+        }
+      },
+      {
+        "pergunta": "No Problema 8.39* (toroide linear com S = 40 cm², μ_r = 2000, ρ₀ = 10 cm), quantas espiras N são necessárias para obter L = 2 H?",
+        "alternativas": {
+          "A": "N ≈ 125.000 espiras",
+          "B": "N ≈ 354 espiras",
+          "C": "N ≈ 250 espiras",
+          "D": "N ≈ 500 espiras"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! De L = (μ₀ μ_r N² S) / (2π ρ₀), isolamos N = √[(2 · 2π · 0,10) / (4π × 10⁻⁷ · 2000 · 40 × 10⁻⁴)] = √125.000 = 353,55 ≈ 354 espiras.",
+        "feedbacks_erro": {
+          "A": "125.000 é o valor de N²; faltou tirar a raiz quadrada!",
+          "C": "Verifique a área S = 40 cm² = 40 × 10⁻⁴ m² (não 80 cm²).",
+          "D": "Você usou l = ρ₀ em vez de l = 2π ρ₀."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Cálculo de indutância em meio não linear (via curva B-H) e dimensionamento de espiras em meio linear.",
+      "formulas": [
+        "Definição geral (válida para meios não lineares): L = (N Ψ) / I = (N B S) / I",
+        "Meio linear: L = (μ₀ μ_r N² S) / l  ⇒  N = √[(L · l) / (μ₀ μ_r S)]"
+      ],
+      "dicas": [
+        "Quando há curva B-H, o caminho é sempre: I → H = NI/l → B (gráfico) → Ψ = BS → L = NΨ/I."
+      ]
+    }
+  },
+  {
+    "id": "p2_q29",
+    "prova": "P2",
+    "topico": "Indutância de Cabo Coaxial",
+    "enunciado": "Exercício 9.4 (2 ed Ida): Um cabo coaxial utilizado em antenas de TV tem condutor interno de raio adotado a = 0,5 mm (ou diâmetro 0,5 mm) e condutor externo fino de raio b = 5 mm. Considerando a = 0,5 mm conforme gabarito de sala: a) Calcule a indutância total por unidade de comprimento do cabo. b) Qual é a indutância interna e externa por unidade de comprimento?",
+    "etapas": [
+      {
+        "pergunta": "Qual é o valor da indutância INTERNA por unidade de comprimento (L_int / l) de qualquer condutor cilíndrico sólido não magnético (μ_r = 1)?",
+        "alternativas": {
+          "A": "L_int / l = μ₀ / (8π) = 0,5 × 10⁻⁷ H/m (50 nH/m)",
+          "B": "L_int / l = μ₀ / (2π) = 2,0 × 10⁻⁷ H/m (200 nH/m)",
+          "C": "L_int / l = μ₀ / (4π) = 1,0 × 10⁻⁷ H/m (100 nH/m)",
+          "D": "L_int / l = 0 H/m (sempre nula em cabos coaxiais)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! A indutância interna por metro de um fio cilíndrico maciço com distribuição uniforme de corrente vale L_int / l = μ / (8π) = 50 nH/m, sendo independente do raio do condutor!",
+        "feedbacks_erro": {
+          "B": "μ₀ / (2π) é o fator da indutância externa antes do ln(b/a).",
+          "C": "A integração do fluxo enlaçado parcial dentro do fio resulta em 1/8π, não 1/4π.",
+          "D": "Ela só tende a zero em frequências muito altas (efeito pelicular), mas em baixa frequência vale μ₀/(8π)."
+        }
+      },
+      {
+        "pergunta": "Calculando a indutância EXTERNA por metro L_ext / l = (μ₀ / 2π) ln(b / a) para b = 5 mm e a = 0,5 mm (b/a = 10) e somando com L_int / l, quais são os resultados?",
+        "alternativas": {
+          "A": "L_ext / l = 4,605 × 10⁻⁷ H/m e L_total / l = 5,105 × 10⁻⁷ H/m",
+          "B": "L_ext / l = 2,000 × 10⁻⁷ H/m e L_total / l = 2,500 × 10⁻⁷ H/m",
+          "C": "L_ext / l = 4,605 × 10⁻⁷ H/m e L_total / l = 4,605 × 10⁻⁷ H/m",
+          "D": "L_ext / l = 5,991 × 10⁻⁷ H/m e L_total / l = 6,491 × 10⁻⁷ H/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! L_ext / l = 2 × 10⁻⁷ · ln(10) = 2 × 10⁻⁷ · 2,3026 = 4,605 × 10⁻⁷ H/m. Somando L_int / l = 0,5 × 10⁻⁷ H/m, obtemos L_total / l = 5,105 × 10⁻⁷ H/m.",
+        "feedbacks_erro": {
+          "B": "Você usou log₁₀(10) = 1 em vez do logaritmo natural ln(10) ≈ 2,3026!",
+          "C": "Faltou somar a indutância interna L_int / l = 0,5 × 10⁻⁷ H/m para obter a indutância total.",
+          "D": "Esse valor usa b/a = 20 (a = 0,25 mm); usando a = 0,5 mm conforme enunciado, b/a = 10."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Indutância interna, externa e total por unidade de comprimento de um cabo coaxial.",
+      "formulas": [
+        "L_int / l = μ / (8π)  (= 50 nH/m se μ_r = 1)",
+        "L_ext / l = (μ₀ / 2π) ln(b / a)",
+        "L_total / l = L_int / l + L_ext / l"
+      ],
+      "dicas": [
+        "Atenção na prova se o enunciado der o DIÂMETRO (divida por 2) ou o RAIO direto, e use sempre ln (logaritmo natural), nunca log₁₀."
+      ]
+    }
+  },
+  {
+    "id": "p2_q30",
+    "prova": "P2",
+    "topico": "Eletroímã em U - Força de Atração e Circuito Magnético",
+    "enunciado": "Exemplo 8.16: Um eletroímã na forma de U é projetado para levantar uma massa m = 400 kg (g = 9,8 m/s²). O núcleo em U de ferro (μ_r = 3000) tem seção reta S = 40 cm², comprimento médio l_fe = 50 cm e cada um dos dois entreferros de ar tem l_ar = 0,1 mm. Desprezando a relutância da armadura de proteção, calcule o número de espiras N na bobina quando I = 1 A.",
+    "etapas": [
+      {
+        "pergunta": "Como o eletroímã em U possui DOIS polos de contato com a armadura (2 entreferros em série), qual é a densidade de fluxo B_a necessária em cada entreferro para sustentar m = 400 kg?",
+        "alternativas": {
+          "A": "B_a = 1,568 T",
+          "B": "B_a = 1,109 T",
+          "C": "B_a = 0,784 T",
+          "D": "B_a = 1,230 T"
+        },
+        "correta": "B",
+        "feedback_acerto": "Exato! Cada entreferro contribui com F_polo = B_a² S / (2 μ₀). Como são 2 polos: F_total = 2 · [B_a² S / (2 μ₀)] = B_a² S / μ₀ = m g ⇒ B_a = √[(400 · 9,8 · 4π × 10⁻⁷) / (40 × 10⁻⁴)] = √1,230 = 1,109 T!",
+        "feedbacks_erro": {
+          "A": "Você considerou a força de apenas 1 entreferro em vez de somar os 2 polos do ímã em U!",
+          "C": "Você dividiu por 2 duas vezes na equação da força.",
+          "D": "1,230 é o valor de B_a²; faltou extrair a raiz quadrada."
+        }
+      },
+      {
+        "pergunta": "Calculando as relutâncias R_fe = l_fe / (μ₀ μ_r S) e R_ar = l_ar / (μ₀ S), qual é a relutância total em série R_total = R_fe + 2 R_ar?",
+        "alternativas": {
+          "A": "R_total = 53.051,6 H⁻¹",
+          "B": "R_total = 72.946,1 H⁻¹",
+          "C": "R_total = 39.788,7 H⁻¹",
+          "D": "R_total = 106.103,3 H⁻¹"
+        },
+        "correta": "B",
+        "feedback_acerto": "Perfeito! R_fe = 0,50 / (4π × 10⁻⁷ · 3000 · 40 × 10⁻⁴) = 33.157,3 H⁻¹, e cada entreferro tem R_ar = (0,1 × 10⁻³) / (4π × 10⁻⁷ · 40 × 10⁻⁴) = 19.894,4 H⁻¹. Somando: R_total = 33.157,3 + 2(19.894,4) = 72.946,1 H⁻¹.",
+        "feedbacks_erro": {
+          "A": "Você somou apenas UM entreferro (R_fe + R_ar), mas o fluxo atravessa dois entreferros em série!",
+          "C": "39.788,7 H⁻¹ é apenas a relutância dos dois entreferros, faltando somar R_fe = 33.157,3 H⁻¹.",
+          "D": "Verifique l_ar = 0,1 mm = 10⁻⁴ m."
+        }
+      },
+      {
+        "pergunta": "Com fluxo Ψ = B_a · S = 1,109 · (40 × 10⁻⁴) = 4,436 mWb e I = 1 A, qual é o número de espiras N = (Ψ R_total) / I?",
+        "alternativas": {
+          "A": "N ≈ 235 espiras",
+          "B": "N ≈ 324 espiras",
+          "C": "N ≈ 458 espiras",
+          "D": "N ≈ 147 espiras"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! N = (4,436 × 10⁻³ · 72.946,1) / 1 = 323,6 ≈ 324 espiras.",
+        "feedbacks_erro": {
+          "A": "Esse valor resulta de esquecer o segundo entreferro em R_total.",
+          "C": "Esse valor resulta de usar apenas 1 entreferro no cálculo da força F = m g.",
+          "D": "Você usou R_fe apenas, ignorando os entreferros de ar."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Dimensionamento de eletroímã em U (força de sustentação + circuito magnético com dois entreferros).",
+      "formulas": [
+        "Força por polo: F_polo = (B² S) / (2 μ₀)  |  Eletroímã em U (2 polos): F_total = (B² S) / μ₀ = m g",
+        "R_total = R_fe + 2 R_ar  |  N I = Ψ R_total = B S R_total"
+      ],
+      "dicas": [
+        "Em eletroímãs em U, o fator 2 aparece DUAS vezes: 2× na força de atração e 2× na relutância dos entreferros!"
+      ]
+    }
+  },
+  {
+    "id": "p2_q31",
+    "prova": "P2",
+    "topico": "Eletroímã em E - Circuito Magnético Paralelo e Força",
+    "enunciado": "Problema 8.42 (3 ed): Uma seção de um eletroímã em E com uma placa sob ele suportando uma carga tem área de contato S = 200 cm² por polo, com o polo do meio tendo N = 100 espiras e I = 3 A. Os três entreferros têm l_a = 1 mm. Calcule a máxima massa m que pode ser levantada (despreze a relutância do ferro).",
+    "etapas": [
+      {
+        "pergunta": "Desprezando o ferro, o fluxo central Ψ₁ atravessa o entreferro central (R_ar) e se divide igualmente entre os dois braços laterais (R_ar // R_ar). Qual é a relutância equivalente R_eq vista pela bobina e qual é o fluxo central Ψ₁?",
+        "alternativas": {
+          "A": "R_eq = 3 R_ar  e  Ψ₁ = 2,51 mWb",
+          "B": "R_eq = 1,5 R_ar  e  Ψ₁ = 5,03 mWb",
+          "C": "R_eq = R_ar  e  Ψ₁ = 7,54 mWb",
+          "D": "R_eq = 2 R_ar  e  Ψ₁ = 3,77 mWb"
+        },
+        "correta": "B",
+        "feedback_acerto": "Exato! R_ar = 0,001 / (4π × 10⁻⁷ · 200 × 10⁻⁴) = 39.788,7 H⁻¹. Como os dois entreferros laterais estão em paralelo entre si e em série com o central, R_eq = R_ar + (R_ar / 2) = 1,5 R_ar = 59.683 H⁻¹, dando Ψ₁ = (100 · 3) / 59.683 = 5,027 × 10⁻³ Wb!",
+        "feedbacks_erro": {
+          "A": "Os dois entreferros laterais estão em PARALELO (R_ar // R_ar = 0,5 R_ar), não em série!",
+          "C": "Faltou somar a relutância equivalente dos dois braços de retorno laterais.",
+          "D": "R_ar + (R_ar // R_ar) = R_ar + 0,5 R_ar = 1,5 R_ar, não 2 R_ar."
+        }
+      },
+      {
+        "pergunta": "Sabendo que B₁ = Ψ₁ / S = 0,2513 T no polo central e que B₂ = B₃ = B₁ / 2 nos polos laterais, qual é a força magnética total F_total e a máxima massa m levantada (g = 9,8 m/s²)?",
+        "alternativas": {
+          "A": "F_total = 1508 N e m ≈ 154 kg",
+          "B": "F_total = 754 N e m ≈ 77 kg",
+          "C": "F_total = 503 N e m ≈ 51 kg",
+          "D": "F_total = 1005 N e m ≈ 103 kg"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! F_total = B₁² S/(2μ₀) + 2·[(B₁/2)² S/(2μ₀)] = (3/4)(B₁² S / μ₀) = (3 · 0,2513² · 0,02) / (4 · 4π × 10⁻⁷) = 753,98 N ⇒ m = 753,98 / 9,8 = 76,9 ≈ 77 kg!",
+        "feedbacks_erro": {
+          "A": "Você somou 3 forças iguais a B₁² S / (2μ₀), mas nos polos laterais o fluxo é metade (B₂ = B₁/2), logo a força em cada lateral cai para 1/4!",
+          "C": "503 N é a força apenas do polo central; faltou somar os dois polos laterais (2 × 125,7 N).",
+          "D": "Verifique a fração resultante: 1/2 + 2·(1/8) = 1/2 + 1/4 = 3/4 de (B₁² S / μ₀)."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Circuito magnético série-paralelo (núcleo em E) e força resultante em três entreferros.",
+      "formulas": [
+        "R_eq (núcleo E simétrico) = R_central + (R_lat / 2) = 1,5 R_ar",
+        "Ψ_lat = Ψ_central / 2  ⇒  B_lat = B_central / 2",
+        "F_total = (3/4) (B₁² S / μ₀) = m g"
+      ],
+      "dicas": [
+        "Como a força magnética depende de B², dividir o fluxo pela metade nos braços laterais reduz a força de cada braço a 1/4 da força do braço central."
+      ]
+    }
+  },
+  {
+    "id": "p2_q32",
+    "prova": "P2",
+    "topico": "Circuitos Magnéticos Lineares",
+    "enunciado": "Exerc. prático 8.16, Prob. 8.39 (3 ed) & Prob. 8.38 (3 ed): (8.16) Força no entreferro com B = 1,5 T e S = 10 cm². (8.39) Circuito quadrado (lado médio 10,5 cm, S = 4 cm², μ_r = 1000, gap 1 mm, N = 500, I = 0,2 A): ache B_ar. (8.38) Circuito retangular (12×10 cm externo, espessura 1 cm, S = 2 cm², μ_r = 1500, gap 0,6 cm, N = 2000, I = 10 A): ache R_total, F_n, F_e e Ψ.",
+    "etapas": [
+      {
+        "pergunta": "No Exercício 8.16 (B = 1,5 T e S = 10 cm²) e no Problema 8.39 (circuito quadrado, l_fe = 0,42 m, l_ar = 1 mm, S = 4 cm², μ_r = 1000, N = 500, I = 0,2 A), quais são os valores da força F e da indução B_ar?",
+        "alternativas": {
+          "A": "8.16: F = 895,2 N | 8.39: B_ar = 88,5 mT",
+          "B": "8.16: F = 1790,5 N | 8.39: B_ar = 88,5 mT",
+          "C": "8.16: F = 895,2 N | 8.39: B_ar = 299,2 mT",
+          "D": "8.16: F = 895,2 N | 8.39: B_ar = 125,7 mT"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Em 8.16: F = (1,5² · 10 × 10⁻⁴)/(2 · 4π × 10⁻⁷) = 895,2 N. Em 8.39: R_fe = 8,356 × 10⁵ H⁻¹ e R_ar = 1,989 × 10⁶ H⁻¹ ⇒ Ψ = 100 / (2,825 × 10⁶) = 3,54 × 10⁻⁵ Wb ⇒ B_ar = Ψ/S = 88,5 mT.",
+        "feedbacks_erro": {
+          "B": "Faltou o fator 2 no denominador de F = B² S / (2 μ₀) no Exercício 8.16.",
+          "C": "299,2 mT seria B se você desprezasse a relutância do entreferro de ar (que na verdade é maior que a do ferro!).",
+          "D": "125,7 mT seria B se você desprezasse a relutância do ferro."
+        }
+      },
+      {
+        "pergunta": "No Problema 8.38 (retângulo externo 12×10 cm, espessura 1 cm ⇒ caminho médio total 2(11)+2(9) = 40 cm + ajuste de canto 44 cm menos gap 0,6 cm ⇒ l_n = 0,434 m, S = 2 cm², μ_r = 1500, gap 0,6 cm, N = 2000, I = 10 A), quais são o fluxo Ψ e a queda de fmm no entreferro F_e?",
+        "alternativas": {
+          "A": "Ψ = 0,80 mWb e F_e = 19.080 A·esp (95,4% da fmm total!)",
+          "B": "Ψ = 8,38 mWb e F_e = 10.000 A·esp",
+          "C": "Ψ = 0,80 mWb e F_e = 920 A·esp",
+          "D": "Ψ = 17,38 mWb e F_e = 20.000 A·esp"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! R_n = 1,151 × 10⁶ H⁻¹ e R_e = 2,387 × 10⁷ H⁻¹ (R_total = 2,502 × 10⁷ H⁻¹). Com F_total = 20.000 A·esp, Ψ = 20.000 / (2,502 × 10⁷) = 0,80 mWb, e F_e = Ψ R_e = 19.080 A·esp (enquanto F_n = 920 A·esp)!",
+        "feedbacks_erro": {
+          "B": "Note como um entreferro de apenas 6 mm concentra mais de 95% de toda a força magnetomotriz do circuito!",
+          "C": "920 A·esp é a queda de fmm no núcleo de ferro (F_n); o entreferro absorve os 19.080 A·esp restantes.",
+          "D": "17,38 mWb ocorreria se não houvesse entreferro de ar no circuito."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Análise de circuitos magnéticos lineares em série com entreferro de ar.",
+      "formulas": [
+        "R_nucleo = l_n / (μ₀ μ_r S)  |  R_entreferro = l_e / (μ₀ S)",
+        "Ψ = (N I) / (R_n + R_e)  |  F_n = Ψ R_n  |  F_e = Ψ R_e"
+      ],
+      "dicas": [
+        "Mesmo sendo milimétrico, o entreferro de ar costuma representar 70% a 95% da relutância total de um circuito magnético."
+      ]
+    }
+  },
+  {
+    "id": "p2_q33",
+    "prova": "P2",
+    "topico": "Circuitos Magnéticos Não Lineares (Curvas B-H Série)",
+    "enunciado": "Probl. Resolv 11.9, 11.10 & 11.11 (2 ed Edminister): (11.9) Toroide de ferro fundido (r_int = 7 cm, r_ext = 9 cm, S = 4 cm², F = 500 A): ache Ψ (curva B-H: H = 995 A/m ⇒ B = 0,40 T). (11.10) Circuito série de aço fundido (l₁ = 0,34 m, S₁ = 4 cm²) e ferro fundido (l₂ = 0,138 m, S₂ = 3,6 cm²), N = 150, B₂ = 0,45 T (H₂ = 1270 A/m; para B₁ = 0,405 T, H₁ = 233 A/m): ache I. (11.11) Ferro fundido (l_n = 0,44 m, S = 4 cm², para B_n = 0,3525 T ⇒ H_n = 850 A/m) com entreferro l_e = 2 mm (espraiamento S_e = (2 + 0,2)² cm²), N = 400, Ψ = 0,141 mWb: ache I.",
+    "etapas": [
+      {
+        "pergunta": "Nos Problemas 11.9 e 11.10 (usando os pontos da curva B-H fornecidos no enunciado), quais são os valores do fluxo Ψ (11.9) e da corrente I (11.10)?",
+        "alternativas": {
+          "A": "11.9: Ψ = 0,16 mWb | 11.10: I = 1,70 A",
+          "B": "11.9: Ψ = 1,60 mWb | 11.10: I = 2,54 A",
+          "C": "11.9: Ψ = 0,16 mWb | 11.10: I = 1,17 A",
+          "D": "11.9: Ψ = 0,40 mWb | 11.10: I = 1,70 A"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Em 11.9: l = 2π(0,08) = 0,503 m ⇒ H = 500/0,503 = 995 A/m ⇒ B = 0,40 T ⇒ Ψ = 0,40 · 4×10⁻⁴ = 0,16 mWb. Em 11.10: N I = H₁ l₁ + H₂ l₂ = 233(0,34) + 1270(0,138) = 254,5 A ⇒ I = 254,5 / 150 = 1,70 A.",
+        "feedbacks_erro": {
+          "B": "Em 11.9, S = 4 cm² = 4 × 10⁻⁴ m² (não 4 × 10⁻³ m²).",
+          "C": "Em 11.10, faltou somar o termo H₁ l₁ = 79,2 A do aço fundido.",
+          "D": "0,40 T é a densidade de fluxo B; para achar Ψ, multiplique B pela área S = 4 × 10⁻⁴ m²."
+        }
+      },
+      {
+        "pergunta": "No Problema 11.11, considerando o espraiamento no entreferro (S_e = 2,2 × 2,2 cm² = 4,84 × 10⁻⁴ m², l_e = 2 mm, Ψ = 0,141 mWb), qual é a queda de fmm no entreferro (H_e l_e) e qual é a corrente total I (N = 400, H_n l_n = 374 A)?",
+        "alternativas": {
+          "A": "H_e l_e = 561 A e I = 2,34 A",
+          "B": "H_e l_e = 464 A e I = 2,095 A (≈ 2,10 A)",
+          "C": "H_e l_e = 464 A e I = 1,16 A",
+          "D": "H_e l_e = 374 A e I = 1,87 A"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! H_e l_e = (Ψ l_e) / (μ₀ S_e) = (0,141 × 10⁻³ · 0,002) / (4π × 10⁻⁷ · 4,84 × 10⁻⁴) = 463,6 ≈ 464 A. Somando N I = 374 + 464 = 838 A ⇒ I = 838 / 400 = 2,095 A!",
+        "feedbacks_erro": {
+          "A": "561 A ocorreria se você não aplicasse a correção de espraiamento (usando S = 4 cm² em vez de 4,84 cm²).",
+          "C": "Faltou somar a queda de fmm do núcleo de ferro fundido (H_n l_n = 374 A).",
+          "D": "Você duplicou o termo do ferro em vez de calcular a queda magnética no ar."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Circuitos magnéticos não lineares em série usando curvas B-H e correção de espraiamento no entreferro.",
+      "formulas": [
+        "Lei de Ampère na malha: N I = Σ H_i l_i",
+        "Espraiamento no entreferro (seção a × b): S_e = (a + l_e)(b + l_e)",
+        "Fmm no entreferro: F_e = H_e l_e = (Ψ l_e) / (μ₀ S_e)"
+      ],
+      "dicas": [
+        "Quando a questão pedir para considerar o espraiamento (fringing), adicione o comprimento do gap l_e a cada dimensão da seção transversal do entreferro."
+      ]
+    }
+  },
+  {
+    "id": "p2_q34",
+    "prova": "P2",
+    "topico": "Circuitos Magnéticos Paralelos Não Lineares (Curvas B-H)",
+    "enunciado": "Probl. Resolv 11.19 (aço fundido), Probl. Resolv 11.19 (aço silício) & Probl. Suplementar 11.32: (11.19a) Braços paralelos simétricos de aço fundido, N = 500, l₁ = 4 cm, l₂ = l₃ = 10 cm, S_central = 3 cm², S_lateral = 1,5 cm², Φ₃ = 0,173 mWb (B = 1,153 T ⇒ H = 1030 A/m): ache I. (11.19b) Aço silício, S = 1,3 cm², l₁ = l₃ = 25 cm, l₂ = 5 cm, N₁ = N₃ = 50, Φ₁ = 90 μWb (H₁ = 87 A/m), Φ₃ = 120 μWb (H₃ = 140 A/m), Φ₂ = 30 μWb (H₂ = 49 A/m): ache I₁ e I₃. (11.32) Aço fundido, l₁ = 34 cm, S₁ = 6 cm² (H₁ = 142,5 A/m), l₂ = 16 cm, S₂ = 4 cm² (H₂ = 185 A/m), N₁ = 200, N₂ = 100, I₂ = 0,5 A (oposta), Φ = 120 μWb: ache I₁.",
+    "etapas": [
+      {
+        "pergunta": "No Problema 11.19a (braços paralelos simétricos de aço fundido com H = 1030 A/m uniforme em todo o núcleo, l₁ = 4 cm, l₂ = 10 cm, N = 500), qual é a corrente I na bobina central?",
+        "alternativas": {
+          "A": "I = 0,29 A (0,288 A)",
+          "B": "I = 0,49 A",
+          "C": "I = 0,21 A",
+          "D": "I = 0,58 A"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Em um circuito paralelo simétrico, percorremos apenas UMA malha fechada (braço central + um braço lateral): N I = H (l₁ + l₂) = 1030 · (0,04 + 0,10) = 144,2 A ⇒ I = 144,2 / 500 = 0,288 ≈ 0,29 A!",
+        "feedbacks_erro": {
+          "B": "Erro clássico! Não se soma l₁ + l₂ + l₃ — a Lei de Ampère é aplicada ao longo de um único caminho fechado (malha).",
+          "C": "Faltou somar o comprimento do braço central l₁ = 0,04 m.",
+          "D": "Você multiplicou por 2 sem necessidade."
+        }
+      },
+      {
+        "pergunta": "No Problema 11.19b (aço silício, l₁ = l₃ = 0,25 m, l₂ = 0,05 m, N₁ = N₃ = 50, H₁ = 87 A/m, H₂ = 49 A/m, H₃ = 140 A/m), usando as equações de malha H₁l₁ - F₁ = H₂l₂ = F₃ - H₃l₃, quais são as correntes I₁ e I₃?",
+        "alternativas": {
+          "A": "I₁ = 0,39 A e I₃ = 0,75 A",
+          "B": "I₁ = 0,49 A e I₃ = 0,65 A",
+          "C": "I₁ = 0,39 A e I₃ = 0,65 A",
+          "D": "I₁ = 0,75 A e I₃ = 0,39 A"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! H₁l₁ = 21,75 A, H₂l₂ = 2,45 A, H₃l₃ = 35,0 A. Da malha esquerda: 21,75 - F₁ = 2,45 ⇒ F₁ = 19,3 A ⇒ I₁ = 19,3/50 = 0,386 ≈ 0,39 A. Da malha direita: F₃ - 35 = 2,45 ⇒ F₃ = 37,45 A ⇒ I₃ = 37,45/50 = 0,749 ≈ 0,75 A!",
+        "feedbacks_erro": {
+          "B": "Você trocou os sinais de +H₂l₂ e -H₂l₂ nas duas malhas.",
+          "C": "Na malha direita, F₃ precisa vencer tanto H₃l₃ (35 A) quanto a queda no braço central H₂l₂ (2,45 A), somando 37,45 A.",
+          "D": "Os valores de I₁ e I₃ estão trocados."
+        }
+      },
+      {
+        "pergunta": "No Problema 11.32 (malha série com duas bobinas opostas: N₁ I₁ - H₁ l₁ - H₂ l₂ - N₂ I₂ = 0, onde H₁l₁ = 48,45 A, H₂l₂ = 29,6 A, N₂ I₂ = 50 A e N₁ = 200), qual é a corrente I₁?",
+        "alternativas": {
+          "A": "I₁ = 0,14 A",
+          "B": "I₁ = 0,64 A",
+          "C": "I₁ = 0,39 A",
+          "D": "I₁ = 1,28 A"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! Como a bobina 2 opõe-se à bobina 1, N₁ I₁ = H₁ l₁ + H₂ l₂ + N₂ I₂ = 48,45 + 29,6 + 50 = 128,05 A ⇒ I₁ = 128,05 / 200 = 0,640 ≈ 0,64 A!",
+        "feedbacks_erro": {
+          "A": "Você subtraiu N₂ I₂ = 50 A em vez de somar! Se a bobina 2 se opõe ao fluxo, a bobina 1 precisa gerar fmm extra para vencê-la.",
+          "C": "Faltou incluir o termo N₂ I₂ = 50 A da segunda bobina na equação da malha.",
+          "D": "Você dividiu 128,05 por N₂ = 100 em vez de N₁ = 200."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Leis de Kirchhoff magnéticas em circuitos série-paralelos não lineares com múltiplas bobinas.",
+      "formulas": [
+        "1ª Lei (Nós): Σ Φ_chegam = Σ Φ_saem",
+        "2ª Lei (Malhas): Σ (N_k I_k) = Σ (H_j l_j)  (sinal + se a bobina ajuda o sentido da malha, - se opõe)"
+      ],
+      "dicas": [
+        "Em circuitos paralelos simétricos, percorra apenas UMA malha fechada (nunca some os comprimentos dos dois braços paralelos)."
+      ]
+    }
+  }
+]

@@ -1,0 +1,395 @@
+[
+  {
+    "id": "p1_metodo_imagens_01",
+    "prova": "P1",
+    "topico": "Eletrostática - Método das Imagens",
+    "enunciado": "P1 - Uma carga elétrica de 10 nC está localizada acima de um plano condutor infinito na posição (0, 2). Qual é a indução elétrica D no ponto (0, 1)?",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Método das Imagens para uma carga pontual diante de um plano condutor infinito aterrado e cálculo da indução elétrica D resultante.",
+      "formulas": [
+        "Carga imagem: Q' = -Q em posição espelhada (y' = -y)",
+        "D = (1 / 4π) ∑ [ Qk (r - rk) / |r - rk|³ ]",
+        "ρs_induzida = -Q · h / [ 2π (x² + z² + h²)^(3/2) ]"
+      ],
+      "dicas": [
+        "A indução elétrica D NÃO leva ε₀ no denominador (quem leva é o campo E).",
+        "A carga real (+Q) e a carga imagem (-Q) empurram/atraem no MESMO sentido para pontos entre a carga e o plano: some as contribuições!"
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Modelagem): Como substituímos o plano condutor infinito aterrado em y = 0 pelo Método das Imagens?",
+        "alternativas": {
+          "A": "Colocando uma carga imagem Q2 = +10 nC em (0, -2).",
+          "B": "Colocando uma carga imagem Q2 = -10 nC em (0, -2).",
+          "C": "Colocando uma carga imagem Q2 = -10 nC em (0, 0).",
+          "D": "Ignorando o plano e calculando D apenas pela carga real em (0, 2)."
+        },
+        "correta": "B",
+        "feedback_acerto": "Perfeito! Carga simétrica em (0, -2) com sinal oposto (-10 nC) garante V = 0 em todo o plano y = 0.",
+        "feedbacks_erro": {
+          "A": "Sinal errado: duas cargas iguais não anulam o potencial no plano intermediário y = 0.",
+          "C": "Posição errada: a imagem fica à mesma distância abaixo do plano que a carga real está acima.",
+          "D": "As cargas induzidas na superfície do condutor contribuem fortemente para o campo em (0, 1)."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Vetores Distância): Para o ponto P(0, 1), quais são os vetores distância R1 (de Q1 até P) e R2 (de Q2 até P)?",
+        "alternativas": {
+          "A": "R1 = -ay (distância 1) e R2 = +3ay (distância 3).",
+          "B": "R1 = +ay (distância 1) e R2 = -3ay (distância 3).",
+          "C": "R1 = -ay (distância 1) e R2 = +ay (distância 1).",
+          "D": "R1 = -2ay (distância 2) e R2 = +2ay (distância 2)."
+        },
+        "correta": "A",
+        "feedback_acerto": "Isso aí: P - r1 = (0,1) - (0,2) = -ay, e P - r2 = (0,1) - (0,-2) = +3ay.",
+        "feedbacks_erro": {
+          "B": "Sinais invertidos: o vetor aponta DA carga fonte PARA o ponto P(0,1).",
+          "C": "A carga imagem está em (0, -2), então a distância até (0, 1) é |1 - (-2)| = 3 m.",
+          "D": "Você usou a distância até a origem (0,0) em vez do ponto pedido (0,1)."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Fórmula de D): Qual expressão calcula o vetor indução elétrica D resultante em P(0, 1)?",
+        "alternativas": {
+          "A": "D = (1 / 4π) * [ Q1*(-ay)/1² + Q2*(+ay)/3² ]",
+          "B": "D = (1 / 4πε0) * [ Q1*(-ay)/1² + Q2*(+ay)/3² ]",
+          "C": "D = (1 / 4π) * [ Q1*(-ay)/1² - Q2*(+ay)/3² ]",
+          "D": "D = (1 / 2π) * [ Q1*(-ay)/1 + Q2*(+ay)/3 ]"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! D não leva ε0 no denominador e Q2 já carrega o sinal negativo (-10 nC).",
+        "feedbacks_erro": {
+          "B": "Cuidado! Com ε0 no denominador você calcula o campo elétrico E, não a indução D.",
+          "C": "Atenção ao sinal duplo: como Q2 = -10 nC já é negativo, você deve SOMAR os termos vetoriais.",
+          "D": "Essa forma com 2πρ no denominador é para linha infinita de carga, não carga pontual."
+        }
+      },
+      {
+        "numero": 4,
+        "pergunta": "Passo 4 (Cálculo Final): Substituindo Q1 = +10 nC e Q2 = -10 nC, quanto vale D em (0, 1)?",
+        "alternativas": {
+          "A": "-0,707 ay nC/m²",
+          "B": "-0,884 ay nC/m²",
+          "C": "+0,884 ay nC/m²",
+          "D": "-0,796 ay nC/m²"
+        },
+        "correta": "B",
+        "feedback_acerto": "Fechado! (10e-9 / 4π) * (-1 - 1/9) = (2,5e-9 / π) * (-1,111) = -0,884 ay nC/m².",
+        "feedbacks_erro": {
+          "A": "Você provavelmente subtraiu 1/9 em vez de somar: (-1) + (-1/9) = -1,111.",
+          "C": "Módulo correto, mas o sentido está invertido: ambas as cargas puxam/empurram para -ay.",
+          "D": "Você esqueceu a contribuição da carga imagem (-1/9) e calculou apenas 10 / (4π)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_4_8",
+    "prova": "P1",
+    "topico": "Eletrostática - Lei de Gauss e Divergente",
+    "enunciado": "Ex. prático 4.8 - Se D = (2y² + z)ax + 4xy ay + x az C/m², determine: a) A densidade volumétrica de cargas em (-1, 0, 3); b) O fluxo através do cubo 0 ≤ x,y,z ≤ 1; c) A carga total encerrada no cubo.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Equação de Maxwell na forma pontual (ρv = ∇ · D) e Teorema da Divergência para calcular fluxo elétrico e carga encerrada sem precisar integrar as 6 faces.",
+      "formulas": [
+        "ρv = ∇ · D = ∂Dx/∂x + ∂Dy/∂y + ∂Dz/∂z",
+        "Ψ = ∮_S D · dS = ∭_V (∇ · D) dv = Q_envolvida"
+      ],
+      "dicas": [
+        "Em vez de calcular 6 integrais de superfície no cubo, integre ρv = ∇ · D no volume (muito mais rápido e menos propenso a erro de sinal).",
+        "O resultado de ∇ · D é sempre escalar e Ψ é numericamente igual a Q_envolvida (sem ε₀)."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Equação de Maxwell): Qual relação liga diretamente o vetor D à densidade volumétrica de cargas ρv?",
+        "alternativas": {
+          "A": "ρv = ∇ × D",
+          "B": "ρv = -∇D",
+          "C": "ρv = ∇ · D",
+          "D": "ρv = ε0 (∇ · D)"
+        },
+        "correta": "C",
+        "feedback_acerto": "Exato! A primeira equação de Maxwell na forma diferencial: ρv = ∇ · D.",
+        "feedbacks_erro": {
+          "A": "O rotacional (∇ ×) mede circulação, não fonte escalar de carga.",
+          "B": "Gradiente se aplica a campo escalar (como o potencial V), enquanto D é um vetor.",
+          "D": "D já inclui ε0 (D = ε0 E), então não multiplicamos por ε0 novamente."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Derivadas Parciais): Calculando ∂Dx/∂x + ∂Dy/∂y + ∂Dz/∂z para D = (2y² + z)ax + 4xy ay + x az, qual expressão obtemos para ρv?",
+        "alternativas": {
+          "A": "ρv = 4y + 4x + 1",
+          "B": "ρv = 4x",
+          "C": "ρv = 4y",
+          "D": "ρv = 2y² + 4x + x"
+        },
+        "correta": "B",
+        "feedback_acerto": "Boa! ∂(2y²+z)/∂x = 0, ∂(4xy)/∂y = 4x, e ∂(x)/∂z = 0. Sobrou apenas ρv = 4x.",
+        "feedbacks_erro": {
+          "A": "Cuidado na derivada parcial: em relação a x, y e z são constantes; em relação a z, x é constante.",
+          "C": "Ao derivar 4xy em relação a y, a variável que sobra é 4x, não 4y.",
+          "D": "Você não derivou os termos, apenas somou as componentes."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Item a e Estratégia para b): Quanto vale ρv em (-1, 0, 3) e qual o caminho mais rápido para achar o fluxo Ψ no cubo 0 ≤ x,y,z ≤ 1?",
+        "alternativas": {
+          "A": "ρv = -4 C/m³; integrar ρv no volume do cubo (Teorema da Divergência).",
+          "B": "ρv = +4 C/m³; calcular integral de superfície nas 6 faces do cubo.",
+          "C": "ρv = -4 C/m³; multiplicar ρv(-1,0,3) pelo volume 1 m³.",
+          "D": "ρv = 0 C/m³; o fluxo líquido através do cubo é nulo."
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Como ρv = 4x varia com x, integramos ∭ 4x dxdydz de 0 a 1 em vez de fazer 6 integrais de área.",
+        "feedbacks_erro": {
+          "B": "Como x = -1 no ponto pedido, ρv = 4(-1) = -4 C/m³.",
+          "C": "Como ρv = 4x não é constante dentro do cubo, não dá para só multiplicar pelo volume.",
+          "D": "Substitua x = -1 em ρv = 4x: o resultado não é zero."
+        }
+      },
+      {
+        "numero": 4,
+        "pergunta": "Passo 4 (Cálculo Final b e c): Resolvendo Q = Ψ = ∫₀¹∫₀¹∫₀¹ 4x dx dy dz, quanto valem o fluxo Ψ e a carga Q encerrada?",
+        "alternativas": {
+          "A": "Ψ = 4 C e Q = 4 C",
+          "B": "Ψ = 2 C e Q = 2 C",
+          "C": "Ψ = 1 C e Q = 1 C",
+          "D": "Ψ = 2 C e Q = 2ε0 C"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! ∫₀¹ 4x dx = [2x²]₀¹ = 2, e as integrais em dy e dz dão 1. Logo Q = Ψ = 2 C.",
+        "feedbacks_erro": {
+          "A": "Você esqueceu de dividir por 2 ao integrar x (∫ x dx = x²/2).",
+          "C": "Confira a constante: 4 / 2 = 2.",
+          "D": "Pela Lei de Gauss, o fluxo elétrico Ψ é numericamente igual à carga envolvida Q (sem ε0)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_3_6",
+    "prova": "P1",
+    "topico": "Análise Vetorial - Divergente e Rotacional",
+    "enunciado": "Ex. prático 3.6/3.8 - Determine a divergência e o rotacional do campo vetorial A = yz ax + 4xy ay + y az e os calcule no ponto (1, -2, 3).",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Cálculo simbólico e pontual dos operadores diferenciais Divergente (∇ · A) e Rotacional (∇ × A) em coordenadas cartesianas.",
+      "formulas": [
+        "∇ · A = ∂Ax/∂x + ∂Ay/∂y + ∂Az/∂z  (resultado escalar)",
+        "∇ × A = (∂Az/∂y - ∂Ay/∂z) ax + (∂Ax/∂z - ∂Az/∂x) ay + (∂Ay/∂x - ∂Ax/∂y) az"
+      ],
+      "dicas": [
+        "Anote a fórmula expandida do determinante de ∇ × A na folha A4 para não errar o sinal da componente ay (∂Ax/∂z - ∂Az/∂x).",
+        "Derive simbolicamente primeiro e só substitua as coordenadas do ponto P no final."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Divergente): Qual é a expressão algébrica do divergente ∇ · A em coordenadas cartesianas?",
+        "alternativas": {
+          "A": "∇ · A = z + 4x + 1",
+          "B": "∇ · A = 4x",
+          "C": "∇ · A = 4y",
+          "D": "∇ · A = 4x ax"
+        },
+        "correta": "B",
+        "feedback_acerto": "Correto! ∂(yz)/∂x = 0, ∂(4xy)/∂y = 4x, ∂(y)/∂z = 0. Resultado escalar: 4x.",
+        "feedbacks_erro": {
+          "A": "Lembre-se: ao derivar yz em relação a x e y em relação a z, ambos dão zero.",
+          "C": "A derivada de 4xy em relação a y deixa 4x, não 4y.",
+          "D": "O divergente de um campo vetorial é sempre um ESCALAR, nunca tem versor ax."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Rotacional): Aplicando ∇ × A, qual é a expressão vetorial do rotacional?",
+        "alternativas": {
+          "A": "1 ax + y ay + (4y - z) az",
+          "B": "-1 ax - y ay + (z - 4y) az",
+          "C": "1 ax + y ay + (4x - z) az",
+          "D": "0 ax + y ay + (4y - z) az"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Componente x: ∂(y)/∂y - ∂(4xy)/∂z = 1; componente y: ∂(yz)/∂z - ∂(y)/∂x = y; componente z: ∂(4xy)/∂x - ∂(yz)/∂y = 4y - z.",
+        "feedbacks_erro": {
+          "B": "Você inverteu a ordem da subtração nas três componentes do determinante.",
+          "C": "Na componente z, ∂(4xy)/∂x vale 4y, e não 4x.",
+          "D": "Na componente x, ∂Az/∂y = ∂(y)/∂y = 1 (não zero)."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Avaliação no Ponto): Substituindo o ponto (1, -2, 3) nas expressões encontradas, quais são os valores finais de ∇ · A e ∇ × A?",
+        "alternativas": {
+          "A": "∇ · A = 4  e  ∇ × A = ax - 2ay - 11az",
+          "B": "∇ · A = -8  e  ∇ × A = ax - 2ay - 5az",
+          "C": "∇ · A = 4  e  ∇ × A = ax - 2ay - 5az",
+          "D": "∇ · A = 4  e  ∇ × A = ax + 2ay - 11az"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! ∇·A = 4(1) = 4, e ∇×A = ax + (-2)ay + (4(-2) - 3)az = ax - 2ay - 11az.",
+        "feedbacks_erro": {
+          "B": "Você substituiu y = -2 no divergente (que depende só de x) e errou o sinal de -3 em az.",
+          "C": "Atenção ao sinal na componente z: 4(-2) - 3 = -8 - 3 = -11 (não -5).",
+          "D": "Como y = -2, a componente ay fica negativa (-2ay)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_5_6",
+    "prova": "P1",
+    "topico": "Dielétricos e Polarização",
+    "enunciado": "Ex. prático 5.6 - Um capacitor de placas paralelas, com separação de 2 mm, tem ddp de 1 kV. O espaço é preenchido com poliestireno (εr = 2,55). Determine E, P e ρps. Considere as placas em x = 0 (1 kV) e x = 2 mm (0 V).",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Campo elétrico uniforme entre placas paralelas, vetor polarização P e densidade superficial de cargas ligadas (polarização) ρps.",
+      "formulas": [
+        "E = V / d  (aponta do potencial maior para o menor)",
+        "P = χe ε₀ E = (εr - 1) ε₀ E",
+        "D = ε₀ E + P = ε₀ εr E",
+        "ρps = P · an  (an = normal saindo do dielétrico)"
+      ],
+      "dicas": [
+        "A susceptibilidade elétrica é χe = (εr - 1). Nunca use εr direto na fórmula de P (senão você calcula D!).",
+        "Converta mm para m (10⁻³) e kV para V (10³) antes de dividir."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Campo Elétrico E): Considerando campo uniforme entre as placas separadas por d = 2 mm com V = 1 kV, qual o módulo e direção de E?",
+        "alternativas": {
+          "A": "E = 500 V/m ax",
+          "B": "E = 500 kV/m ax",
+          "C": "E = 2 kV/m ax",
+          "D": "E = 1275 kV/m ax"
+        },
+        "correta": "B",
+        "feedback_acerto": "Exato! E = V / d = 1000 V / 0,002 m = 500.000 V/m = 500 kV/m.",
+        "feedbacks_erro": {
+          "A": "Erro de unidade: faltou converter 2 mm para 0,002 m (fator 10³).",
+          "C": "Você multiplicou V * d em vez de dividir V / d.",
+          "D": "Com tensão fixa aplicada entre as placas, E = V/d não é multiplicado por εr."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Vetor Polarização P): Qual fórmula relaciona o vetor polarização P ao campo elétrico E e à permissividade relativa εr?",
+        "alternativas": {
+          "A": "P = εr ε0 E",
+          "B": "P = (εr - 1) ε0 E",
+          "C": "P = (εr + 1) ε0 E",
+          "D": "P = E / (εr - 1)"
+        },
+        "correta": "B",
+        "feedback_acerto": "Isso! A susceptibilidade elétrica é χe = εr - 1, logo P = χe ε0 E = (εr - 1) ε0 E.",
+        "feedbacks_erro": {
+          "A": "εr ε0 E é o vetor deslocamento elétrico D, não a polarização P.",
+          "C": "A susceptibilidade subtrai 1 (contribuição do vácuo), não soma.",
+          "D": "Faltou multiplicar por ε0 e a susceptibilidade fica no numerador."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Cálculo de P e ρps): Usando ε0 = 8,854e-12 F/m e εr = 2,55, quanto valem P e a densidade superficial de carga de polarização ρps = P · an?",
+        "alternativas": {
+          "A": "P = 6,85 μC/m² ax  e  ρps = 6,85 μC/m²",
+          "B": "P = 11,29 μC/m² ax  e  ρps = 11,29 μC/m²",
+          "C": "P = 4,43 μC/m² ax  e  ρps = 4,43 μC/m²",
+          "D": "P = 6,85 nC/m² ax  e  ρps = 6,85 nC/m²"
+        },
+        "correta": "A",
+        "feedback_acerto": "Na mosca! P = (2,55 - 1) * 8,854e-12 * 500e3 = 6,85 μC/m², e ρps = |P| = 6,85 μC/m².",
+        "feedbacks_erro": {
+          "B": "Você usou εr = 2,55 direto em vez de (εr - 1) = 1,55, calculando D.",
+          "C": "Você usou χe = 1 em vez de 1,55.",
+          "D": "Confira a potência de 10: 10⁻¹² * 10⁵ = 10⁻⁷, que dá 6,85 × 10⁻⁶ C/m² (μC/m²)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p1_ex_pratico_5_9",
+    "prova": "P1",
+    "topico": "Condições de Fronteira Dielétrico-Dielétrico",
+    "enunciado": "Ex. prático 5.9 (item a) - Um dielétrico homogêneo (εr1 = 2,5) preenche a região 1 (x < 0), enquanto a região 2 (x > 0) é espaço livre (εr2 = 1). Se D1 = 12ax - 10ay + 4az nC/m², determine D2 e o ângulo θ2 com a normal.",
+    "imagem": null,
+    "resumo_a4": {
+      "cobrado": "Condições de contorno eletrostáticas na interface entre dois dielétricos perfeitos (sem cargas livres) e lei da refração das linhas de campo.",
+      "formulas": [
+        "D2n = D1n  (se ρs_livre = 0)",
+        "E2t = E1t  ⇒  D2t = (εr2 / εr1) D1t",
+        "tg(θ1) / tg(θ2) = εr1 / εr2  (ângulo θ medido em relação à NORMAL)"
+      ],
+      "dicas": [
+        "Identifique primeiro qual eixo é perpendicular ao plano da interface (ex: plano x = 0 ⇒ normal é ax; y e z são tangenciais).",
+        "O ângulo θ é sempre com a NORMAL: tg(θ) = |Dt| / |Dn|."
+      ]
+    },
+    "etapas": [
+      {
+        "numero": 1,
+        "pergunta": "Passo 1 (Decomposição na Interface): A fronteira entre os meios está em x = 0. Quais são as componentes normal (D1n) e tangencial (D1t) de D1?",
+        "alternativas": {
+          "A": "D1n = 12 ax  e  D1t = -10 ay + 4 az",
+          "B": "D1n = -10 ay + 4 az  e  D1t = 12 ax",
+          "C": "D1n = 12 ax - 10 ay  e  D1t = 4 az",
+          "D": "D1n = 4 az  e  D1t = 12 ax - 10 ay"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! O plano x = 0 tem vetor normal na direção ax. O restante (y e z) é tangencial à interface.",
+        "feedbacks_erro": {
+          "B": "Você inverteu normal com tangencial: um plano x = constante é perpendicular ao eixo x.",
+          "C": "Apenas a componente ax é perpendicular ao plano x = 0.",
+          "D": "A componente az pertence ao plano x = 0, logo é tangencial."
+        }
+      },
+      {
+        "numero": 2,
+        "pergunta": "Passo 2 (Condições de Fronteira): Sem cargas livres na interface (ρs = 0), como calculamos D2n e D2t?",
+        "alternativas": {
+          "A": "D2n = (εr2 / εr1) D1n  e  D2t = D1t",
+          "B": "D2n = D1n  e  D2t = (εr2 / εr1) D1t",
+          "C": "D2n = D1n  e  D2t = (εr1 / εr2) D1t",
+          "D": "D2n = D1n  e  D2t = D1t"
+        },
+        "correta": "B",
+        "feedback_acerto": "Perfeito! Dn é contínuo (D2n = D1n) e Et é contínuo (D2t/ε2 = D1t/ε1 → D2t = (εr2/εr1) D1t).",
+        "feedbacks_erro": {
+          "A": "Você trocou as regras de E e D: quem é contínuo em D é a componente normal, não a tangencial.",
+          "C": "A razão de permissividades está invertida: como E1t = E2t, D2t = ε2 E2t = (εr2/εr1) D1t.",
+          "D": "A componente tangencial de D sofre descontinuidade quando εr1 ≠ εr2."
+        }
+      },
+      {
+        "numero": 3,
+        "pergunta": "Passo 3 (Cálculo de D2 e θ2): Substituindo εr1 = 2,5 e εr2 = 1, quanto valem D2 e o ângulo θ2 entre D2 e a normal ax?",
+        "alternativas": {
+          "A": "D2 = 12ax - 4ay + 1,6az nC/m²  e  θ2 = 19,75°",
+          "B": "D2 = 4,8ax - 10ay + 4az nC/m²  e  θ2 = 65,98°",
+          "C": "D2 = 12ax - 25ay + 10az nC/m²  e  θ2 = 65,98°",
+          "D": "D2 = 12ax - 4ay + 1,6az nC/m²  e  θ2 = 70,25°"
+        },
+        "correta": "A",
+        "feedback_acerto": "Fechado! D2t = (-10ay + 4az)/2,5 = -4ay + 1,6az. |D2t| = √(16 + 2,56) = 4,31, e θ2 = arctg(4,31 / 12) = 19,75°.",
+        "feedbacks_erro": {
+          "B": "Você dividiu D1n por 2,5 em vez de D1t.",
+          "C": "Você multiplicou D1t por 2,5 em vez de dividir por 2,5.",
+          "D": "Você calculou arctg(D2n / |D2t|) em vez de arctg(|D2t| / D2n) para o ângulo com a normal."
+        }
+      }
+    ]
+  }
+]

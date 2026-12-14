@@ -1,0 +1,521 @@
+[
+  {
+    "id": "p3_q11",
+    "prova": "P3",
+    "topico": "Corrente de Deslocamento em Condutor",
+    "enunciado": "Probl. 9.16 (3 ed): Um condutor com área de seção reta S = 10 cm² é percorrido por uma corrente de condução de I_c = 0,2 sen(10⁹ t) mA. Dado que σ = 2,5 × 10⁶ S/m e ε_r = 6, calcule a intensidade da corrente de deslocamento I_d. Considere homogênea a distribuição de corrente no condutor.",
+    "etapas": [
+      {
+        "pergunta": "Qual é a expressão que relaciona a densidade de corrente de deslocamento J_d diretamente com a densidade de corrente de condução J_c = I_c / S em um meio linear com condutividade σ e permissividade ε?",
+        "alternativas": {
+          "A": "J_d = (ε / σ) (∂J_c / ∂t)",
+          "B": "J_d = (σ / ε) (∂J_c / ∂t)",
+          "C": "J_d = ε · σ · J_c",
+          "D": "J_d = (ε / σ) ∫ J_c dt"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Pela Lei de Ohm pontual, E = J_c / σ. Substituindo em J_d = ∂D/∂t = ε (∂E/∂t), obtemos J_d = (ε / σ) (∂J_c / ∂t) — ou, multiplicando pela área S, I_d = (ε / σ) (dI_c / dt)!",
+        "feedbacks_erro": {
+          "B": "Você inverteu a razão entre ε e σ: como E = J_c / σ, σ fica no denominador e ε no numerador.",
+          "C": "A corrente de deslocamento depende da derivada temporal de E (e não de E diretamente).",
+          "D": "J_d = ∂D/∂t envolve a derivada no tempo, não a integral."
+        }
+      },
+      {
+        "pergunta": "Calculando I_d = (ε₀ ε_r / σ) (dI_c / dt) com ε_r = 6, σ = 2,5 × 10⁶ S/m e I_c = 0,2 × 10⁻³ sen(10⁹ t) A, qual é a corrente de deslocamento I_d?",
+        "alternativas": {
+          "A": "I_d = 4,25 cos(10⁹ t) pA",
+          "B": "I_d = 4,25 cos(10⁹ t) nA",
+          "C": "I_d = -4,25 cos(10⁹ t) pA",
+          "D": "I_d = 0,708 cos(10⁹ t) pA"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! dI_c/dt = 0,2 × 10⁻³ · 10⁹ cos(10⁹ t) = 2 × 10⁵ cos(10⁹ t) A/s. Multiplicando por (6 · 8,854 × 10⁻¹²) / (2,5 × 10⁶), obtemos I_d = 4,25 × 10⁻¹² cos(10⁹ t) A = 4,25 cos(10⁹ t) pA!",
+        "feedbacks_erro": {
+          "B": "4,25 nA/m² é a densidade J_d; multiplicando pela área S = 10⁻³ m², a corrente total I_d fica em picoampères (pA).",
+          "C": "A derivada de +sen(ωt) é +ω cos(ωt) (sinal positivo).",
+          "D": "Faltou multiplicar pela permissividade relativa ε_r = 6."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Cálculo da corrente de deslocamento no interior de um bom condutor em alta frequência.",
+      "formulas": [
+        "J_d = ∂D/∂t = ε (∂E/∂t) = (ε / σ) (∂J_c / ∂t)",
+        "I_d = (ε₀ ε_r / σ) (dI_c / dt)"
+      ],
+      "dicas": [
+        "Observe que a razão de amplitudes |I_d| / |I_c| = (ω ε) / σ é o inverso da tangente de perdas: em bons condutores, I_d é desprezível frente a I_c mesmo a 10⁹ rad/s!"
+      ]
+    }
+  },
+  {
+    "id": "p3_q12",
+    "prova": "P3",
+    "topico": "Conversão entre Forma Instantânea e Fasorial",
+    "enunciado": "Exerc. prático 9.6: Se P = 2 sen(10t + x - π/4) a_y e Q_s = e^{jx} (a_x - a_z) sen(πy), determine a forma fasorial P_s de P e a forma instantânea Q(x, y, z, t) de Q_s (adotando referência cosseno).",
+    "etapas": [
+      {
+        "pergunta": "Usando a identidade sen(α) = cos(α - π/2) para converter P = 2 sen(10t + x - π/4) a_y na convenção padrão de fasor cosseno, qual é a forma fasorial P_s?",
+        "alternativas": {
+          "A": "P_s = 2 e^{j(x - 3π/4)} a_y",
+          "B": "P_s = 2 e^{j(x - π/4)} a_y",
+          "C": "P_s = 2 e^{j(x + π/4)} a_y",
+          "D": "P_s = 2 e^{j(10t + x - 3π/4)} a_y"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! sen(10t + x - π/4) = cos(10t + x - π/4 - π/2) = cos(10t + x - 3π/4). Removendo o termo temporal e^{j10t}, o fasor é P_s = 2 e^{j(x - 3π/4)} a_y!",
+        "feedbacks_erro": {
+          "B": "Faltou subtrair π/2 da fase ao converter de seno para cosseno.",
+          "C": "Para passar de seno para cosseno subtrai-se π/2 (e não se soma π/2).",
+          "D": "O fasor é uma função apenas das coordenadas espaciais; o fator temporal e^{jωt} fica de fora!"
+        }
+      },
+      {
+        "pergunta": "Agora, aplicando Q(x, y, z, t) = Re{ Q_s e^{jωt} } ao fasor Q_s = e^{jx} (a_x - a_z) sen(πy), qual é a expressão instantânea Q?",
+        "alternativas": {
+          "A": "Q = sen(πy) cos(ωt + x) (a_x - a_z)",
+          "B": "Q = sen(πy) sen(ωt + x) (a_x - a_z)",
+          "C": "Q = cos(πy) cos(ωt + x) (a_x - a_z)",
+          "D": "Q = sen(πy) cos(ωt - x) (a_x - a_z)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Multiplicando por e^{jωt} obtemos e^{j(ωt + x)} sen(πy) (a_x - a_z), cuja parte real é sen(πy) cos(ωt + x) (a_x - a_z).",
+        "feedbacks_erro": {
+          "B": "A parte real de e^{jθ} é cos(θ) (sen(θ) é a parte imaginária).",
+          "C": "sen(πy) é um fator puramente real e permanece inalterado ao tomar Re{·}.",
+          "D": "O expoente espacial de Q_s é +jx, logo a fase resulta em (ωt + x), e não (ωt - x)."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Transformação bidirecional entre campos eletromagnéticos no domínio do tempo e no domínio fasorial.",
+      "formulas": [
+        "Domínio do tempo → Fasor: A cos(ωt + φ)  ↔  A e^{jφ}",
+        "Fasor → Domínio do tempo: F(r, t) = Re{ F_s(r) · e^{jωt} }",
+        "Identidade trigonométrica: sen(α) = cos(α - π/2)"
+      ],
+      "dicas": [
+        "Nunca deixe a variável t dentro de um fasor F_s."
+      ]
+    }
+  },
+  {
+    "id": "p3_q13",
+    "prova": "P3",
+    "topico": "Equações de Maxwell no Espaço Livre (Fasorial)",
+    "enunciado": "Probl. Resolvido 13.10 (Edminister): Dado o campo magnético de uma onda plana uniforme no espaço livre (σ = 0, ε = ε₀, μ = μ₀) por H = H_m e^{j(ωt + βz)} a_x, encontre o campo elétrico E correspondente.",
+    "etapas": [
+      {
+        "pergunta": "Aplicando a Lei de Ampère-Maxwell no espaço livre (∇ × H = ∂D/∂t = ε₀ ∂E/∂t) para H = H_m e^{j(ωt + βz)} a_x, qual é o rotacional ∇ × H?",
+        "alternativas": {
+          "A": "∇ × H = j β H_m e^{j(ωt + βz)} a_y",
+          "B": "∇ × H = -j β H_m e^{j(ωt + βz)} a_y",
+          "C": "∇ × H = j β H_m e^{j(ωt + βz)} a_z",
+          "D": "∇ × H = j ω H_m e^{j(ωt + βz)} a_y"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Como H tem apenas componente H_x dependendo exclusivamente de z, ∇ × H = (∂H_x / ∂z) a_y = j β H_m e^{j(ωt + βz)} a_y!",
+        "feedbacks_erro": {
+          "B": "No determinante do rotacional, a derivada ∂H_x / ∂z tem sinal POSITIVO na direção +a_y.",
+          "C": "Como H está em a_x e a propagação é ao longo de z, o rotacional aponta na direção ortogonal +a_y.",
+          "D": "A derivada espacial ∂/∂z faz descer o fator jβ (e não jω)."
+        }
+      },
+      {
+        "pergunta": "Igualando ε₀ (∂E/∂t) = j ω ε₀ E = j β H_m e^{j(ωt + βz)} a_y, qual é a expressão do campo elétrico E?",
+        "alternativas": {
+          "A": "E = (β H_m / (ω ε₀)) e^{j(ωt + βz)} a_y",
+          "B": "E = -(β H_m / (ω ε₀)) e^{j(ωt + βz)} a_y",
+          "C": "E = (ω H_m / (β ε₀)) e^{j(ωt + βz)} a_y",
+          "D": "E = (β ε₀ H_m / ω) e^{j(ωt + βz)} a_y"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Os fatores j se cancelam ao dividir ambos os lados por j ω ε₀, resultando em E = (β H_m / (ω ε₀)) e^{j(ωt + βz)} a_y (note que β / (ω ε₀) = η₀, e como a onda viaja em -a_z, E × H aponta em -a_z)!",
+        "feedbacks_erro": {
+          "B": "Como a onda se propaga em -a_z (fase ωt + βz), o vetor de Poynting E × H deve apontar em -a_z: (+a_y) × (+a_x) = -a_z, confirmando o sinal positivo!",
+          "C": "Você inverteu β e ω ao dividir por jωε₀.",
+          "D": "ε₀ fica no denominador (pois D = ε₀ E)."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Obtenção de E a partir de H via Lei de Ampère-Maxwell em notação exponencial complexa.",
+      "formulas": [
+        "∇ × H_s = j ω ε₀ E_s  ⇒  E_s = (∇ × H_s) / (j ω ε₀)",
+        "Check de sentido (Poynting): E × H aponta sempre no sentido de propagação da onda."
+      ],
+      "dicas": [
+        "Fase (ωt + βz) indica propagação em -a_z; fase (ωt - βz) indica propagação em +a_z."
+      ]
+    }
+  },
+  {
+    "id": "p3_q14",
+    "prova": "P3",
+    "topico": "Equações de Maxwell no Domínio do Tempo",
+    "enunciado": "Exerc. prático 9.4: No espaço livre (σ = 0, ε = ε₀, μ = μ₀), o campo elétrico é dado por E = 20 cos(ωt - 50x) a_y V/m. Calcule: a) J_d; b) H; c) ω.",
+    "etapas": [
+      {
+        "pergunta": "No item a), aplicando J_d = ∂D/∂t = ε₀ (∂E/∂t) para E = 20 cos(ωt - 50x) a_y V/m, qual é a densidade de corrente de deslocamento J_d?",
+        "alternativas": {
+          "A": "J_d = -20 ε₀ ω sen(ωt - 50x) a_y A/m²",
+          "B": "J_d = +20 ε₀ ω sen(ωt - 50x) a_y A/m²",
+          "C": "J_d = -1000 ε₀ sen(ωt - 50x) a_y A/m²",
+          "D": "J_d = -20 ε₀ cos(ωt - 50x) a_y A/m²"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! A derivada temporal de cos(ωt - 50x) é -ω sen(ωt - 50x), logo J_d = -20 ε₀ ω sen(ωt - 50x) a_y A/m²!",
+        "feedbacks_erro": {
+          "B": "A derivada do cosseno tem sinal negativo (-sen).",
+          "C": "Você derivou em relação a x (descendo -50) em vez de derivar no tempo ∂/∂t (descendo ω).",
+          "D": "Faltou derivar a função trigonométrica cos(ωt - 50x) no tempo."
+        }
+      },
+      {
+        "pergunta": "No item b), usando ∇ × H = J_d (onde -∂H_z/∂x = -20 ε₀ ω sen(ωt - 50x)), ao integrar em relação a x qual é o campo magnético H?",
+        "alternativas": {
+          "A": "H = 0,4 ε₀ ω cos(ωt - 50x) a_z A/m",
+          "B": "H = -0,4 ε₀ ω cos(ωt - 50x) a_z A/m",
+          "C": "H = 1000 ε₀ ω cos(ωt - 50x) a_z A/m",
+          "D": "H = 0,4 ε₀ ω sen(ωt - 50x) a_z A/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! De ∂H_z/∂x = 20 ε₀ ω sen(ωt - 50x), integramos em x: H_z = (20 ε₀ ω / 50) cos(ωt - 50x) = 0,4 ε₀ ω cos(ωt - 50x) A/m na direção +a_z!",
+        "feedbacks_erro": {
+          "B": "A integral de +sen(ωt - 50x) dx é +(1/50) cos(ωt - 50x), mantendo o sinal positivo (e conferindo E × H em +a_x!).",
+          "C": "Ao integrar em x, divide-se por β = 50 (20 / 50 = 0,4), e não se multiplica por 50.",
+          "D": "A integral de seno resulta em cosseno."
+        }
+      },
+      {
+        "pergunta": "No item c), aplicando a Lei de Faraday (∇ × E = -μ₀ ∂H/∂t) para encontrar a frequência angular ω (ou usando β = ω/c no espaço livre com β = 50 rad/m), quanto vale ω?",
+        "alternativas": {
+          "A": "ω ≈ 1,5 × 10¹⁰ rad/s",
+          "B": "ω ≈ 1,67 × 10⁻⁷ rad/s",
+          "C": "ω ≈ 3,0 × 10⁸ rad/s",
+          "D": "ω ≈ 2,25 × 10²⁰ rad/s"
+        },
+        "correta": "A",
+        "feedback_acerto": "Mandou bem! Igualando 1000 = 0,4 ε₀ μ₀ ω² ⇒ ω = √(2500 / (ε₀ μ₀)) = 50 · c = 50 · (3 × 10⁸) = 1,5 × 10¹⁰ rad/s!",
+        "feedbacks_erro": {
+          "B": "Você dividiu β por c (50 / 3×10⁸) em vez de multiplicar (ω = β · c).",
+          "C": "3,0 × 10⁸ é a velocidade da luz c; multiplique por β = 50 rad/m.",
+          "D": "2,25 × 10²⁰ é o valor de ω²; faltou extrair a raiz quadrada!"
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Resolução acoplada das equações de Maxwell no domínio do tempo no espaço livre.",
+      "formulas": [
+        "J_d = ε₀ (∂E/∂t)  |  ∇ × H = J_d  |  ∇ × E = -μ₀ (∂H/∂t)",
+        "Espaço livre: ω = β · c  (onde c = 1 / √(μ₀ ε₀) ≈ 3 × 10⁸ m/s)"
+      ],
+      "dicas": [
+        "Use ω = β · c no espaço livre para conferir instantaneamente seu cálculo diferencial!"
+      ]
+    }
+  },
+  {
+    "id": "p3_q15",
+    "prova": "P3",
+    "topico": "Equações de Maxwell em Meio Dielétrico sem Perdas",
+    "enunciado": "Exerc. prático 9.8: Um meio dielétrico sem perdas é caracterizado por σ = 0, μ = 2μ₀ e ε = 5ε₀. Se o campo magnético de uma onda plana é H = 2 cos(ωt - 3y) a_z A/m, calcule a frequência angular ω e o campo elétrico E.",
+    "etapas": [
+      {
+        "pergunta": "Identificando β = 3 rad/m na fase (ωt - 3y), qual é a frequência angular ω = β / √(μ ε) neste meio (μ = 2μ₀, ε = 5ε₀)?",
+        "alternativas": {
+          "A": "ω = 2,84 × 10⁸ rad/s",
+          "B": "ω = 9,00 × 10⁸ rad/s",
+          "C": "ω = 2,84 × 10⁹ rad/s",
+          "D": "ω = 9,49 × 10⁷ rad/s"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! β = ω √(2μ₀ · 5ε₀) = (ω / c) √10 ⇒ ω = (3 · 3 × 10⁸) / √10 = 9 × 10⁸ / 3,1623 = 2,846 × 10⁸ rad/s!",
+        "feedbacks_erro": {
+          "B": "9,00 × 10⁸ rad/s seria ω no vácuo; no meio com μ_r ε_r = 10, a onda viaja √10 vezes mais devagar!",
+          "C": "Verifique a potência de 10 de c = 3 × 10⁸ m/s.",
+          "D": "Você dividiu por 10 em vez de dividir por √10."
+        }
+      },
+      {
+        "pergunta": "Aplicando E_s = (∇ × H_s) / (j ω ε) para H_s = 2 e^{-j3y} a_z A/m e voltando ao domínio do tempo, qual é o campo elétrico E?",
+        "alternativas": {
+          "A": "E = -477 cos(2,84 × 10⁸ t - 3y) a_x V/m",
+          "B": "E = +477 cos(2,84 × 10⁸ t - 3y) a_x V/m",
+          "C": "E = -754 cos(2,84 × 10⁸ t - 3y) a_x V/m",
+          "D": "E = -477 sen(2,84 × 10⁸ t - 3y) a_x V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! ∇ × H_s = (∂H_zs/∂y) a_x = -j6 e^{-j3y} a_x. Dividindo por j · (2,846 × 10⁸) · (5 · 8,854 × 10⁻¹²) = j · 0,0126, obtemos E_s = -476,2 e^{-j3y} a_x V/m ⇒ E = -477 cos(2,84 × 10⁸ t - 3y) a_x V/m (note que E × H aponta em (-a_x) × (+a_z) = +a_y, sentido da propagação!).",
+        "feedbacks_erro": {
+          "B": "Atenção ao sinal! Se E apontasse em +a_x, então E × H = (+a_x) × (+a_z) = -a_y, contrariando a propagação em +a_y!",
+          "C": "754 V/m seria 2 · η₀ (impedância do vácuo); neste meio η = η₀ √(2/5) = 238,3 Ω, logo |E| = 2 · 238,3 = 476,6 V/m.",
+          "D": "Como E_s é puramente real (-477), ao multiplicar por e^{jωt} e tomar Re{·}, obtém-se cosseno."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Propagação de onda plana em dielétrico sem perdas com μ_r ≠ 1 e ε_r ≠ 1.",
+      "formulas": [
+        "ω = (β · c) / √(μ_r ε_r)",
+        "η = η₀ √(μ_r / ε_r)  (onde η₀ ≈ 376,7 Ω)",
+        "E_s = (∇ × H_s) / (j ω ε)"
+      ],
+      "dicas": [
+        "Verifique sempre a regra da mão direita E × H = direção de propagação (+a_y) para confirmar o sinal de E!"
+      ]
+    }
+  },
+  {
+    "id": "p3_q16",
+    "prova": "P3",
+    "topico": "Determinação de Permissividade Relativa ε_r via Maxwell",
+    "enunciado": "Probl. 9.20 (5 ed): Em um determinado material não magnético sem perdas com μ = μ₀, ε = ε_r ε₀ e σ = 0, o campo magnético é H = 10 sen(10⁸ t - 2x) a_z A/m. Encontre J_d, E e ε_r utilizando fasores.",
+    "etapas": [
+      {
+        "pergunta": "Usando fasores (na referência seno, H_s = 10 e^{-j2x} a_z A/m) e aplicando J_ds = ∇ × H_s = -(∂H_zs/∂x) a_y, qual é o vetor J_d no domínio do tempo?",
+        "alternativas": {
+          "A": "J_d = 20 cos(10⁸ t - 2x) a_y A/m²",
+          "B": "J_d = -20 cos(10⁸ t - 2x) a_y A/m²",
+          "C": "J_d = 20 sen(10⁸ t - 2x) a_y A/m²",
+          "D": "J_d = 5 cos(10⁸ t - 2x) a_y A/m²"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! -(∂/∂x)(10 e^{-j2x}) a_y = -(-j20 e^{-j2x}) a_y = +j20 e^{-j2x} a_y. O fator +j na referência seno avança a fase em +90° (sen(α + π/2) = cos α), dando J_d = 20 cos(10⁸ t - 2x) a_y A/m²!",
+        "feedbacks_erro": {
+          "B": "Na componente y do rotacional, há um sinal negativo da fórmula (-∂H_z/∂x) que cancela o sinal negativo do expoente (-j2), resultando em +j20!",
+          "C": "Como J_ds possui o fator imaginário j, há uma defasagem de 90° entre H (seno) e J_d (cosseno).",
+          "D": "A derivada espacial ∂/∂x multiplica por β = 2 (10 · 2 = 20), não divide."
+        }
+      },
+      {
+        "pergunta": "Combinando as duas equações de Maxwell fasoriais (E_s = J_ds / (jωε) e H_s = -(∇ × E_s) / (jωμ₀)), qual é o valor da permissividade relativa ε_r e da amplitude do campo elétrico |E|?",
+        "alternativas": {
+          "A": "ε_r = 35,95 (≈ 36) e |E| = 628,3 V/m",
+          "B": "ε_r = 6,00 e |E| = 3.767 V/m",
+          "C": "ε_r = 35,95 (≈ 36) e |E| = 3.767 V/m",
+          "D": "ε_r = 0,0278 e |E| = 628,3 V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! De β = ω √(μ₀ ε₀ ε_r), temos ε_r = (β c / ω)² = (2 · 3 × 10⁸ / 10⁸)² = 6² = 36 (35,95 com c exato). E |E| = 20 / (ω ε₀ ε_r) = 20 / (10⁸ · 8,854 × 10⁻¹² · 35,95) = 628,3 V/m!",
+        "feedbacks_erro": {
+          "B": "6 é o índice de refração n = √ε_r; falta elevar ao quadrado para achar ε_r = 36!",
+          "C": "3.767 V/m seria 10 · η₀ (no vácuo); neste material η = η₀ / √36 = 62,83 Ω, logo |E| = 10 · 62,83 = 628,3 V/m.",
+          "D": "Você inverteu a fração (ω / (βc))² em vez de (βc / ω)²."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Determinação de parâmetros constitutivos (ε_r) e campos via equações de Maxwell fasoriais.",
+      "formulas": [
+        "ε_r = (β c / ω)²  (para meio não magnético sem perdas, μ_r = 1)",
+        "|E| = (β / (ω ε)) |H| = η |H|"
+      ],
+      "dicas": [
+        "Use sempre ε_r = (β c / ω)² como teste rápido: se ε_r < 1 em um dielétrico comum, o cálculo está invertido!"
+      ]
+    }
+  },
+  {
+    "id": "p3_q17",
+    "prova": "P3",
+    "topico": "Onda Estacionária no Domínio do Tempo",
+    "enunciado": "Probl. 9.23 (3 ed): Em certa região com μ = μ₀, ε = 6,25 ε₀ e σ = 0, o campo magnético de uma onda estacionária é dado por H = 0,6 cos(βx) cos(10⁸ t) a_z A/m. Encontre a constante de fase β e o campo elétrico E correspondente utilizando as equações de Maxwell no domínio do tempo.",
+    "etapas": [
+      {
+        "pergunta": "Aplicando E = (1/ε) ∫ (∇ × H) dt para H = 0,6 cos(βx) cos(ωt) a_z A/m (onde ∇ × H = -(∂H_z/∂x) a_y = 0,6 β sen(βx) cos(ωt) a_y), qual é a expressão literal de E?",
+        "alternativas": {
+          "A": "E = [0,6 β / (ω ε)] sen(βx) sen(ωt) a_y",
+          "B": "E = -[0,6 β / (ω ε)] sen(βx) sen(ωt) a_y",
+          "C": "E = [0,6 β / (ω ε)] cos(βx) cos(ωt) a_y",
+          "D": "E = [0,6 ω / (β ε)] sen(βx) sen(ωt) a_y"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! -(∂/∂x)[0,6 cos(βx)] = +0,6 β sen(βx), e a integral temporal de cos(ωt) é +(1/ω) sen(ωt), dando E = [0,6 β / (ω ε)] sen(βx) sen(ωt) a_y!",
+        "feedbacks_erro": {
+          "B": "Dois sinais negativos se cancelam: o sinal menos da componente y do rotacional (-∂H_z/∂x) e a derivada de cos(βx) (-β sen(βx)).",
+          "C": "Em uma onda estacionária, E e H estão defasados de 90° tanto no espaço (sen βx vs cos βx) quanto no tempo (sen ωt vs cos ωt)!",
+          "D": "A derivada espacial faz descer β no numerador e a integral temporal coloca ω no denominador."
+        }
+      },
+      {
+        "pergunta": "Substituindo E na Lei de Faraday H = -(1/μ₀) ∫ (∇ × E) dt para encontrar β (com ω = 10⁸ rad/s e ε = 6,25 ε₀), quais são os valores numéricos de β e da amplitude de E?",
+        "alternativas": {
+          "A": "β = 0,834 rad/m e |E| = 90,4 V/m",
+          "B": "β = 0,333 rad/m e |E| = 226,0 V/m",
+          "C": "β = 2,083 rad/m e |E| = 36,2 V/m",
+          "D": "β = 0,834 rad/m e |E| = 565,0 V/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! β = ω √(μ₀ · 6,25 ε₀) = (10⁸ / 3 × 10⁸) · 2,5 = 2,5 / 3 = 0,8333 rad/m (0,834 rad/m). E a amplitude de E vale (0,6 · 0,834) / (10⁸ · 6,25 · 8,854 × 10⁻¹²) = 90,4 V/m!",
+        "feedbacks_erro": {
+          "B": "0,333 rad/m seria β no vácuo; faltou multiplicar por √ε_r = √6,25 = 2,5.",
+          "C": "Você multiplicou por ε_r = 6,25 em vez de √ε_r = 2,5.",
+          "D": "565 V/m seria 0,6 · η₀; divida por √6,25 = 2,5 para obter 90,4 V/m."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Dedução de campo elétrico em onda estacionária via integração direta das equações de Maxwell no tempo.",
+      "formulas": [
+        "E = (1/ε) ∫ (∇ × H) dt  |  H = -(1/μ) ∫ (∇ × E) dt",
+        "β = (ω / c) √(μ_r ε_r)"
+      ],
+      "dicas": [
+        "Em ondas estacionárias (produtos cos(βx)cos(ωt)), E e H estão em quadratura no espaço E no tempo (sen(βx)sen(ωt))."
+      ]
+    }
+  },
+  {
+    "id": "p3_q18",
+    "prova": "P3",
+    "topico": "Frequência Angular e Impedância Intrínseca via Fasores",
+    "enunciado": "Probl. 9.22 (5 ed): Os campos E e H em um dielétrico não magnético sem perdas (μ = μ₀, ε = 9ε₀, σ = 0) são dados por E = 10 cos(ωt + πy) a_x V/m e H = (10 / η) cos(ωt + πy) a_z A/m. Use as equações de Maxwell fasoriais para determinar a frequência angular ω e a impedância intrínseca do meio η.",
+    "etapas": [
+      {
+        "pergunta": "Aplicando as duas equações rotacionais de Maxwell em fasores (E_s = 10 e^{jπy} a_x e H_s = (10/η) e^{jπy} a_z), quais são as duas relações obtidas entre ω, η, ε e μ₀?",
+        "alternativas": {
+          "A": "ω ε η = π   e   ω μ₀ / η = π",
+          "B": "ω ε / η = π   e   ω μ₀ η = π",
+          "C": "ω ε η = 10π   e   ω μ₀ / η = 10π",
+          "D": "ω ε η = 1   e   ω μ₀ / η = 1"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! De E_s = (∇ × H_s)/(jωε) temos 10 = 10π / (ωεη) ⇒ ωεη = π. De H_s = -(∇ × E_s)/(jωμ₀) temos 10/η = 10π / (ωμ₀) ⇒ ωμ₀/η = π!",
+        "feedbacks_erro": {
+          "B": "Você trocou η de posição entre as duas equações: η multiplica ε na primeira e divide μ₀ na segunda.",
+          "C": "O fator 10 das amplitudes dos campos cancela-se nos dois lados de cada equação.",
+          "D": "Ao derivar e^{jπy} em relação a y, desce o fator β = π."
+        }
+      },
+      {
+        "pergunta": "Resolvendo o sistema ω ε η = π e ω μ₀ / η = π (para μ = μ₀ e ε = 9ε₀), quais são os valores de η e ω?",
+        "alternativas": {
+          "A": "η = 125,58 Ω e ω = 3,14 × 10⁸ rad/s (π × 10⁸ rad/s)",
+          "B": "η = 376,73 Ω e ω = 9,42 × 10⁸ rad/s",
+          "C": "η = 41,86 Ω e ω = 1,05 × 10⁸ rad/s",
+          "D": "η = 1130,2 Ω e ω = 3,14 × 10⁸ rad/s"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Dividindo as equações, η² = μ₀ / (9ε₀) ⇒ η = η₀ / 3 = 376,73 / 3 = 125,58 Ω. Substituindo na primeira, ω = π / √(9 μ₀ ε₀) = (π · c) / 3 = π × 10⁸ ≈ 3,14 × 10⁸ rad/s!",
+        "feedbacks_erro": {
+          "B": "376,73 Ω e 9,42 × 10⁸ rad/s são os valores no vácuo; faltou dividir por √ε_r = √9 = 3!",
+          "C": "Você dividiu por ε_r = 9 em vez de dividir por √ε_r = 3.",
+          "D": "Você multiplicou η₀ por 3 em vez de dividir por 3."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Dedução simultânea de η e ω a partir das equações de Maxwell fasoriais.",
+      "formulas": [
+        "η = √(μ / ε) = η₀ √(μ_r / ε_r)",
+        "ω = β / √(μ ε) = (β · c) / √(μ_r ε_r)"
+      ],
+      "dicas": [
+        "No vácuo η₀ ≈ 120π ≈ 376,7 Ω; em qualquer dielétrico não magnético, basta dividir 376,7 Ω por √ε_r!"
+      ]
+    }
+  },
+  {
+    "id": "p3_q19",
+    "prova": "P3",
+    "topico": "Dedução da Equação de Helmholtz (Equação de Onda)",
+    "enunciado": "Capítulo 14 (Edminister): No espaço livre de cargas livres (ρ_v = 0), para materiais isotrópicos, lineares e homogêneos (D = εE, B = μH, J = σE) e dependência temporal e^{jωt}, mostre a partir das equações de Maxwell fasoriais como se obtém a equação de Helmholtz ∇²E = γ²E (e ∇²H = γ²H).",
+    "etapas": [
+      {
+        "pergunta": "Ao aplicar o rotacional em ambos os lados da Lei de Faraday fasorial (∇ × E = -jωμH) e substituir a Lei de Ampère-Maxwell (∇ × H = (σ + jωε)E), que equação obtemos?",
+        "alternativas": {
+          "A": "∇ × (∇ × E) = -jωμ(σ + jωε)E",
+          "B": "∇ × (∇ × E) = +jωμ(σ + jωε)E",
+          "C": "∇ × (∇ × E) = -(σ + jωε)E / (jωμ)",
+          "D": "∇ × (∇ × E) = -jωε(σ + jωμ)E"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Aplicando ∇× a ∇ × E = -jωμH temos ∇ × (∇ × E) = -jωμ(∇ × H). Substituindo ∇ × H = (σ + jωε)E, resulta em ∇ × (∇ × E) = -jωμ(σ + jωε)E!",
+        "feedbacks_erro": {
+          "B": "O sinal negativo da Lei de Faraday (-jωμ) permanece antes da substituição de ∇ × H.",
+          "C": "Você dividiu por jωμ em vez de multiplicar.",
+          "D": "Cuidado com a posição de μ e ε: μ acompanha H (jωμ) e ε acompanha E (σ + jωε)."
+        }
+      },
+      {
+        "pergunta": "Usando a identidade vetorial ∇ × (∇ × E) = ∇(∇ · E) - ∇²E e a condição de meio livre de cargas (∇ · E = 0), qual é a expressão final da constante de propagação γ = α + jβ na equação ∇²E = γ²E?",
+        "alternativas": {
+          "A": "γ = √[ jωμ (σ + jωε) ]",
+          "B": "γ = √[ -jωμ (σ + jωε) ]",
+          "C": "γ = jωμ (σ + jωε)",
+          "D": "γ = √[ (σ + jωε) / (jωμ) ]"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Como ∇ · E = 0, o lado esquerdo vira -∇²E. Cancelando o sinal menos de ambos os lados: ∇²E = jωμ(σ + jωε)E = γ²E, definindo γ = √[jωμ(σ + jωε)] = α + jβ!",
+        "feedbacks_erro": {
+          "B": "O sinal menos de -∇²E cancela com o sinal menos de -jωμ(σ + jωε)E!",
+          "C": "jωμ(σ + jωε) é o quadrado da constante de propagação (γ²), faltando a raiz quadrada para γ.",
+          "D": "A razão √[(σ + jωε) / (jωμ)] corresponde ao inverso da impedância intrínseca (1 / η), não a γ!"
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Dedução passo a passo da equação de onda vetorial (Helmholtz) em meio com perdas.",
+      "formulas": [
+        "Identidade vetorial: ∇ × (∇ × A) = ∇(∇ · A) - ∇²A",
+        "Equações de Helmholtz (ρ_v = 0): ∇²E = γ²E  e  ∇²H = γ²H",
+        "Constante de propagação: γ = α + jβ = √[ jωμ (σ + jωε) ]"
+      ],
+      "dicas": [
+        "Questão clássica de demonstração em prova: nunca pule a passagem explícita de ∇ · E = ρ_v / ε = 0!"
+      ]
+    }
+  },
+  {
+    "id": "p3_q20",
+    "prova": "P3",
+    "topico": "Propagação de Onda Plana no Espaço Livre",
+    "enunciado": "Exerc. prático 10.1: No espaço livre, o campo magnético de uma onda plana é H = 0,1 cos(2 × 10⁸ t - kx) a_y A/m. Calcule: a) o número de onda k, o comprimento de onda λ e o período T; b) o tempo t₁ que a onda leva para se propagar por uma distância de λ/8; c) a expressão da onda no instante t₁.",
+    "etapas": [
+      {
+        "pergunta": "No item a), identificando ω = 2 × 10⁸ rad/s no espaço livre (c = 3 × 10⁸ m/s), quais são os valores de k, λ e T?",
+        "alternativas": {
+          "A": "k = 0,667 rad/m (2/3), λ = 9,425 m (3π) e T = 31,42 ns (10π ns)",
+          "B": "k = 1,500 rad/m, λ = 4,189 m e T = 31,42 ns",
+          "C": "k = 0,667 rad/m, λ = 9,425 m e T = 5,00 ns",
+          "D": "k = 6,67 × 10¹⁵ rad/m, λ = 0,942 fm e T = 31,42 ns"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! k = β = ω / c = (2 × 10⁸) / (3 × 10⁸) = 2/3 ≈ 0,667 rad/m; λ = 2π / k = 2π / (2/3) = 3π ≈ 9,425 m; T = 2π / ω = 2π / (2 × 10⁸) = π × 10⁻⁸ s ≈ 31,42 ns!",
+        "feedbacks_erro": {
+          "B": "Você inverteu c / ω em vez de calcular k = ω / c.",
+          "C": "5 ns é o inverso de ω (1/ω); o período T exige o fator 2π (T = 2π / ω).",
+          "D": "Você multiplicou ω por c em vez de dividir ω por c."
+        }
+      },
+      {
+        "pergunta": "Nos itens b) e c), qual é o tempo t₁ necessário para a onda avançar λ/8 e qual é a expressão espacial H_y(x, t₁) nesse instante?",
+        "alternativas": {
+          "A": "t₁ = 3,927 ns e H_y(x, t₁) = 0,1 cos(π/4 - 0,667x) A/m",
+          "B": "t₁ = 3,927 ns e H_y(x, t₁) = 0,1 cos(π/8 - 0,667x) A/m",
+          "C": "t₁ = 25,13 ns e H_y(x, t₁) = 0,1 cos(π/4 - 0,667x) A/m",
+          "D": "t₁ = 3,927 ns e H_y(x, t₁) = 0,1 cos(-0,667x) A/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! Como a onda percorre 1 λ em 1 período T, para percorrer λ/8 leva t₁ = T / 8 = 31,416 ns / 8 = 3,927 ns. Substituindo ω t₁ = (2 × 10⁸)(π × 10⁻⁸ / 8) = π/4 rad (45°), obtemos H_y(x, t₁) = 0,1 cos(π/4 - 0,667x) A/m!",
+        "feedbacks_erro": {
+          "B": "Um oitavo de ciclo completo (2π rad) corresponde a 2π / 8 = π/4 rad (45°), não π/8 rad!",
+          "C": "25,13 ns é (4/5)T; para λ/8 divide-se T por 8.",
+          "D": "cos(-0,667x) seria a onda no instante t = 0; em t₁ a crista deslocou-se de π/4 rad para a direita."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Parâmetros fundamentais de onda plana no espaço livre (k, λ, T) e deslocamento de fase.",
+      "formulas": [
+        "k = β = ω / c  |  λ = 2π / β  |  T = 2π / ω = 1 / f",
+        "Deslocamento espacial Δx = λ / n  ↔  Δt = T / n  ↔  Δφ = 2π / n"
+      ],
+      "dicas": [
+        "Cada fração 1/n de comprimento de onda corresponde exatamente a 1/n de período T e a 360°/n de fase."
+      ]
+    }
+  }
+]

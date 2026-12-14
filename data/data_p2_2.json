@@ -1,0 +1,683 @@
+[
+  {
+    "id": "p2_q13",
+    "prova": "P2",
+    "topico": "Lei de Ampère - Dois Fios Paralelos",
+    "enunciado": "Exercício 4.1 (3ed Assunção): a) Calcule o campo magnético H criado pelos dois fios no ponto P (entre os fios separados por A, com corrente I saindo em x = 0 e 2I entrando em x = A), distante x do fio 1. b) Trace de forma aproximada a curva H(x) para 0 < x < A.",
+    "etapas": [
+      {
+        "pergunta": "Na região entre os dois fios (0 < x < A), sabendo que o fio 1 (x = 0) tem corrente I saindo da página (+a_z) e o fio 2 (x = A) tem corrente 2I entrando (-a_z), como se comportam os sentidos dos campos H₁ e H₂ no ponto P?",
+        "alternativas": {
+          "A": "Ambos apontam em +a_y e se somam escalarmente",
+          "B": "H₁ aponta em +a_y e H₂ aponta em -a_y, subtraindo-se",
+          "C": "Ambos apontam em -a_y e se somam escalarmente",
+          "D": "H₁ aponta em +a_x e H₂ aponta em -a_x"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Pela regra da mão direita, à direita do fio 1 (+a_z) o campo sobe (+a_y), e à esquerda do fio 2 (-a_z) o campo também sobe (+a_y). Correntes opostas somam seus campos magnéticos na região entre os fios!",
+        "feedbacks_erro": {
+          "B": "Cuidado! As correntes têm sentidos opostos (+a_z e -a_z) e o ponto P está entre elas (à direita de 1 e à esquerda de 2), então os campos apontam para o mesmo lado (+a_y).",
+          "C": "Com corrente saindo (+a_z) à esquerda de P, os dedos da mão direita sobem (+a_y) no ponto P.",
+          "D": "O campo azimutal ao redor de fios ao longo do eixo z no plano xz aponta na direção ±a_y, nunca em a_x."
+        }
+      },
+      {
+        "pergunta": "Somando H₁ = I / (2πx) e H₂ = 2I / (2π(A - x)), qual é a expressão algébrica simplificada de H_t(x) para 0 < x < A?",
+        "alternativas": {
+          "A": "H_t(x) = (I / 2π) [(A - 3x) / (x(A - x))]",
+          "B": "H_t(x) = (I / 2π) [(A + x) / (x(A - x))]",
+          "C": "H_t(x) = (3I / 2π) [1 / (x(A - x))]",
+          "D": "H_t(x) = (I / 2π) [(2A - x) / (x(A - x))]"
+        },
+        "correta": "B",
+        "feedback_acerto": "Perfeito! Tirando o mínimo múltiplo comum: [1/x + 2/(A - x)] = [(A - x) + 2x] / [x(A - x)] = (A + x) / [x(A - x)].",
+        "feedbacks_erro": {
+          "A": "Você subtraiu H₂ de H₁ em vez de somar: (A - x) - 2x = A - 3x.",
+          "C": "Não podemos somar os numeradores sem antes igualar os denominadores x e (A - x).",
+          "D": "Você multiplicou A por 2 na hora de tirar o MMC: o numerador é 1·(A - x) + 2·x = A + x."
+        }
+      },
+      {
+        "pergunta": "Qual é o formato qualitativo do gráfico H(x) no intervalo aberto 0 < x < A?",
+        "alternativas": {
+          "A": "Uma reta decrescente cruzando o eixo horizontal em x = A/3",
+          "B": "Uma curva em U assimétrica, côncava para cima, tendendo a +∞ em x → 0⁺ e x → A⁻, com mínimo à esquerda de A/2",
+          "C": "Uma parábola côncava para baixo com máximo em x = A/2",
+          "D": "Uma curva em U simétrica com mínimo exato em x = A/2"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! Como 1/x e 2/(A - x) explodem para +∞ junto aos fios e têm derivada segunda positiva, a curva forma um U côncavo para cima. Como o fio 2 tem corrente maior (2I), o ponto de mínimo fica mais próximo do fio 1 (x < A/2).",
+        "feedbacks_erro": {
+          "A": "H(x) é estritamente positivo em todo o intervalo 0 < x < A (não cruza o zero) e diverge próximo aos condutores.",
+          "C": "A função é côncava para cima (divergindo para +∞ nas bordas), não côncava para baixo.",
+          "D": "Só seria simétrica se as duas correntes tivessem o mesmo módulo I."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Superposição de campos de dois fios paralelos com correntes diferentes e análise gráfica H(x).",
+      "formulas": [
+        "Entre fios com correntes opostas: H_total(x) = (I₁ / 2πx) + [I₂ / 2π(d - x)]",
+        "Ponto de mínimo: dH/dx = 0  ⇒  x / (d - x) = √(I₁ / I₂)"
+      ],
+      "dicas": [
+        "Correntes opostas somam H entre os fios; correntes no mesmo sentido subtraem H entre os fios (gerando um zero no meio)."
+      ]
+    }
+  },
+  {
+    "id": "p2_q14",
+    "prova": "P2",
+    "topico": "Superposição de Campos - Triângulo Equilátero",
+    "enunciado": "Exercício 4.16 (3ed Assunção): Três fios infinitos percorridos por uma corrente I (no mesmo sentido) estão posicionados nos vértices de um triângulo equilátero de lado L. Calcule: a) O campo magnético criado por um dos fios no baricentro do triângulo, ponto P. b) O campo resultante em P levando em conta os três fios.",
+    "etapas": [
+      {
+        "pergunta": "Qual é a distância radial ρ de cada vértice até o baricentro P de um triângulo equilátero de lado L?",
+        "alternativas": {
+          "A": "ρ = L / 2",
+          "B": "ρ = (√3 / 2) L",
+          "C": "ρ = L / √3 (≈ 0,577 L)",
+          "D": "ρ = (√3 / 6) L"
+        },
+        "correta": "C",
+        "feedback_acerto": "Exato! A altura do triângulo equilátero é h = (√3 / 2) L, e o baricentro fica a 2/3 da altura a partir do vértice: ρ = (2/3) · (√3 / 2) L = L / √3.",
+        "feedbacks_erro": {
+          "A": "L/2 é apenas a metade de um dos lados do triângulo.",
+          "B": "(√3 / 2) L é a altura total h do triângulo, não a distância até o baricentro.",
+          "D": "(√3 / 6) L = h/3 é a distância do baricentro até o ponto médio do lado oposto (apótema), não até o vértice."
+        }
+      },
+      {
+        "pergunta": "Substituindo ρ = L / √3 na Lei de Ampère, qual é o módulo |H| criado por apenas um fio no baricentro P (item a) e qual é o campo resultante H_total dos três fios (item b)?",
+        "alternativas": {
+          "A": "a) |H| = (√3 I) / (2πL); b) H_total = 0",
+          "B": "a) |H| = (√3 I) / (2πL); b) |H_total| = (3√3 I) / (2πL)",
+          "C": "a) |H| = I / (2πL); b) H_total = 0",
+          "D": "a) |H| = (√3 I) / (πL); b) H_total = 0"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! |H| = I / (2π · L/√3) = (√3 I)/(2πL) ≈ 0,276 (I/L). No item b), os três vetores têm módulos iguais e ângulos de 120° entre si, somando zero!",
+        "feedbacks_erro": {
+          "B": "Campo magnético é grandeza vetorial! Três vetores iguais defasados de 120° formam um triângulo fechado e se anulam.",
+          "C": "Faltou multiplicar pelo fator √3 proveniente de ρ = L / √3 no denominador.",
+          "D": "Você esqueceu o fator 2 no denominador da fórmula H = I / (2πρ)."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Geometria de triângulo equilátero e cancelamento vetorial por simetria rotacional.",
+      "formulas": [
+        "Altura: h = (√3 / 2) L  |  Distância vértice-baricentro: ρ = L / √3",
+        "Campo de um fio no baricentro: |H| = (√3 I) / (2πL)"
+      ],
+      "dicas": [
+        "Em qualquer polígono regular com correntes idênticas nos vértices, o campo magnético no centro geométrico é sempre nulo."
+      ]
+    }
+  },
+  {
+    "id": "p2_q15",
+    "prova": "P2",
+    "topico": "Linha de Transmissão Bifilar - Superposição",
+    "enunciado": "Problema 7.28 (5ed): Considere uma linha de transmissão a dois fios de raio 2 cm separados por 10 cm. O fio centrado em (0, 0) conduz 5 A (+a_z), enquanto o outro, centrado em (10 cm, 0), conduz a corrente de retorno (-a_z). Determine H em: a) (5 cm, 0); b) (10 cm, 5 cm).",
+    "etapas": [
+      {
+        "pergunta": "No item a), ponto (5 cm, 0) exatamente no meio entre os fios (ρ₁ = ρ₂ = 0,05 m), qual é o vetor campo magnético total H?",
+        "alternativas": {
+          "A": "H = 0 A/m",
+          "B": "H = 15,92 a_y A/m",
+          "C": "H = 31,83 a_y A/m",
+          "D": "H = -31,83 a_y A/m"
+        },
+        "correta": "C",
+        "feedback_acerto": "Exato! Cada fio gera 5 / (2π · 0,05) = 15,915 A/m na direção +a_y no ponto médio. Somando os dois, obtemos 31,83 a_y A/m.",
+        "feedbacks_erro": {
+          "A": "Como um fio leva +5 A e o outro traz o retorno -5 A, seus campos somam entre os fios.",
+          "B": "15,92 A/m é a contribuição de apenas um dos fios; multiplique por 2.",
+          "D": "Pela regra da mão direita, um fio em (0,0) com corrente +a_z cria campo em +a_y no ponto (5 cm, 0)."
+        }
+      },
+      {
+        "pergunta": "No item b), ponto (10 cm, 5 cm), qual é o campo H₂ gerado apenas pelo fio 2 centrado em (10 cm, 0) com corrente -5 a_z A?",
+        "alternativas": {
+          "A": "H₂ = +15,92 a_x A/m",
+          "B": "H₂ = -15,92 a_x A/m",
+          "C": "H₂ = +15,92 a_y A/m",
+          "D": "H₂ = -15,92 a_y A/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! O ponto (10 cm, 5 cm) está diretamente acima do fio 2 (ρ₂ = 0,05 m, a_ρ2 = +a_y). Como a corrente é -a_z, a_φ2 = (-a_z) × (+a_y) = +a_x, logo H₂ = +15,915 a_x A/m.",
+        "feedbacks_erro": {
+          "B": "Atenção ao sinal: o fio 2 conduz a corrente de retorno (-a_z), então (-a_z) × (+a_y) = +a_x.",
+          "C": "Como o ponto está verticalmente acima do fio 2 (mesmo x = 10 cm), a tangente ao círculo de campo é horizontal (±a_x).",
+          "D": "Verifique a posição relativa: Δx = 0 e Δy = +5 cm, logo o campo magnético é puramente horizontal."
+        }
+      },
+      {
+        "pergunta": "Para o fio 1 em (0, 0) até o ponto (10 cm, 5 cm), temos ρ₁ = √(0,1² + 0,05²) = 0,1118 m e H₁ = -3,183 a_x + 6,366 a_y A/m. Somando H₁ + H₂, qual é o campo total em (10 cm, 5 cm)?",
+        "alternativas": {
+          "A": "H = 19,10 a_x + 6,37 a_y A/m",
+          "B": "H = 12,73 a_x + 6,37 a_y A/m",
+          "C": "H = 12,73 a_x - 6,37 a_y A/m",
+          "D": "H = -12,73 a_x + 6,37 a_y A/m"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! H_x = 15,915 - 3,183 = 12,73 A/m e H_y = 0 + 6,366 = 6,37 A/m.",
+        "feedbacks_erro": {
+          "A": "Você somou 3,183 em vez de subtrair: em (10 cm, 5 cm), a_φ1 = (-y a_x + x a_y)/ρ₁ tem componente x negativa.",
+          "C": "A componente y de H₁ é positiva (+x/ρ₁ > 0).",
+          "D": "H₂ (+15,92 a_x) é maior que a componente x negativa de H₁ (-3,18 a_x), mantendo H_x positivo."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Superposição vetorial em linha bifilar utilizando versor azimutal cartesiano.",
+      "formulas": [
+        "Fio em (x₀, y₀) com corrente +a_z: a_φ = [-(y - y₀)a_x + (x - x₀)a_y] / ρ",
+        "ρ = √[(x - x₀)² + (y - y₀)²]"
+      ],
+      "dicas": [
+        "Usar a fórmula cartesiana direta de a_φ evita erros com senos, cossenos e quadrantes."
+      ]
+    }
+  },
+  {
+    "id": "p2_q16",
+    "prova": "P2",
+    "topico": "Lei de Biot-Savart - Espira Triangular Retângulo",
+    "enunciado": "Problema 4.2 (Notaros): Uma espira no formato de um triângulo representado pela metade de um quadrado de lado a carrega uma corrente contínua de intensidade I no sentido anti-horário (no ar). Calcule o vetor densidade de fluxo magnético B em um ponto P, localizado no quarto vértice do quadrado.",
+    "etapas": [
+      {
+        "pergunta": "Para cada um dos dois catetos de comprimento a, qual é a distância perpendicular d até o ponto P (quarto vértice do quadrado) e qual é o módulo da indução magnética B₁ = B₂ gerada por um cateto?",
+        "alternativas": {
+          "A": "d = a e |B₁| = (√2 μ₀ I) / (8πa)",
+          "B": "d = a e |B₁| = (μ₀ I) / (4πa)",
+          "C": "d = a√2 e |B₁| = (√2 μ₀ I) / (8πa)",
+          "D": "d = a/2 e |B₁| = (√2 μ₀ I) / (4πa)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! P está a uma distância d = a de cada cateto, vendo um extremo a θ₁ = 0° e o outro a θ₂ = 45°. Pela fórmula do segmento finito, |B₁| = [μ₀ I / (4πa)] (sen 45° - sen 0°) = (√2 μ₀ I) / (8πa).",
+        "feedbacks_erro": {
+          "B": "Faltou multiplicar por sen 45° = √2 / 2.",
+          "C": "a√2 é a distância diagonal até o vértice oposto, não a distância perpendicular d até o cateto.",
+          "D": "P é o quarto vértice do quadrado de lado a, portanto dista a de cada cateto."
+        }
+      },
+      {
+        "pergunta": "Agora para a hipotenusa (comprimento a√2), qual é a distância perpendicular d₃ de P até a hipotenusa e qual é o módulo |B₃| gerado por ela?",
+        "alternativas": {
+          "A": "d₃ = a e |B₃| = (√2 μ₀ I) / (4πa)",
+          "B": "d₃ = a√2 / 2 e |B₃| = (μ₀ I) / (2πa)",
+          "C": "d₃ = a√2 / 2 e |B₃| = (μ₀ I) / (4πa)",
+          "D": "d₃ = a / 2 e |B₃| = (√2 μ₀ I) / (2πa)"
+        },
+        "correta": "B",
+        "feedback_acerto": "Perfeito! A distância do vértice P até a diagonal do quadrado é metade da diagonal: d₃ = a√2 / 2, e os ângulos são θ₁ = -45° e θ₂ = +45°. Assim, |B₃| = [μ₀ I / (4π · a√2/2)] (sen 45° - sen(-45°)) = [μ₀ I / (2π a√2)] · √2 = μ₀ I / (2πa).",
+        "feedbacks_erro": {
+          "A": "A distância perpendicular de um vértice à diagonal de um quadrado de lado a é metade da diagonal (a√2 / 2), não a.",
+          "C": "Lembre-se que sen 45° - sen(-45°) = 2 sen 45° = √2, cancelando o √2 do denominador!",
+          "D": "Metade da diagonal de um quadrado de lado a é a√2 / 2, não a / 2."
+        }
+      },
+      {
+        "pergunta": "Com corrente no sentido anti-horário, os catetos geram campo saindo (+a_z) em P e a hipotenusa gera campo entrando (-a_z) em P. Somando B = B₁ + B₂ + B₃, qual é o resultado final?",
+        "alternativas": {
+          "A": "B = +[√2 (√2 + 1) μ₀ I / (4πa)] a_z",
+          "B": "B = -[√2 (√2 - 1) μ₀ I / (4πa)] a_z",
+          "C": "B = 0",
+          "D": "B = -[√2 (√2 - 1) μ₀ I / (2πa)] a_z"
+        },
+        "correta": "B",
+        "feedback_acerto": "Excelente! B = [2 · (√2 / 8) - 1/2] (μ₀ I / πa) a_z = [(√2 - 2) / 4] (μ₀ I / πa) a_z = -[√2 (√2 - 1) μ₀ I / (4πa)] a_z.",
+        "feedbacks_erro": {
+          "A": "A hipotenusa está mais próxima de P (d₃ = 0,707a) que os catetos (d = a), então seu campo em -a_z vence os dois catetos em +a_z!",
+          "C": "Os campos não se cancelam porque a hipotenusa está mais perto de P do que os catetos.",
+          "D": "Verifique o denominador comum: 2(√2 / 8) - 1/2 = (√2 - 2)/4."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Cálculo de indução magnética B de uma espira poligonal via fórmula do segmento finito.",
+      "formulas": [
+        "B = [μ₀ I / (4πd)] (sen θ₂ - sen θ₁) a_φ",
+        "Diagonal do quadrado de lado a: D = a√2  |  Meia diagonal: d = a√2 / 2"
+      ],
+      "dicas": [
+        "A forma com (sen θ₂ - sen θ₁) mede os ângulos a partir da linha perpendicular d (com sinal negativo de um lado e positivo do outro)."
+      ]
+    }
+  },
+  {
+    "id": "p2_q17",
+    "prova": "P2",
+    "topico": "Fluxo Magnético em Coordenadas Cilíndricas",
+    "enunciado": "Problema 7.25 (5ed): O motor elétrico mostrado na figura tem campo H = (10⁶ / ρ) sen(2φ) a_ρ A/m no entreferro de ar (raio da armadura ρ = 5 cm, ângulo do polo Δφ = 50°, comprimento axial L = 20 cm). Calcule o fluxo por polo Ψ que passa através do entreferro de ar.",
+    "etapas": [
+      {
+        "pergunta": "Qual é a expressão correta da integral de fluxo Ψ = ∫ B · dS na superfície cilíndrica da armadura (ρ = 0,05 m, 0 ≤ z ≤ 0,20 m, 0 ≤ φ ≤ 50°)?",
+        "alternativas": {
+          "A": "Ψ = ∫_{0}^{0,20} ∫_{0}^{50°} μ₀ (10⁶ / ρ) sen(2φ) dφ dz",
+          "B": "Ψ = ∫_{0}^{0,20} ∫_{0}^{50°} μ₀ (10⁶ / ρ) sen(2φ) ρ dφ dz",
+          "C": "Ψ = ∫_{0}^{0,20} ∫_{0}^{50°} (10⁶ / ρ) sen(2φ) ρ dφ dz",
+          "D": "Ψ = ∫_{0}^{0,20} ∫_{0}^{50°} μ₀ (10⁶ / ρ) sen(2φ) ρ² dφ dz"
+        },
+        "correta": "B",
+        "feedback_acerto": "Exato! Em coordenadas cilíndricas, o elemento de área de um cilindro de raio constante é dS = ρ dφ dz a_ρ, e B = μ₀ H. Note que o fator ρ se cancela na integral!",
+        "feedbacks_erro": {
+          "A": "Você esqueceu o jacobiano ρ no elemento de área cilíndrico dS = ρ dφ dz.",
+          "C": "Faltou multiplicar H por μ₀ para obter a densidade de fluxo B = μ₀ H!",
+          "D": "dS em superfície cilíndrica tem ρ¹, não ρ²."
+        }
+      },
+      {
+        "pergunta": "Resolvendo Ψ = 0,4π · 0,20 · ∫_{0}^{50°} sen(2φ) dφ, qual é o valor do fluxo magnético Ψ?",
+        "alternativas": {
+          "A": "0,2950 Wb",
+          "B": "0,1475 Wb",
+          "C": "0,1038 Wb",
+          "D": "0,0295 Wb"
+        },
+        "correta": "B",
+        "feedback_acerto": "Perfeito! 0,4π · 0,20 = 0,08π. Integrando sen(2φ), sai um fator 1/2: 0,04π · [-cos(2φ)]₀^{50°} = 0,12566 · (1 - cos 100°) = 0,12566 · 1,17365 = 0,1475 Wb (nota: se o polo for simétrico de -25° a +25° ou 0 a 25°, o limite muda).",
+        "feedbacks_erro": {
+          "A": "Faltou dividir por 2 ao integrar sen(2φ) dφ = -(1/2) cos(2φ).",
+          "C": "0,1038 Wb corresponde à integração de 0° a 25° (meio polo multiplicado por 1).",
+          "D": "Verifique o produto 0,4π · 0,20 = 0,08π ≈ 0,2513."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Integração de fluxo magnético B = μ₀ H através de superfície cilíndrica.",
+      "formulas": [
+        "Superfície cilíndrica (ρ = cte): dS = ρ dφ dz a_ρ",
+        "∫ sen(kφ) dφ = -(1/k) cos(kφ)"
+      ],
+      "dicas": [
+        "Lembre-se de usar a calculadora em RADIANOS para fatores fora do seno/cosseno, e graus/radianos coerentes nos limites trigonométricos."
+      ]
+    }
+  },
+  {
+    "id": "p2_q18",
+    "prova": "P2",
+    "topico": "Condições de Fronteira Magnéticas (Refração)",
+    "enunciado": "Exercício 4.39 (3ed Assunção): Na fronteira entre ferro (μ_r1 = 1000) e ar (μ_r2 = 1), o campo H₁ = 10⁵ A/m incide a θ₁ = 45° com a normal. Existe uma densidade superficial de corrente K na interface. Calcule o ângulo θ₂ no ar para: a) K = 0 A/m; b) K = 5 × 10⁴ A/m; c) K = 0,707 × 10⁸ A/m.",
+    "etapas": [
+      {
+        "pergunta": "Decompondo H₁ = 10⁵ A/m (θ₁ = 45°) e aplicando a continuidade da componente normal de B (μ_r1 H₁n = μ_r2 H₂n), quanto vale a componente normal H₂n no ar?",
+        "alternativas": {
+          "A": "H₂n = 70.710,7 A/m",
+          "B": "H₂n = 70,71 A/m",
+          "C": "H₂n = 7,071 × 10⁷ A/m",
+          "D": "H₂n = 1,0 × 10⁸ A/m"
+        },
+        "correta": "C",
+        "feedback_acerto": "Exato! H₁n = 10⁵ cos 45° = 70.710,7 A/m. Como μ_r1 H₁n = μ_r2 H₂n ⇒ 1000 · 70.710,7 = 1 · H₂n ⇒ H₂n = 7,071 × 10⁷ A/m!",
+        "feedbacks_erro": {
+          "A": "70.710,7 A/m é H₁n no ferro. Quem é contínuo na interface é B_n = μ H_n, não H_n!",
+          "B": "Você dividiu por 1000 em vez de multiplicar: H₂n = (μ_r1 / μ_r2) H₁n.",
+          "D": "Faltou multiplicar 10⁵ por cos 45° = 0,7071 antes de multiplicar por 1000."
+        }
+      },
+      {
+        "pergunta": "No item a) (sem corrente superficial, K = 0), qual é o ângulo θ₂ que o campo magnético faz com a normal no ar?",
+        "alternativas": {
+          "A": "θ₂ = 89,94°",
+          "B": "θ₂ = 0,0573°",
+          "C": "θ₂ = 45,0°",
+          "D": "θ₂ = 5,73°"
+        },
+        "correta": "B",
+        "feedback_acerto": "Perfeito! Para K = 0, H₂t = H₁t = 70.710,7 A/m. Então tg θ₂ = H₂t / H₂n = 1 / 1000 = 0,001 ⇒ θ₂ = arctg(0,001) = 0,0573° (quase perpendicular à superfície!).",
+        "feedbacks_erro": {
+          "A": "89,94° ocorreria se a onda estivesse passando do ar para o ferro; do ferro para o ar, as linhas saem quase normais à superfície!",
+          "C": "Os meios têm permeabilidades muito diferentes (1000 vs 1), sofrendo forte refração.",
+          "D": "Verifique arctg(0,001) em graus: 0,001 · (180/π) = 0,0573°."
+        }
+      },
+      {
+        "pergunta": "Considerando H₂t = H₁t - K para os itens b) K = 5 × 10⁴ A/m e c) K = 0,707 × 10⁸ A/m, quais são os ângulos θ₂ correspondentes?",
+        "alternativas": {
+          "A": "b) θ₂ = 0,0168°; c) θ₂ = -44,97°",
+          "B": "b) θ₂ = 0,0978°; c) θ₂ = +44,97°",
+          "C": "b) θ₂ = 0,0168°; c) θ₂ = 0°",
+          "D": "b) θ₂ = 1,68°; c) θ₂ = -89,9°"
+        },
+        "correta": "A",
+        "feedback_acerto": "Mandou bem! Em b), H₂t = 70.711 - 50.000 = 20.711 A/m ⇒ arctg(20.711 / 7,071×10⁷) = 0,0168°. Em c), H₂t = 70.711 - 7,07×10⁷ ≈ -7,063×10⁷ A/m ⇒ arctg(-0,9989) = -44,97°.",
+        "feedbacks_erro": {
+          "B": "Para o sentido adotado de K, H₂t = H₁t - K diminui (e até inverte de sinal em c).",
+          "C": "Em c), K é da mesma ordem de grandeza que H₂n (7,07 × 10⁷), inclinando o campo para -45°.",
+          "D": "Verifique a potência de 10 no denominador H₂n = 7,071 × 10⁷ A/m."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Condições de fronteira magnéticas (refração de B e H com e sem corrente superficial K).",
+      "formulas": [
+        "B₁n = B₂n  ⇒  μ_r1 H₁n = μ_r2 H₂n",
+        "Sem corrente (K = 0): H₁t = H₂t  ⇒  tg θ₁ / tg θ₂ = μ_r1 / μ_r2"
+      ],
+      "dicas": [
+        "Regra de ouro: quando o fluxo sai de um núcleo de ferro (μ_r alto) para o entreferro de ar (μ_r = 1), ele sai praticamente perpendicular à face do ferro (θ_ar ≈ 0°)."
+      ]
+    }
+  },
+  {
+    "id": "p2_q19",
+    "prova": "P2",
+    "topico": "Condições de Fronteira em Múltiplas Camadas",
+    "enunciado": "Exercício 4.40 (3ed Assunção): Dois materiais ferromagnéticos (meio 2 com μ_r2 = 200 e meio 3 com μ_r3 = 50) adjacentes formam um conjunto situado no ar (meio 1 à esquerda e meio 4 à direita, μ_r = 1). A indução magnética B₁ incide no meio 2 a 30° com a normal e vale 0,1 T. Calcule B (módulo e ângulo) nos meios 2, 3 e 4.",
+    "etapas": [
+      {
+        "pergunta": "Sabendo que B₁ = 0,1 T incide a 30° no ar (μ_r1 = 1), quais são as componentes normal B₁n e tangencial B₁t?",
+        "alternativas": {
+          "A": "B₁n = 0,05 T e B₁t = 0,0866 T",
+          "B": "B₁n = 0,0866 T e B₁t = 0,05 T",
+          "C": "B₁n = 0,1 T e B₁t = 0,05 T",
+          "D": "B₁n = 0,0866 T e B₁t = 0,0866 T"
+        },
+        "correta": "B",
+        "feedback_acerto": "Exato! Como 30° é medido em relação à NORMAL, B₁n = 0,1 cos 30° = 0,0866 T e B₁t = 0,1 sen 30° = 0,05 T.",
+        "feedbacks_erro": {
+          "A": "Cuidado! O ângulo de 30° é com a NORMAL, então a componente normal usa cos 30° e a tangencial usa sen 30°.",
+          "C": "Faltou multiplicar 0,1 T por cos 30° na componente normal.",
+          "D": "cos 30° = 0,866 e sen 30° = 0,5 (só seriam iguais se o ângulo fosse 45°)."
+        }
+      },
+      {
+        "pergunta": "Como não há correntes livres nas interfaces, B_n permanece 0,0866 T em todas as camadas e B_it = (μ_ri / μ_r1) B_1t. Quais são o módulo |B₂| e o ângulo θ₂ no meio 2 (μ_r2 = 200)?",
+        "alternativas": {
+          "A": "|B₂| = 10,0 T e θ₂ = 89,5°",
+          "B": "|B₂| = 20,0 T e θ₂ = 89,75°",
+          "C": "|B₂| = 0,0866 T e θ₂ = 0,17°",
+          "D": "|B₂| = 17,32 T e θ₂ = 89,83°"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! B₂t = 200 · 0,05 = 10 T. Logo |B₂| = √(0,0866² + 10²) = 10,0004 T e θ₂ = arctg(10 / 0,0866) = 89,5°.",
+        "feedbacks_erro": {
+          "B": "Você multiplicou 200 por 0,1 T em vez de multiplicar apenas a componente tangencial B₁t = 0,05 T.",
+          "C": "Ao entrar em um meio de alta permeabilidade (μ_r = 200), B tangencial é amplificado por 200, puxando o vetor para quase 90°.",
+          "D": "Você multiplicou 200 por B₁n = 0,0866 T; quem multiplica por μ_r é B_t!"
+        }
+      },
+      {
+        "pergunta": "Seguindo a mesma lógica para o meio 3 (μ_r3 = 50) e para o retorno ao ar no meio 4 (μ_r4 = 1), quais são os resultados?",
+        "alternativas": {
+          "A": "Meio 3: |B₃| = 2,50 T (88,02°) | Meio 4: |B₄| = 0,1 T (30°)",
+          "B": "Meio 3: |B₃| = 2,50 T (88,02°) | Meio 4: |B₄| = 2,50 T (88,02°)",
+          "C": "Meio 3: |B₃| = 5,00 T (89,0°) | Meio 4: |B₄| = 0,1 T (30°)",
+          "D": "Meio 3: |B₃| = 0,433 T (88,02°) | Meio 4: |B₄| = 0,05 T (30°)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Excelente! No meio 3, B₃t = 50 · 0,05 = 2,5 T ⇒ |B₃| = √(0,0866² + 2,5²) = 2,50 T e θ₃ = arctg(2,5/0,0866) = 88,02°. Ao sair novamente para o ar (meio 4, μ_r4 = 1), B₄t volta a ser 0,05 T, restaurando exatamente |B₄| = 0,1 T a 30°!",
+        "feedbacks_erro": {
+          "B": "Ao retornar ao ar no meio 4 (μ_r4 = 1), a componente tangencial reduz de volta para 0,05 T.",
+          "C": "B₃t = 50 · 0,05 = 2,5 T, não 5,0 T.",
+          "D": "B_n = 0,0866 T permanece constante em todas as interfaces planas paralelas."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Refração de indução magnética B através de múltiplas camadas planas paralelas.",
+      "formulas": [
+        "B_1n = B_2n = B_3n = ... = cte",
+        "B_it = (μ_ri / μ_r1) B_1t  |  |B_i| = √(B_in² + B_it²)  |  θ_i = arctg(B_it / B_in)"
+      ],
+      "dicas": [
+        "Quando uma onda ou fluxo atravessa lâminas planas paralelas e volta ao mesmo meio inicial, o vetor final sai idêntico ao incidente."
+      ]
+    }
+  },
+  {
+    "id": "p2_q20",
+    "prova": "P2",
+    "topico": "Densidade Volumétrica de Energia (Elétrica vs Magnética)",
+    "enunciado": "Exemplo (3ed Assunção): Supondo no ar um campo elétrico muito intenso, como o da ruptura dielétrica do ar (E = 3 × 10⁶ V/m), e uma indução magnética usual de B = 1 T. Demonstre numericamente que a densidade volumétrica de energia do campo magnético (w_m) é muito superior à do campo elétrico (w_e).",
+    "etapas": [
+      {
+        "pergunta": "Quais são os valores das densidades volumétricas de energia eletrostática w_e = (1/2) ε₀ E² e magnetostática w_m = B² / (2 μ₀) para E = 3 × 10⁶ V/m e B = 1 T?",
+        "alternativas": {
+          "A": "w_e ≈ 39,8 J/m³ e w_m ≈ 397.887 J/m³ (razão w_m / w_e ≈ 10.000)",
+          "B": "w_e ≈ 79,7 J/m³ e w_m ≈ 795.775 J/m³ (razão w_m / w_e ≈ 10.000)",
+          "C": "w_e ≈ 39,8 J/m³ e w_m ≈ 3.979 J/m³ (razão w_m / w_e ≈ 100)",
+          "D": "w_e ≈ 397.887 J/m³ e w_m ≈ 39,8 J/m³ (w_e é maior)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! w_e = 0,5 · (8,854 × 10⁻¹²) · (9 × 10¹²) = 39,84 J/m³ (≈ 40 J/m³), enquanto w_m = 1 / (2 · 4π × 10⁻⁷) = 397.887 J/m³ (≈ 400 kJ/m³) — cerca de 10.000 vezes maior!",
+        "feedbacks_erro": {
+          "B": "Faltou o fator 1/2 nas duas expressões de densidade de energia.",
+          "C": "Verifique a potência de 10 no denominador de w_m: 1 / (8π × 10⁻⁷) ≈ 3,98 × 10⁵ J/m³.",
+          "D": "Você inverteu w_e e w_m! É exatamente por w_m ser ~10.000 vezes maior que motores e transformadores usam acoplamento magnético em vez de eletrostático."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Comparação quantitativa entre densidades de energia elétrica e magnética no vácuo/ar.",
+      "formulas": [
+        "w_e = (1/2) D · E = (1/2) ε E²  [J/m³]",
+        "w_m = (1/2) B · H = B² / (2 μ)  [J/m³]"
+      ],
+      "dicas": [
+        "Constantes úteis: ε₀ ≈ 8,854 × 10⁻¹² F/m e μ₀ = 4π × 10⁻⁷ H/m."
+      ]
+    }
+  },
+  {
+    "id": "p2_q21",
+    "prova": "P2",
+    "topico": "Força de Lorentz - Filtro de Velocidades",
+    "enunciado": "Exerc. prático 8.3: Os campos uniformes E e B estão orientados em ângulos retos um em relação ao outro. Um elétron se move com velocidade u = 8 × 10⁶ m/s perpendicularmente a ambos os campos e atravessa-os sem ser defletido. a) Se B = 0,5 mT, determine E. b) Esse filtro funcionará para cargas positivas e negativas e para qualquer valor de massa?",
+    "etapas": [
+      {
+        "pergunta": "Para que a partícula atravessa os campos cruzados sem sofrer deflexão (F_total = q(E + u × B) = 0), qual deve ser a intensidade do campo elétrico E?",
+        "alternativas": {
+          "A": "E = 1,6 × 10¹⁰ V/m",
+          "B": "E = 4.000 V/m (4 kV/m)",
+          "C": "E = 6,25 × 10⁻¹¹ V/m",
+          "D": "E = 400 V/m"
+        },
+        "correta": "B",
+        "feedback_acerto": "Exato! Igualando os módulos das forças elétrica e magnética: q E = q u B ⇒ E = u · B = (8 × 10⁶ m/s) · (0,5 × 10⁻³ T) = 4.000 V/m.",
+        "feedbacks_erro": {
+          "A": "Você dividiu u por B em vez de multiplicar: E = u · B.",
+          "C": "Você dividiu B por u em vez de multiplicar.",
+          "D": "Cuidado com as potências de 10: 10⁶ · 10⁻³ = 10³, e 8 · 0,5 = 4 ⇒ 4 × 10³ V/m."
+        }
+      },
+      {
+        "pergunta": "Sobre o item b): esse filtro de velocidades funciona para cargas positivas e negativas e para qualquer valor de massa?",
+        "alternativas": {
+          "A": "Funciona apenas para cargas negativas (elétrons), pois cargas positivas são defletidas para o lado oposto",
+          "B": "Funciona para cargas positivas e negativas, mas exige que todas tenham a mesma massa",
+          "C": "Sim, funciona para cargas positivas e negativas e para qualquer massa, desde que possuam velocidade u = E/B",
+          "D": "Não funciona se o módulo da carga |q| for diferente da carga elementar e"
+        },
+        "correta": "C",
+        "feedback_acerto": "Perfeito! Na equação vetorial q(E + u × B) = 0, tanto o sinal e o valor de q quanto a massa m (que não entra na equação de equilíbrio de forças) se cancelam. Se q muda de sinal, tanto a força elétrica quanto a magnética invertem juntas e continuam se anulando!",
+        "feedbacks_erro": {
+          "A": "Se q muda de sinal, qE e q(u × B) invertem ambos os sentidos simultaneamente, mantendo F_total = 0.",
+          "B": "A massa m só apareceria na aceleração (F = ma) se houvesse força resultante não nula; no equilíbrio F = 0, m é irrelevante.",
+          "D": "O fator escalar q multiplica toda a expressão q(E + u × B) = 0, cancelando-se para qualquer q ≠ 0."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Equação da Força de Lorentz aplicada ao seletor/filtro de velocidades.",
+      "formulas": [
+        "F = q (E + u × B)",
+        "Condição de deflexão nula (E ⊥ B ⊥ u): u = E / B"
+      ],
+      "dicas": [
+        "A velocidade selecionada u = E/B depende exclusivamente da razão entre os campos, sendo independente de q e m."
+      ]
+    }
+  },
+  {
+    "id": "p2_q22",
+    "prova": "P2",
+    "topico": "Força Magnética entre Condutores Paralelos",
+    "enunciado": "Problema 8.11 (3 ed): Uma linha de transmissão trifásica consiste de 3 condutores nos vértices A, B e C de um triângulo equilátero de lado d = 2 m. Em determinado instante, A e B conduzem I_A = I_B = 75 A no mesmo sentido, e C conduz a corrente de retorno I_C = 150 A. Determine a força por unidade de comprimento sobre o condutor C.",
+    "etapas": [
+      {
+        "pergunta": "Qual é o módulo da força por unidade de comprimento exercida individualmente pelo condutor A sobre o condutor C (F_AC / L)?",
+        "alternativas": {
+          "A": "1,125 mN/m (força de repulsão)",
+          "B": "1,125 mN/m (força de atração)",
+          "C": "2,250 mN/m (força de repulsão)",
+          "D": "0,5625 mN/m (força de repulsão)"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! F_AC / L = (μ₀ I_A I_C) / (2π d) = (4π × 10⁻⁷ · 75 · 150) / (2π · 2) = 2 × 10⁻⁷ · 11250 / 2 = 1,125 × 10⁻³ N/m. Como C conduz corrente de retorno (sentido oposto a A), a força é de repulsão!",
+        "feedbacks_erro": {
+          "B": "Lembre-se: no magnetismo, correntes no mesmo sentido se atraem e correntes em sentidos opostos se repelem (ao contrário das cargas elétricas!).",
+          "C": "Faltou dividir pela distância d = 2 m.",
+          "D": "Você dividiu por 4 no denominador em vez de 2."
+        }
+      },
+      {
+        "pergunta": "Somando vetorialmente as forças de repulsão exercidas por A e por B sobre C (ângulo de 60° entre elas, ou 30° de cada uma em relação ao eixo de simetria x), qual é a força resultante por metro sobre C?",
+        "alternativas": {
+          "A": "2,250 a_x mN/m",
+          "B": "1,949 a_x mN/m",
+          "C": "1,125 a_x mN/m",
+          "D": "0 mN/m"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! As componentes transversais (y) se cancelam por simetria, e as longitudinais (x) se somam: F / L = 2 · (1,125 mN/m) · cos 30° a_x = 1,949 a_x mN/m.",
+        "feedbacks_erro": {
+          "A": "Não some escalarmente: há um ângulo de 60° entre os vetores F_AC e F_BC, então multiplicamos por 2 cos 30° = √3, não por 2.",
+          "C": "Você multiplicou por 2 cos 60° = 1, mas o ângulo com a bissetriz de um triângulo equilátero é 30°!",
+          "D": "As forças só se anulariam se C estivesse no centro do triângulo, não em um dos vértices."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Força magnética por unidade de comprimento entre condutores paralelos em arranjo triangular.",
+      "formulas": [
+        "F / L = (μ₀ I₁ I₂) / (2π d)",
+        "Mesmo sentido = atração  |  Sentidos opostos = repulsão"
+      ],
+      "dicas": [
+        "Em vértices de triângulo equilátero, a resultante de duas forças iguais afastadas de 60° tem módulo √3 · F_individual."
+      ]
+    }
+  },
+  {
+    "id": "p2_q23",
+    "prova": "P2",
+    "topico": "Força Magnética em Espira Retangular",
+    "enunciado": "Exerc. prático 8.4: Uma espira retangular de largura a = 10 cm e altura b = 30 cm conduz I₂ = 5 A ao lado de um fio infinito conduzindo I₁ = 10 A, com o lado mais próximo da espira a uma distância ρ₀ = 20 cm do fio (correntes paralelas no mesmo sentido no lado próximo). Determine a força resultante sobre a espira.",
+    "etapas": [
+      {
+        "pergunta": "Qual é o efeito resultante das forças magnéticas sobre os dois lados horizontais da espira (de comprimento a = 10 cm, perpendiculares ao fio infinito)?",
+        "alternativas": {
+          "A": "Cancelam-se mutuamente (soma nula)",
+          "B": "Somam-se puxando a espira para cima",
+          "C": "Geram um torque fazendo a espira girar",
+          "D": "Valem 5 μN cada uma no mesmo sentido"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! Os lados superior e inferior estão à mesma distância do fio infinito e conduzem correntes em sentidos opostos, sofrendo forças iguais em módulo e contrárias em direção (+a_x e -a_x), que se anulam!",
+        "feedbacks_erro": {
+          "B": "Como a corrente dá a volta na espira, um lado horizontal vai para a direita e o outro volta para a esquerda, invertendo o sentido da força.",
+          "C": "As forças estão no mesmo plano da espira e são colineares em sentido oposto, não gerando torque.",
+          "D": "O campo B do fio varia com 1/ρ ao longo desses lados (exigiria integral), mas pela simetria exata as duas integrais se cancelam."
+        }
+      },
+      {
+        "pergunta": "Calculando a força de atração no lado próximo (ρ₀ = 0,2 m) e a força de repulsão no lado distante (ρ₀ + a = 0,3 m), ambos de comprimento b = 0,3 m, qual é a força líquida sobre a espira?",
+        "alternativas": {
+          "A": "25 μN de atração em direção ao fio (-a_y)",
+          "B": "5 μN de repulsão afastando-se do fio (+a_y)",
+          "C": "5 μN de atração em direção ao fio (-a_y)",
+          "D": "15 μN de atração em direção ao fio (-a_y)"
+        },
+        "correta": "C",
+        "feedback_acerto": "Perfeito! Lado próximo: F₁ = -[μ₀ I₁ I₂ b / (2π · 0,2)] = -15 μN (atração). Lado distante: F₃ = +[μ₀ I₁ I₂ b / (2π · 0,3)] = +10 μN (repulsão). Soma: F_espira = -15 + 10 = -5 μN (5 μN de atração para o fio)!",
+        "feedbacks_erro": {
+          "A": "Você somou 15 μN + 10 μN, mas no lado distante a corrente da espira volta no sentido oposto ao fio infinito, gerando repulsão!",
+          "B": "Como o lado próximo está mais perto do fio (0,2 m < 0,3 m), a atração (15 μN) vence a repulsão (10 μN).",
+          "D": "15 μN é apenas a força no lado próximo; falta subtrair os 10 μN do lado distante."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Força magnética resultante sobre uma espira retangular coplanar a um fio infinito.",
+      "formulas": [
+        "F_espira = [μ₀ I₁ I₂ b / (2π)] (1/ρ_dist - 1/ρ_prox) a_ρ"
+      ],
+      "dicas": [
+        "Os lados perpendiculares ao fio sempre se cancelam por simetria.",
+        "Se a corrente no lado mais próximo tiver o mesmo sentido do fio, a espira é atraída; se tiver sentido oposto, é repelida."
+      ]
+    }
+  },
+  {
+    "id": "p2_q24",
+    "prova": "P2",
+    "topico": "Magnetização e Condições de Fronteira 3D",
+    "enunciado": "Exerc. prático 8.7 & Exerc. prático 8.8: (8.7) Em certa região (μ = 4,6 μ₀), B = 10 e^(-y) a_z mT, encontre: a) χ_m; b) H; c) M. (8.8) A região 1 (3x + 4y ≥ 10) é espaço livre, enquanto a região 2 (3x + 4y ≤ 10) tem μ = 10 μ₀. Sem corrente na fronteira, determine B₂ se B₁ = 0,1 a_x + 0,4 a_y + 0,2 a_z T.",
+    "etapas": [
+      {
+        "pergunta": "No Exercício 8.7 (μ_r = 4,6 e B = 10 e^(-y) a_z mT), quais são os valores da susceptibilidade χ_m, do campo H e da magnetização M?",
+        "alternativas": {
+          "A": "χ_m = 3,6; H = 1730 e^(-y) a_z A/m; M = 6228 e^(-y) a_z A/m",
+          "B": "χ_m = 5,6; H = 1730 e^(-y) a_z A/m; M = 9688 e^(-y) a_z A/m",
+          "C": "χ_m = 3,6; H = 7958 e^(-y) a_z A/m; M = 28648 e^(-y) a_z A/m",
+          "D": "χ_m = 3,6; H = 1730 e^(-y) a_z A/m; M = 7958 e^(-y) a_z A/m"
+        },
+        "correta": "A",
+        "feedback_acerto": "Exato! χ_m = μ_r - 1 = 4,6 - 1 = 3,6; H = B / (4,6 μ₀) = 1730 e^(-y) a_z A/m; M = χ_m H = 3,6 · 1730 e^(-y) a_z = 6228 e^(-y) a_z A/m.",
+        "feedbacks_erro": {
+          "B": "χ_m = μ_r - 1 (subtrai 1, não soma 1).",
+          "C": "Você dividiu B apenas por μ₀ em vez de 4,6 μ₀.",
+          "D": "M = χ_m H, não μ_r H."
+        }
+      },
+      {
+        "pergunta": "No Exercício 8.8, qual é o versor normal a_n à interface plana 3x + 4y = 10 e qual é a componente normal vetorial B₁n = (B₁ · a_n) a_n para B₁ = 0,1 a_x + 0,4 a_y + 0,2 a_z T?",
+        "alternativas": {
+          "A": "a_n = 0,6 a_x + 0,8 a_y e B₁n = 0,228 a_x + 0,304 a_y T",
+          "B": "a_n = 0,6 a_x + 0,8 a_y e B₁n = 0,38 a_z T",
+          "C": "a_n = 3 a_x + 4 a_y e B₁n = 1,9 a_x + 2,53 a_y T",
+          "D": "a_n = 0,8 a_x + 0,6 a_y e B₁n = 0,32 a_x + 0,24 a_y T"
+        },
+        "correta": "A",
+        "feedback_acerto": "Perfeito! a_n = ∇(3x + 4y) / √(3² + 4²) = 0,6 a_x + 0,8 a_y. O produto escalar B₁ · a_n = 0,1(0,6) + 0,4(0,8) = 0,38 T, logo B₁n = 0,38 (0,6 a_x + 0,8 a_y) = 0,228 a_x + 0,304 a_y T.",
+        "feedbacks_erro": {
+          "B": "0,38 T é o módulo escalar (B₁ · a_n); para obter o vetor B₁n, multiplique 0,38 pelo versor a_n!",
+          "C": "Faltou normalizar o gradiente dividindo por √(3² + 4²) = 5.",
+          "D": "Você inverteu as componentes x e y de a_n."
+        }
+      },
+      {
+        "pergunta": "Sabendo que B₂n = B₁n = (0,228, 0,304, 0) T e que B₁t = B₁ - B₁n = (-0,128, 0,096, 0,2) T é multiplicado por μ_r2 / μ_r1 = 10, qual é o vetor B₂ na região 2?",
+        "alternativas": {
+          "A": "B₂ = 1,00 a_x + 4,00 a_y + 2,00 a_z T",
+          "B": "B₂ = -1,052 a_x + 1,264 a_y + 2,0 a_z T",
+          "C": "B₂ = 2,152 a_x + 3,136 a_y + 2,0 a_z T",
+          "D": "B₂ = -1,280 a_x + 0,960 a_y + 2,0 a_z T"
+        },
+        "correta": "B",
+        "feedback_acerto": "Mandou bem! B₂t = 10 · (-0,128, 0,096, 0,2) = (-1,28, 0,96, 2,0) T. Somando B₂ = B₂n + B₂t = (0,228 - 1,28, 0,304 + 0,96, 0 + 2,0) = -1,052 a_x + 1,264 a_y + 2,0 a_z T!",
+        "feedbacks_erro": {
+          "A": "Não se multiplica o vetor B₁ inteiro por 10, apenas a sua componente tangencial B₁t!",
+          "C": "Você multiplicou a componente normal por 10 e manteve a tangencial constante (é exatamente o oposto para B!).",
+          "D": "Esse vetor é apenas B₂t; faltou somar B₂n = 0,228 a_x + 0,304 a_y T."
+        }
+      }
+    ],
+    "resumo_a4": {
+      "cobrado": "Relações constitutivas magnéticas (χ_m, M, H) e condições de fronteira 3D em planos inclinados.",
+      "formulas": [
+        "χ_m = μ_r - 1  |  M = χ_m H  |  B = μ₀ (H + M) = μ₀ μ_r H",
+        "Decomposição vetorial: B_n = (B · a_n) a_n  e  B_t = B - B_n",
+        "Sem corrente K = 0: B₂ = B₁n + (μ_r2 / μ_r1) B₁t"
+      ],
+      "dicas": [
+        "Para qualquer plano ax + by + cz = d, o versor normal é sempre a_n = (a a_x + b a_y + c a_z) / √(a² + b² + c²)."
+      ]
+    }
+  }
+]
